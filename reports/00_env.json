@@ -1,0 +1,8 @@
+{
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "pytest": "8.4.2",
+  "suite_version": "1",
+  "git_head": "50c08014879faf37abeada2a422e2ca71c6e9f6d"
+}
