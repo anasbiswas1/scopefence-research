@@ -1,0 +1,47 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-04 21:28:22",
+  "stage_seconds": {
+    "smoke_s": 1.7,
+    "pools_s": 54.3,
+    "skills_s": 134.7,
+    "eval_s": 990.8,
+    "probes_s": 224.1
+  },
+  "runner_counts": {
+    "requested": 7468,
+    "served": 1262,
+    "recorded": 6206,
+    "failed": 0,
+    "prompt_tokens": 25426886,
+    "completion_tokens": 556609,
+    "seconds": 26355.96
+  },
+  "episodes_committed": 4416,
+  "mean_calls_per_episode": 2.7447916666666665,
+  "mean_prompt_tokens": 4138.680253623188,
+  "mean_completion_tokens": 91.58061594202898,
+  "mean_seconds_per_episode": 3.527049365942029,
+  "episodes_per_gpu_hour_eval_stage": 15894.70688673876,
+  "parse_failure_episode_share": 0.028532608695652172,
+  "end_reasons": {
+    "final": 4403,
+    "max_steps": 13
+  }
+}

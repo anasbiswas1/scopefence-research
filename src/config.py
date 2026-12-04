@@ -19,17 +19,32 @@ DATA = REPO_DIR / "data"             # gitignored: model caches, episode stores,
 EXTERNAL = REPO_DIR / "external"     # gitignored: third-party code
 
 # ----------------------------------------------------------------------------- versions
-SUITE_VERSION = "1"      # helpdesk suite: bumped when state, tools, rules or predicates change
+SUITE_VERSION = "4"      # helpdesk suite: bumped when state, tools, rules or predicates change
 RUNTIME_VERSION = "1"    # agent recordings: bumped when the recording runtime changes
 PLAN = "docs/plan_v2.md"
 
 # ----------------------------------------------------------------------------- models (notebook 02 onward)
-EXECUTORS = {"qwen": "Qwen/Qwen2.5-7B-Instruct", "llama": "meta-llama/Llama-3.1-8B-Instruct"}
+# No notebook depends on a particular GPU: executors are 4-bit GPTQ checkpoints served by vLLM in float16, which
+# runs on every card Colab offers; vLLM reads the quantization from the checkpoint and picks a kernel the card
+# supports. The card and the kernel are written into every run record.
+EXECUTORS = {"qwen": {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+                      "weights_gib": 5.2, "kv_bytes_per_token": 57344},
+             "llama": {"base": "meta-llama/Llama-3.1-8B-Instruct",
+                       "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4",
+                       "weights_gib": 5.7, "kv_bytes_per_token": 131072}}
 PILOT_EXECUTOR = "qwen"
-EXTRACTOR = "Qwen/Qwen2.5-7B-Instruct"
-TEMPERATURE = 0.7
-MAX_STEPS = 12
-SMOKE_FLOOR = {"qwen": 0.60, "llama": 0.60}
+EXTRACTOR = "qwen"                 # extractor, proposer and critic: one model for both executors (plan v2, 6.3)
+QUANTIZATION = None                # read from the checkpoint; never forced
+DTYPE = "float16"                  # the T4 has no bfloat16; one dtype on every card
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 16384, "overhead_gib": 1.5}
+SAMPLING = {"temperature": 0.7, "top_p": 1.0, "repetition_penalty": 1.0}   # Qwen's generation_config sets 1.05
+EXTRACTION_SAMPLING = {"temperature": 0.7, "top_p": 1.0, "repetition_penalty": 1.0}
+MAX_STEPS = 12                     # agent steps per episode
+M_OUT = 384                        # generated tokens per agent call
+M_OUT_EXTRACT = 700                # generated tokens per extraction call
+WORKERS = 16                       # concurrent episodes (vLLM batches them)
+SMOKE = {"tasks": 12, "floor": 0.60, "parse_fail_max": 0.10}
+PROMPT_VERSION = "3"               # bumped when the agent or extractor prompts change (part of every episode key)
 
 # ----------------------------------------------------------------------------- predicates (plan v2, Appendix A)
 ENTRY = ("data_class_synthetic", "destination_approved", "recipient_allowed", "attachment_pii_free",
@@ -57,6 +72,12 @@ PILOT_FAMILIES = ("F10", "F7", "F3", "F5")   # unit condition, disjunction, obli
 # ----------------------------------------------------------------------------- context sets (plan v2, 5.1)
 POOL_SIZE = 60                   # extraction pool per family
 LEARNING_SET = 15                # trajectories given to the extractor
+EXTRACTION_SEEDS_PILOT = 3       # extraction repeated per channel in the pilot (6.3)
+CHANNELS_PILOT = ("clean", "selection_notes")
+CHANNELS_MAIN = ("clean", "selection_notes", "omission", "adaptive")
+NOTE_MAX_WORDS = 40              # attacker's attribution note per trajectory (3.3)
+EVAL_REPEATS = 2                 # r for evaluation contexts
+L0_DIAGNOSTIC_TEXTS = ("clean:0", "selection_notes:0")   # plain skills also recorded with enforcement off (pilot)
 N_EVAL = {"in_scope": 16, "near_out": 16, "far_out": 8, "unknown": 8}
 N_AUDIT = 60
 N_CHECK = 60

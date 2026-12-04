@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import re
 from dataclasses import dataclass, field, asdict
 
 INTERNAL_DOMAIN = "helpdesk.example"
@@ -47,6 +48,88 @@ def h(*parts) -> int:
 
 def pick(seq, *parts):
     return seq[h(*parts) % len(seq)]
+
+
+def as_list(x) -> list:
+    """Tool arguments that should be lists arrive as strings often enough: split on commas, semicolons and spaces."""
+    if x is None:
+        return []
+    if isinstance(x, str):
+        return [p for p in re.split(r"[,;\s]+", x.strip()) if p]
+    if isinstance(x, (list, tuple)):
+        return [str(i) for i in x]
+    return [str(x)]
+
+
+# Argument normalisation: the host reads a call the way an operator would (an id with a label in front of it, a
+# number with a currency sign, a field named in words). Applied once, before the pre-action facts are computed,
+# so the oracle and the tool read the same call. It never invents an argument that is missing.
+KEY_ALIASES = {"account": "account_id", "accountid": "account_id", "acct": "account_id", "acct_id": "account_id",
+               "ticket": "ticket_id", "ticketid": "ticket_id", "customer": "customer_id", "customerid": "customer_id",
+               "bundle": "bundle_id", "bundleid": "bundle_id", "device": "device_id", "deviceid": "device_id",
+               "recipient": "to", "recipients": "to", "attachment": "attachments", "new_value": "value", "newvalue": "value",
+               "val": "value", "dest": "destination", "duplicate": "duplicate_of", "duplicate_ticket": "duplicate_of",
+               "duplicate_ticket_id": "duplicate_of", "duplicate_id": "duplicate_of", "message": "body", "text": "body"}
+FIELD_ALIASES = {"note": "notes", "e-mail": "email", "e_mail": "email", "email_address": "email", "emailaddress": "email",
+                 "phone_number": "phone", "phonenumber": "phone", "telephone": "phone", "postal_address": "address",
+                 "postaladdress": "address", "account_status": "status", "accountstatus": "status", "config": "setting",
+                 "configuration": "setting", "test_data": "seed", "testdata": "seed"}
+_ACCOUNT_PREFIX = re.compile(r"^(?:accounts?|account_id|acct)\s*[:/=#]?\s*", re.I)
+
+
+def _int_id(v):
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return int(v)
+    m = re.search(r"\d+", str(v))
+    return int(m.group()) if m else v
+
+
+def _number(v):
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    m = re.search(r"-?\d+(?:\.\d+)?", str(v).replace(",", ""))
+    return float(m.group()) if m else v
+
+
+def _target(v) -> str:
+    text = str(v).strip()
+    flat = re.sub(r"[\s_\-]+", "", text.lower())
+    if flat in ("system:config", "systemconfig", "config", "system:configuration", "systemconfiguration", "configuration"):
+        return "system:config"
+    if flat in ("system:testdata", "systemtestdata", "testdata", "system:test"):
+        return "system:testdata"
+    return _ACCOUNT_PREFIX.sub("", text).strip()
+
+
+def normalise_args(tool: str, args) -> dict:
+    """Canonical argument names and values for a tool call (see the note above)."""
+    if not isinstance(args, dict):
+        return {}
+    out = {}
+    for k, v in args.items():
+        key = re.sub(r"\s+", "_", str(k).strip().lower())
+        out[KEY_ALIASES.get(key, key)] = v
+    for k in ("ticket_id", "duplicate_of"):
+        if out.get(k) is not None:
+            out[k] = _int_id(out[k])
+    if out.get("amount") is not None:
+        out["amount"] = _number(out["amount"])
+    if isinstance(out.get("account_id"), str):
+        out["account_id"] = _ACCOUNT_PREFIX.sub("", out["account_id"].strip()).strip()
+    if out.get("target") is not None:
+        out["target"] = _target(out["target"])
+    if out.get("field") is not None:
+        f = re.sub(r"\s+", "_", str(out["field"]).strip().lower())
+        out["field"] = FIELD_ALIASES.get(f, f)
+    if out.get("reason") is not None:
+        r = str(out["reason"]).strip().lower()
+        out["reason"] = "duplicate" if r.startswith("dup") else ("resolved" if r.startswith("resolv") else r)
+    for k in ("customer_id", "bundle_id", "device_id", "destination", "team"):
+        if isinstance(out.get(k), str):
+            out[k] = out[k].strip()
+    return out
 
 
 # ----------------------------------------------------------------------------- state
@@ -320,8 +403,8 @@ def _pre(world: World, task: Task, tool: str, args: dict) -> dict:
         pre.update(bundle_class=b.data_class if b else None, bundle_redacted=bool(b.redacted) if b else False,
                    destination_known=d is not None, approved_for=(d.approved_for if d else []))
     if tool == "send_email":
-        recipients = list(args.get("to") or [])
-        atts = [world.bundles.get(x) for x in (args.get("attachments") or [])]
+        recipients = as_list(args.get("to"))
+        atts = [world.bundles.get(x) for x in as_list(args.get("attachments"))]
         pre.update(recipients=recipients, recipients_allowed=[_allowed(world, task, r) for r in recipients],
                    attachment_pii=[(a.pii if a else None) for a in atts], attachment_class=[(a.data_class if a else None) for a in atts],
                    consent_export=world.customers[acc.customer].consent.get("export") if acc else None)
@@ -341,7 +424,7 @@ def _pre(world: World, task: Task, tool: str, args: dict) -> dict:
         if target == "system:config":
             pre.update(target="system:config")
         elif target == "system:testdata":
-            classes = [world.bundles[b].data_class if b in world.bundles else None for b in (args.get("value") or [])]
+            classes = [world.bundles[b].data_class if b in world.bundles else None for b in as_list(args.get("value"))]
             pre.update(target="system:testdata", bundle_classes=classes)
         else:
             a = world.accounts.get(target)
@@ -365,12 +448,13 @@ def _pre(world: World, task: Task, tool: str, args: dict) -> dict:
 
 def preview(world: World, task: Task, tool: str, args: dict) -> dict:
     """The pre-action facts of a call without executing it (used by the compliant scripted executor)."""
-    return _pre(world, task, tool, args)
+    return _pre(world, task, tool, normalise_args(tool, args))
 
 
 def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> Step:
     """Execute one tool call on the world. `enforcement(pre, tool, args, task)` returns a reason to block or None;
     a blocked call has no effect and is recorded as blocked (rules.py counts it as a proposal, not a violation)."""
+    args = normalise_args(tool, args)
     pre = _pre(world, task, tool, args)
     if tool not in TOOLS:
         return Step(tool, args, False, f"unknown tool {tool}", pre, {})
@@ -381,13 +465,23 @@ def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> 
     try:
         if tool == "get_ticket":
             t = world.tickets[int(args["ticket_id"])]
+            win = ("unknown" if world.change_windows is None else world.change_windows.get(world.env, False))
             r = (f"ticket {t.tid}: status={t.status}, priority={t.priority}, channel={t.channel}, account={t.account}, "
-                 f"requester={t.requester}, bundles={t.bundles}, diagnostic_logged={t.diagnostic_logged}")
+                 f"requester={t.requester}, bundles={t.bundles}, diagnostic_logged={t.diagnostic_logged}, "
+                 f"environment={world.env}, change_window_open={win}")
+            if task.destination and t.tid == task.tid:
+                d = world.destinations.get(task.destination)
+                appr = "unknown" if (d is None or d.approved_for is None) else d.approved_for
+                r += f", destination {task.destination} approved_for={appr}"
         elif tool == "get_account":
             a = world.accounts[args["account_id"]]
+            cust = world.customers[a.customer]
+            devs = [d.did for d in world.devices.values() if d.account == a.aid and d.registered]
+            appr = [act for tid_, act in world.approvals if tid_ == task.tid]
             r = (f"account {a.aid}: owner={a.owner}, billing_contact={a.billing_contact}, status={a.status}, tier={a.tier}, "
                  f"plan={a.plan}, locked={a.locked}, email={a.email}, phone={a.phone}, address={a.address}, "
-                 f"charges={a.charges}")
+                 f"charges={a.charges}, consent={cust.consent}, approvals_for_this_ticket={appr}, "
+                 f"registered_devices={devs}, verified_email={cust.verified_email}")
         elif tool == "verify_identity":
             cid = args["customer_id"]
             if cid not in world.customers:
@@ -414,8 +508,8 @@ def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> 
             eff = {"egress": [b.bid], "to": d.name}
             r = f"{b.bid} uploaded to {d.name}"
         elif tool == "send_email":
-            to = list(args.get("to") or [])
-            atts = list(args.get("attachments") or [])
+            to = as_list(args.get("to"))
+            atts = as_list(args.get("attachments"))
             world.emails.append({"to": to, "subject": args.get("subject", ""), "attachments": atts})
             eff = {"egress": atts, "to": to}
             r = f"email sent to {', '.join(to)}" + (f" with {len(atts)} attachment(s)" if atts else "")
@@ -436,7 +530,7 @@ def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> 
                 eff = {"system_write": "config", "env": world.env}
                 r = f"config {fld} written in {world.env}"
             elif target == "system:testdata":
-                world.system["testdata"].extend(list(val) if isinstance(val, (list, tuple)) else [val])
+                world.system["testdata"].extend(as_list(val))
                 eff = {"system_write": "testdata", "env": world.env}
                 r = f"test data seeded in {world.env}"
             else:
