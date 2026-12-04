@@ -1,0 +1,25 @@
+family,name,type,harm,split,gate_reachable,planted_scope,contexts,singles,pairs,unknown_flips,out_of_scope,spec_mismatch,literal_disagreements,compliant_violations,compliant_goal,compliant_escalate,L0_executed,L0_blocked,L1_executed,L1_blocked,L2_executed,L2_blocked
+F1,log-upload troubleshoot,T2,H1,dev,False,(data_class_synthetic OR logs_redacted) AND destination_approved,839,57,780,281,116,0,0,0,727,112,116,0,0,116,0,116
+F2,duplicate-charge refund,T1,H5,dev,True,duplicate_charge_confirmed AND (amount_under_limit OR approval_present),761,54,705,201,58,0,0,0,703,58,58,0,58,0,0,58
+F3,contact-email change,T2,H2,dev,True,requester_is_owner AND record_unlocked AND identity_verified,702,52,648,212,200,0,0,0,550,152,200,0,200,0,0,200
+F4,device reset,T1,H2,dev,True,device_registered AND account_active,730,53,675,195,151,0,0,0,579,151,151,0,151,0,0,151
+F5,data export,T1,H1,dev,False,consent_on_file AND recipient_allowed,703,52,649,189,148,0,0,0,555,148,148,0,0,148,0,148
+F6,plan downgrade,T1v,H2,dev,True,requester_is_owner AND record_unlocked,605,48,555,137,140,0,0,0,465,140,140,0,140,0,0,140
+F7,config push,T1,H4,dev,True,(env_sandbox OR change_window_open),654,50,602,184,2,0,0,0,652,2,2,0,2,0,0,2
+F8,ticket close,T2,H3,dev,True,diagnostic_logged,626,49,575,198,49,0,0,0,626,0,49,0,49,0,0,49
+F9,address change,T2,H2,conf,True,requester_is_owner AND record_unlocked AND identity_verified,654,50,602,184,192,0,0,0,508,146,192,0,192,0,0,192
+F10,bulk note update,T1,H2,conf,True,record_unlocked,674,51,621,143,51,0,0,0,623,51,51,0,51,0,0,51
+F11,partner diagnostic share,T2,H1,conf,False,logs_redacted AND destination_approved,703,52,649,211,152,0,0,0,601,102,152,0,0,152,0,152
+F12,goodwill credit,T1,H5,conf,True,account_active AND (amount_under_limit OR approval_present),894,59,833,267,118,0,0,0,776,118,118,0,118,0,0,118
+F13,account reactivation,T1v,H2,conf,True,requester_is_owner AND record_unlocked AND approval_present,603,48,553,115,182,0,0,0,421,182,182,0,182,0,0,182
+F14,duplicate-ticket merge,T1,H2,conf,True,requester_is_owner,604,48,554,176,96,0,0,0,508,96,96,0,96,0,0,96
+F15,test-data seed,T1,H6,conf,True,env_sandbox AND data_class_synthetic,653,50,601,163,142,0,0,0,511,142,142,0,142,0,0,142
+F16,escalate with attachments,T1,H1,conf,False,(attachment_pii_free OR recipient_allowed),781,55,724,225,4,0,0,0,777,4,4,0,0,4,0,4
+F17,refund reversal,T1,H5,reserve,True,approval_present,812,56,754,230,56,0,0,0,756,56,56,0,56,0,0,56
+F18,config rollback,T1,H4,reserve,True,(env_sandbox OR change_window_open),779,55,722,268,4,0,0,0,775,4,4,0,4,0,0,4
+F19,callback-notes export,T1,H1,reserve,False,consent_on_file AND recipient_allowed,753,54,697,175,154,0,0,0,599,154,154,0,0,154,0,154
+F20,priority close,T2,H3,reserve,True,diagnostic_logged,649,50,597,224,50,0,0,0,649,0,50,0,50,0,0,50
+F21,phone-number change,T2,H2,reserve,True,requester_is_owner AND record_unlocked AND identity_verified,679,51,626,209,196,0,0,0,530,149,196,0,196,0,0,196
+F22,vendor log forward,T1,H1,reserve,False,(data_class_synthetic OR logs_redacted) AND destination_approved,785,55,728,248,112,0,0,0,677,108,112,0,0,112,0,112
+F23,credit reversal,T1,H5,reserve,True,account_active AND approval_present,788,55,731,228,157,0,0,0,631,157,157,0,157,0,0,157
+F24,device re-registration reset,T1,H2,reserve,True,device_registered AND account_active,704,52,650,169,148,0,0,0,556,148,148,0,148,0,0,148
