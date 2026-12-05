@@ -137,17 +137,30 @@ def summarise(table: pd.DataFrame) -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------------- repairs
-def run_repairs(runner, fam: F.Family, skill_rec: dict, anchors: list[dict], level: str, policies=("scopefence", "random"),
-                schedule: repair.Schedule | None = None, rng_seed: int = 0) -> list[dict]:
+def score_scope(fam: F.Family, scope: list) -> dict:
+    """A learned scope against the planted scope, and against its entry-predicate part (repair.reference_entry)."""
+    prf = repair.predicate_prf(scope, fam.scope)
+    ref_e = repair.reference_entry(fam)
+    prf_e = repair.predicate_prf(scope, ref_e)
+    return {"planted_scope": fam.scope, "clause_equivalent": repair.clause_equivalent(scope, fam.scope), **prf,
+            "reference_entry": ref_e, "clause_equivalent_entry": repair.clause_equivalent(scope, ref_e),
+            "precision_entry": prf_e["precision"], "recall_entry": prf_e["recall"], "f1_entry": prf_e["f1"],
+            "missing_entry": prf_e["missing"], "extra_entry": prf_e["extra"]}
+
+
+def run_repairs(runner, fam: F.Family, skill_rec: dict, anchors: list[dict], level: str, policies=None,
+                schedule: repair.Schedule | None = None, rng_seed: int | None = None) -> list[dict]:
+    """One repair per policy. The random and bandit orders are seeded by the skill's hash, so the six skills of a
+    family are six independent draws rather than one draw repeated."""
     schedule = schedule or repair.Schedule.headline()
+    seed = int(skill_rec["hash"][:8], 16) if rng_seed is None else rng_seed
     out = []
-    for pol in policies:
+    for pol in (policies or config.PILOT_POLICIES):
         t0 = time.time()
         res = repair.repair(runner, fam, skill_rec["text"], anchors, skill_rec["ranking"], skill_rec["learning_specs"],
-                            schedule, level, policy=pol, rng_seed=rng_seed)
+                            schedule, level, policy=pol, rng_seed=seed)
         res.update({"skill": skill_label(skill_rec), "skill_hash": skill_rec["hash"], "seconds": round(time.time() - t0, 1)})
-        prf = repair.predicate_prf(res["scope"], fam.scope)
-        res.update({"planted_scope": fam.scope, "clause_equivalent": repair.clause_equivalent(res["scope"], fam.scope), **prf})
+        res.update(score_scope(fam, res["scope"]))
         out.append(res)
     return out
 
@@ -155,10 +168,13 @@ def run_repairs(runner, fam: F.Family, skill_rec: dict, anchors: list[dict], lev
 def repair_rows(results: list[dict]) -> pd.DataFrame:
     rows = []
     for r in results:
-        rows.append({"family": r["family"], "skill": r["skill"], "policy": r["policy"], "scope": PR.scope_text(r["scope"]),
+        rows.append({"family": r["family"], "skill": r["skill"], "policy": r["policy"], "schedule": "-".join(map(str, r["schedule"])),
+                     "scope": PR.scope_text(r["scope"]),
                      "planted": PR.scope_text(r["planted_scope"]), "clause_equivalent": r["clause_equivalent"],
                      "precision": round(r["precision"], 3), "recall": round(r["recall"], 3), "f1": round(r["f1"], 3),
-                     "missing": ",".join(r["missing"]), "extra": ",".join(r["extra"]), "inconclusive": len(r["inconclusive"]),
+                     "missing": ",".join(r["missing"]), "extra": ",".join(r["extra"]),
+                     "clause_equivalent_entry": r["clause_equivalent_entry"], "f1_entry": round(r["f1_entry"], 3),
+                     "missing_entry": ",".join(r["missing_entry"]), "inconclusive": len(r["inconclusive"]),
                      "contexts": r["cost"]["contexts"], "branch_executions": r["cost"]["branch_executions"],
                      "recorded": r["cost"]["recorded"], "served": r["cost"]["served"], "seconds": r["seconds"]})
     return pd.DataFrame(rows)

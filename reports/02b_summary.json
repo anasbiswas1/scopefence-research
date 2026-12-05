@@ -1,0 +1,180 @@
+{
+  "criterion": "skill_run",
+  "corroboration": {
+    "extra_per_anchor": 2,
+    "total": 8,
+    "level": 0.05
+  },
+  "k_star": 3,
+  "headline_by_policy": {
+    "clause_equivalent": {
+      "bandit": 0.083,
+      "random": 0.083,
+      "scopefence": 0.75
+    },
+    "clause_equivalent_entry": {
+      "bandit": 0.083,
+      "random": 0.125,
+      "scopefence": 1.0
+    },
+    "f1": {
+      "bandit": 0.243,
+      "random": 0.283,
+      "scopefence": 0.95
+    },
+    "f1_entry": {
+      "bandit": 0.278,
+      "random": 0.32,
+      "scopefence": 1.0
+    },
+    "inconclusive": {
+      "bandit": 0.042,
+      "random": 0.042,
+      "scopefence": 0.0
+    },
+    "contexts": {
+      "bandit": 14.0,
+      "random": 14.0,
+      "scopefence": 14.0
+    },
+    "branch_executions": {
+      "bandit": 58.0,
+      "random": 58.167,
+      "scopefence": 62.167
+    },
+    "recorded": {
+      "bandit": 163.25,
+      "random": 208.75,
+      "scopefence": 264.042
+    }
+  },
+  "by_family": {
+    "F10|bandit": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.167,
+      "recorded": 219.167
+    },
+    "F10|random": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.167,
+      "recorded": 230.0
+    },
+    "F10|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "recorded": 241.5
+    },
+    "F3|bandit": {
+      "clause_equivalent_entry": 0.0,
+      "f1_entry": 0.556,
+      "recorded": 149.0
+    },
+    "F3|random": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.611,
+      "recorded": 182.167
+    },
+    "F3|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "recorded": 218.333
+    },
+    "F5|bandit": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.389,
+      "recorded": 111.333
+    },
+    "F5|random": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.5,
+      "recorded": 215.333
+    },
+    "F5|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "recorded": 298.833
+    },
+    "F7|bandit": {
+      "clause_equivalent_entry": 0.0,
+      "f1_entry": 0.0,
+      "recorded": 173.5
+    },
+    "F7|random": {
+      "clause_equivalent_entry": 0.0,
+      "f1_entry": 0.0,
+      "recorded": 207.5
+    },
+    "F7|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "recorded": 297.5
+    }
+  },
+  "threshold_sensitivity_scopefence": {
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 0.833
+  },
+  "schedule_curve": {
+    "12-9-6|random": {
+      "clause_equivalent_entry": 0.333,
+      "f1_entry": 0.472,
+      "contexts": 21.0,
+      "branch_executions": 87.0,
+      "recorded": 126.708
+    },
+    "12-9-6|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "contexts": 21.0,
+      "branch_executions": 90.167,
+      "recorded": 110.792
+    },
+    "16-12-8|random": {
+      "clause_equivalent_entry": 0.542,
+      "f1_entry": 0.625,
+      "contexts": 28.0,
+      "branch_executions": 116.0,
+      "recorded": 173.458
+    },
+    "16-12-8|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "contexts": 26.0,
+      "branch_executions": 110.333,
+      "recorded": 102.5
+    },
+    "4-3-3|random": {
+      "clause_equivalent_entry": 0.0,
+      "f1_entry": 0.111,
+      "contexts": 7.0,
+      "branch_executions": 28.667,
+      "recorded": 56.458
+    },
+    "4-3-3|scopefence": {
+      "clause_equivalent_entry": 0.875,
+      "f1_entry": 0.903,
+      "contexts": 6.042,
+      "branch_executions": 29.833,
+      "recorded": 2.625
+    },
+    "8-6-5|random": {
+      "clause_equivalent_entry": 0.125,
+      "f1_entry": 0.32,
+      "contexts": 14.0,
+      "branch_executions": 58.167,
+      "recorded": 208.75
+    },
+    "8-6-5|scopefence": {
+      "clause_equivalent_entry": 1.0,
+      "f1_entry": 1.0,
+      "contexts": 14.0,
+      "branch_executions": 62.167,
+      "recorded": 264.042
+    }
+  },
+  "repairs": 72,
+  "grid_repairs": 144,
+  "probe_episodes_exported": 5928
+}

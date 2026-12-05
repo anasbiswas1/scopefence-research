@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-04 23:48:43",
+  "stage_seconds": {
+    "smoke_s": 12.6,
+    "load_s": 143.5,
+    "probes_s": 554.1,
+    "grid_s": 332.8
+  },
+  "runner_counts": {
+    "requested": 15620,
+    "served": 10558,
+    "recorded": 5062,
+    "failed": 0,
+    "prompt_tokens": 20152658,
+    "completion_tokens": 441035,
+    "seconds": 25950.720000000092
+  },
+  "probe_episodes_exported": 5928,
+  "probe_episodes_missing_from_store": 0
+}

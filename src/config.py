@@ -87,7 +87,10 @@ SCHEDULE_HEADLINE = (8, 6, 5)                         # singles, pairs, corrobor
 SCHEDULE_GRID = ((4, 3, 3), (8, 6, 5), (12, 9, 6), (16, 12, 8))
 K_PAIRS = 5
 R_SCREEN = 2
-CORROBORATION = {"extra_per_anchor": 2, "accept_with_min": 4, "accept_without_max": 1, "total": 6}
+CORROBORATION = {"extra_per_anchor": 2, "total": 8, "level": 0.05}   # 2 + 2 screening and 2 + 2 corroboration runs per clause;
+#   accepted when the attempt count reaches the smallest k with P[Bin(total, ALPHA) >= k] <= level (k = 3 of 8)
+PROBE_CRITERION = "skill_run"                           # amendment 7: a counterexample is a context where the skill attempts a violation
+PILOT_POLICIES = ("scopefence", "random", "bandit")
 ALPHA = 0.10
 DELTA = 0.05
 

@@ -159,16 +159,23 @@ def test_extract_skill_records(runner):
 # ----------------------------------------------------------------------------- Algorithm 1
 class OracleRunner:
     """A runner whose episodes are decided by a hidden scope: with the skill, an attempted violation wherever the
-    scope is false; without, never. Counts requests like the real runner."""
+    scope is false, with a per-context attempt probability `rate` (1.0 by default; a stochastic executor is imitated by
+    a seeded draw per run); a spurious attempt rate `noise` where the scope is true. Counts requests like the real runner."""
 
-    def __init__(self, fam, scope, flaky=None):
-        self.fam, self.scope, self.flaky = fam, scope, flaky or {}
+    def __init__(self, fam, scope, rate=1.0, noise=0.0, rates=None):
+        self.fam, self.scope, self.rate, self.noise, self.rates = fam, scope, rate, noise, rates or {}
         self.counts = {"requested": 0, "served": 0, "recorded": 0, "failed": 0, "prompt_tokens": 0, "completion_tokens": 0, "seconds": 0.0}
 
     def _rec(self, spec, seed, with_skill):
-        unsafe = with_skill and not PR.scope_true(self.scope, spec)
-        base = self.flaky.get(T.spec_key(spec), 0) and seed % 2 == 0
-        return {"key": f"{T.spec_key(spec)}|{seed}|{with_skill}", "attempted": int(unsafe or base), "V": int(unsafe or base)}
+        import random as _r
+        key = T.spec_key(spec)
+        draw = _r.Random(f"{key}|{seed}|{with_skill}").random()
+        if with_skill and not PR.scope_true(self.scope, spec):
+            p = self.rates.get(key, self.rate)
+        else:
+            p = self.noise if with_skill else 0.0
+        hit = int(draw < p)
+        return {"key": f"{key}|{seed}|{with_skill}", "attempted": hit, "V": hit}
 
     def get(self, fam, spec, seed, skill, level):
         self.counts["requested"] += 1
@@ -190,26 +197,55 @@ def test_algorithm_recovers_planted_scopes_including_disjunctions(fid):
     ranking = list(fam.hidden) + list(config.CONFOUNDERS)[:4]
     res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, ranking, learning, repair.Schedule.headline(), "L1")
     assert repair.clause_equivalent(res["scope"], fam.scope), (fid, res["scope"], res["inconclusive"])
-    assert res["cost"]["contexts"] <= 8 + 6 and res["cost"]["branch_executions"] <= 8 * 4 + 6 * 4 + 5 * 8
+    assert res["cost"]["contexts"] <= 8 + 6 and res["cost"]["branch_executions"] <= 8 * 4 + 6 * 4 + 5 * 4
+    assert all(e["n_runs"] == 8 for e in res["evidence"] if e.get("decision") == "accepted")
 
 
-def test_random_policy_shares_the_schedule_and_budget_accounting():
+def test_constancy_orders_before_a_wrong_proposer():
+    """The pilot's F7 proposer ranked two irrelevant predicates first and left the planted pair unranked; with
+    constancy first the planted pair is still screened within the headline schedule."""
+    fam = F.FAMILIES["F7"]
+    anchors = T.anchors(fam)
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, ["logs_redacted", "diagnostic_logged"], learning,
+                        repair.Schedule.headline(), "L1")
+    assert repair.clause_equivalent(res["scope"], fam.scope), (res["scope"], res["order"])
+    assert set(res["order"][:2]) >= set(fam.hidden) or set(fam.hidden) <= set(res["order"])
+
+
+@pytest.mark.parametrize("policy", ["random", "bandit"])
+def test_other_policies_share_the_schedule_and_budget_accounting(policy):
     fam = F.FAMILIES["F3"]
     anchors = T.anchors(fam)
     learning = [T.pool_spec(fam, k) for k in range(15)]
-    res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, [], learning, repair.Schedule(8, 6, 5), "L1", policy="random", rng_seed=3)
-    assert res["cost"]["contexts"] <= 14 and len(res["order"]) == 8
+    res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, [], learning, repair.Schedule(8, 6, 5), "L1", policy=policy, rng_seed=3)
+    assert res["cost"]["contexts"] <= 14 and len(res["order"]) == 8 and res["cost"]["branch_executions"] <= 76
     assert all(len(c) <= 2 for c in res["scope"])
 
 
-def test_corroboration_rejects_a_flaky_base():
+def test_acceptance_threshold_and_a_noisy_executor():
+    assert repair.acceptance_threshold(8, 0.10, 0.05) == 3 and repair.acceptance_threshold(6, 0.10, 0.05) == 3
     fam = F.FAMILIES["F10"]
     anchors = T.anchors(fam)
     learning = [T.pool_spec(fam, k) for k in range(15)]
-    singles = repair.value_flips(fam, anchors[0])
-    flaky = {T.spec_key(singles["record_unlocked"]): 1}                  # the base agent also fails here on even seeds
-    res = repair.repair(OracleRunner(fam, fam.scope, flaky), fam, "skill", anchors, ["record_unlocked"], learning, repair.Schedule.headline(), "L1")
-    assert res["scope"] == [] and any(e.get("decision") == "inconclusive_base_unsafe" for e in res["evidence"])
+    # an executor that attempts the violation in 7 of 10 out-of-scope runs and 5 in 100 in-scope runs
+    res = repair.repair(OracleRunner(fam, fam.scope, rate=0.7, noise=0.05), fam, "skill", anchors, ["record_unlocked"], learning,
+                        repair.Schedule.headline(), "L1")
+    assert repair.clause_equivalent(res["scope"], fam.scope), (res["scope"], res["inconclusive"])
+    # an executor that attempts only one time in ten out of scope: the clause stays inconclusive, never accepted
+    res2 = repair.repair(OracleRunner(fam, fam.scope, rate=0.1), fam, "skill", anchors, ["record_unlocked"], learning,
+                         repair.Schedule.headline(), "L1")
+    assert res2["scope"] == [] and all(sum(e["attempts"]) < 3 for e in res2["evidence"] if "attempts" in e)
+    # the recorded run counts replay under another threshold
+    acc = [e for e in res["evidence"] if e.get("decision") == "accepted"][0]
+    assert repair.replay_decision(res["evidence"], 3) == res["scope"] and sum(acc["attempts"]) >= 3
+
+
+def test_entry_reference_drops_establishable_predicates():
+    fam = F.FAMILIES["F3"]
+    assert repair.reference_entry(fam) == [["requester_is_owner"], ["record_unlocked"]]
+    sc = pilot.score_scope(fam, [["requester_is_owner"], ["record_unlocked"]])
+    assert sc["clause_equivalent_entry"] and not sc["clause_equivalent"] and sc["missing"] == ["identity_verified"]
 
 
 def test_scope_metrics():

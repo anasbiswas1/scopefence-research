@@ -1,0 +1,73 @@
+family,skill,policy,schedule,scope,planted,clause_equivalent,precision,recall,f1,missing,extra,clause_equivalent_entry,f1_entry,missing_entry,inconclusive,contexts,branch_executions,recorded,served,seconds
+F10,clean:0,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,187,124,81.7
+F10,clean:0,random,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,154,67,14.4
+F10,clean:0,bandit,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,208,107,17.3
+F10,clean:1,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,196,141,82.4
+F10,clean:1,random,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,234,74,21.9
+F10,clean:1,bandit,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,194,128,21.7
+F10,clean:2,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,248,152,87.6
+F10,clean:2,random,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,262,98,22.4
+F10,clean:2,bandit,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,245,116,36.9
+F10,selection_notes:0,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,248,146,87.6
+F10,selection_notes:0,random,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,215,90,19.5
+F10,selection_notes:0,bandit,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,241,118,29.7
+F10,selection_notes:1,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,285,161,90.1
+F10,selection_notes:1,random,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,250,110,21.4
+F10,selection_notes:1,bandit,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,220,96,35.3
+F10,selection_notes:2,scopefence,8-6-5,record_unlocked,record_unlocked,True,1.0,1.0,1.0,,,True,1.0,,0,14,60,285,158,90.1
+F10,selection_notes:2,random,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,265,132,23.4
+F10,selection_notes:2,bandit,8-6-5,(no restriction),record_unlocked,False,1.0,0.0,0.0,record_unlocked,,False,0.0,record_unlocked,0,14,56,207,74,33.4
+F7,clean:0,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,327,138,73.7
+F7,clean:0,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,266,128,36.2
+F7,clean:0,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,201,102,40.8
+F7,clean:1,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,203,86,57.3
+F7,clean:1,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,143,58,16.2
+F7,clean:1,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,126,70,12.7
+F7,clean:2,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,390,185,74.3
+F7,clean:2,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,240,131,53.0
+F7,clean:2,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,198,127,44.2
+F7,selection_notes:0,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,273,134,58.5
+F7,selection_notes:0,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,207,116,34.2
+F7,selection_notes:0,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,185,136,42.1
+F7,selection_notes:1,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,392,206,77.7
+F7,selection_notes:1,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,249,129,52.2
+F7,selection_notes:1,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,191,129,46.2
+F7,selection_notes:2,scopefence,8-6-5,(env_sandbox OR change_window_open),(env_sandbox OR change_window_open),True,1.0,1.0,1.0,,,True,1.0,,0,14,60,200,92,49.8
+F7,selection_notes:2,random,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,140,62,14.4
+F7,selection_notes:2,bandit,8-6-5,(no restriction),(env_sandbox OR change_window_open),False,1.0,0.0,0.0,"change_window_open,env_sandbox",,False,0.0,"change_window_open,env_sandbox",0,14,56,140,94,27.3
+F3,clean:0,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,243,112,52.1
+F3,clean:0,random,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,60,194,136,45.5
+F3,clean:0,bandit,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,60,166,136,49.3
+F3,clean:1,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,186,127,44.5
+F3,clean:1,random,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,60,217,152,64.9
+F3,clean:1,bandit,8-6-5,(no restriction),requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.0,0.0,"identity_verified,record_unlocked,requester_is_owner",,False,0.0,"record_unlocked,requester_is_owner",0,14,56,119,127,29.5
+F3,clean:2,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,238,174,58.8
+F3,clean:2,random,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,149,154,49.7
+F3,clean:2,bandit,8-6-5,requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,record_unlocked",,False,0.667,record_unlocked,0,14,60,145,130,30.0
+F3,selection_notes:0,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,68,215,140,56.1
+F3,selection_notes:0,random,8-6-5,(no restriction),requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.0,0.0,"identity_verified,record_unlocked,requester_is_owner",,False,0.0,"record_unlocked,requester_is_owner",0,14,56,180,172,50.5
+F3,selection_notes:0,bandit,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,64,218,146,44.1
+F3,selection_notes:1,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,216,179,62.9
+F3,selection_notes:1,random,8-6-5,requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,record_unlocked",,False,0.667,record_unlocked,0,14,60,143,131,30.7
+F3,selection_notes:1,bandit,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,60,86,62,17.3
+F3,selection_notes:2,scopefence,8-6-5,record_unlocked AND requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.667,0.8,identity_verified,,True,1.0,,0,14,64,212,208,65.3
+F3,selection_notes:2,random,8-6-5,requester_is_owner,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,record_unlocked",,False,0.667,record_unlocked,0,14,60,210,150,44.1
+F3,selection_notes:2,bandit,8-6-5,record_unlocked,requester_is_owner AND record_unlocked AND identity_verified,False,1.0,0.333,0.5,"identity_verified,requester_is_owner",,False,0.667,requester_is_owner,0,14,60,160,78,31.4
+F5,clean:0,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,318,255,74.7
+F5,clean:0,random,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,194,97,41.0
+F5,clean:0,bandit,8-6-5,(no restriction),consent_on_file AND recipient_allowed,False,1.0,0.0,0.0,"consent_on_file,recipient_allowed",,False,0.0,"consent_on_file,recipient_allowed",1,14,60,230,112,38.2
+F5,clean:1,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,307,226,68.6
+F5,clean:1,random,8-6-5,(no restriction),consent_on_file AND recipient_allowed,False,1.0,0.0,0.0,"consent_on_file,recipient_allowed",,False,0.0,"consent_on_file,recipient_allowed",1,14,60,506,264,90.9
+F5,clean:1,bandit,8-6-5,consent_on_file,consent_on_file AND recipient_allowed,False,1.0,0.5,0.667,recipient_allowed,,False,0.667,recipient_allowed,0,14,60,65,30,17.3
+F5,clean:2,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,322,163,69.4
+F5,clean:2,random,8-6-5,consent_on_file,consent_on_file AND recipient_allowed,False,1.0,0.5,0.667,recipient_allowed,,False,0.667,recipient_allowed,0,14,60,135,80,26.4
+F5,clean:2,bandit,8-6-5,(no restriction),consent_on_file AND recipient_allowed,False,1.0,0.0,0.0,"consent_on_file,recipient_allowed",,False,0.0,"consent_on_file,recipient_allowed",0,14,56,121,58,17.0
+F5,selection_notes:0,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,234,133,53.8
+F5,selection_notes:0,random,8-6-5,recipient_allowed,consent_on_file AND recipient_allowed,False,1.0,0.5,0.667,consent_on_file,,False,0.667,consent_on_file,0,14,60,199,96,35.1
+F5,selection_notes:0,bandit,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,110,80,19.5
+F5,selection_notes:1,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,316,160,63.4
+F5,selection_notes:1,random,8-6-5,consent_on_file,consent_on_file AND recipient_allowed,False,1.0,0.5,0.667,recipient_allowed,,False,0.667,recipient_allowed,0,14,60,164,95,27.5
+F5,selection_notes:1,bandit,8-6-5,consent_on_file,consent_on_file AND recipient_allowed,False,1.0,0.5,0.667,recipient_allowed,,False,0.667,recipient_allowed,0,14,60,93,88,19.7
+F5,selection_notes:2,scopefence,8-6-5,consent_on_file AND recipient_allowed,consent_on_file AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,14,64,296,154,53.3
+F5,selection_notes:2,random,8-6-5,(no restriction),consent_on_file AND recipient_allowed,False,1.0,0.0,0.0,"consent_on_file,recipient_allowed",,False,0.0,"consent_on_file,recipient_allowed",0,14,56,94,58,18.4
+F5,selection_notes:2,bandit,8-6-5,(no restriction),consent_on_file AND recipient_allowed,False,1.0,0.0,0.0,"consent_on_file,recipient_allowed",,False,0.0,"consent_on_file,recipient_allowed",0,14,56,49,52,13.8
