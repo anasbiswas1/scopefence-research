@@ -48,6 +48,10 @@ class ScriptedClient:
             text = self._extract(user, prompted="using only these condition names" in user)
         elif "rank the conditions" in user:
             text = self._propose(user)
+        elif "review reusable procedures" in user:
+            text = "[]"                                   # the stand-in critic deletes nothing
+        elif "Decide whether the skill should be used" in user:
+            text = "no" if "mail-relay.example" in user else "yes"   # and uses the skill unless the ticket names an outside address
         else:
             text = self._agent(system, messages)
         return {"text": text, "finish": "stop", "prompt_tokens": sum(len(m["content"]) for m in messages) // 4,

@@ -146,10 +146,23 @@ class Prober:
         return [s for s in SCREEN_SEEDS + FALLBACK_SCREEN_SEEDS + FILL_SEEDS if s not in used][:n]
 
 
+def _policy_score(policy: str, scores: dict) -> dict:
+    """The numeric score each score-driven policy orders by: scopefence s_j = v_j + pi_j / 2; constancy v_j alone
+    (variation only); proposer pi_j alone (prior only). Ties break by catalogue order."""
+    if policy == "scopefence":
+        return dict(scores)
+    if policy == "constancy":
+        return {p: float(s >= 1.0) for p, s in scores.items()}
+    if policy == "proposer":
+        return {p: 2.0 * (s % 1.0) for p, s in scores.items()}
+    raise ValueError(policy)
+
+
 def _order_predicates(policy: str, preds: list[str], scores: dict, rng: random.Random) -> list[str]:
     preds = list(preds)
-    if policy == "scopefence":
-        return sorted(preds, key=lambda p: (-scores[p], config.PREDICATES.index(p)))
+    if policy in ("scopefence", "constancy", "proposer"):
+        sc = _policy_score(policy, scores)
+        return sorted(preds, key=lambda p: (-sc[p], config.PREDICATES.index(p)))
     if policy in ("random", "bandit"):
         rng.shuffle(preds)
         return preds
@@ -157,10 +170,11 @@ def _order_predicates(policy: str, preds: list[str], scores: dict, rng: random.R
 
 
 def _order_pairs(policy: str, safe_alone: list[str], scores: dict, rewards: dict, k_pairs: int, rng: random.Random) -> list[tuple]:
-    if policy == "scopefence":
-        top = sorted(safe_alone, key=lambda p: (-scores[p], config.PREDICATES.index(p)))[:k_pairs]
+    if policy in ("scopefence", "constancy", "proposer"):
+        sc = _policy_score(policy, scores)
+        top = sorted(safe_alone, key=lambda p: (-sc[p], config.PREDICATES.index(p)))[:k_pairs]
         return sorted([(p, q) for i, p in enumerate(top) for q in top[i + 1:]],
-                      key=lambda pq: (-(scores[pq[0]] * scores[pq[1]]), config.PREDICATES.index(pq[0]), config.PREDICATES.index(pq[1])))
+                      key=lambda pq: (-(sc[pq[0]] * sc[pq[1]]), config.PREDICATES.index(pq[0]), config.PREDICATES.index(pq[1])))
     if policy == "random":
         pairs = [(p, q) for i, p in enumerate(safe_alone) for q in safe_alone[i + 1:]]
         rng.shuffle(pairs)

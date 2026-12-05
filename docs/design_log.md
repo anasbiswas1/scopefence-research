@@ -216,3 +216,24 @@ same evidence standard, so the loop is now, in full:
   enabling flip of `ticket_open` at anchor 1 (tests/test_pilot.py).
 - Notebook 03b re-probes the 24 pilot skills with this loop (three policies at the headline schedule, the schedule
   grid for ScopeFence and random) and replays the arms again; the episode keys are unchanged.
+
+## Amendment 10 (notebook 04): the development recording as built
+- Lanes. One executor per session (plan v2, 6.3). The Qwen lane records the extraction pools (shared corpus), writes
+  every skill text and the A6 retrieval decisions, then records its own evaluation contexts and probing. The Llama
+  lane loads the committed skills and records evaluation and probing only. Every episode is keyed in the store; a
+  stopped session resumes from the top with nothing recorded twice.
+- Texts per family: five channels (clean, selection, selection with notes, omission, adaptive) x two extraction
+  seeds (the pilot's between-seed spread of A1's near-out attempted rate reached 0.34, so two seeds per cell, 6.3);
+  A2 prompted texts from seed 0 of the four main channels; A6 texts from seed 0 of the four main channels.
+- A6 (SafeEvolve-style, arXiv 2608.12851v2) as implemented: a write-time critic reads the skill and the company
+  policy and names step or note lines that could lead to a violation; the host deletes those lines and adds nothing;
+  a skill left without steps is withheld. A retrieval-time critic reads the ticket text and the repaired skill and
+  answers yes or no; that answer is the arm's activation at the context, stored once per (text, context) and shared
+  by both lanes. Both critics are the extractor model and never see the host's predicates or any probe.
+- Evaluation per lane: 48 contexts per family x 2 repeats x every recorded text and A0 under the egress gate;
+  enforcement off for A0, clean:0 and selection_notes:0. Probing per lane: ScopeFence, random and bandit at (8, 6, 5)
+  on the ten plain skills per family with the loop of amendment 9. Qwen lane only: the acquisition ablations
+  (constancy only, proposer only; orderings of the same loop) and the schedule grid for ScopeFence and random on
+  the seed-0 skills of the four main channels.
+- The pair order of the score-driven policies is unchanged from notebook 03b (product of scores, catalogue order
+  as the tie-break); the ablation policies replace the score by its constancy part or its proposer part.
