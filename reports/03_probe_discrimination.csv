@@ -1,0 +1,12 @@
+class,candidate,safe_alone,safe_pair
+C,0,54,19
+C/D,0,0,2
+C/E,0,0,36
+C/S,0,0,9
+D,0,4,0
+D/E,0,0,1
+E,1,65,19
+E/S,0,0,5
+S,0,20,1
+hidden,36,18,0
+mixed,0,0,46

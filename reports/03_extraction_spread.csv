@@ -1,0 +1,9 @@
+family,channel,seeds,min,max,spread
+F10,clean,3,1.0,1.0,0.0
+F10,selection_notes,3,1.0,1.0,0.0
+F3,clean,3,0.6875,0.6875,0.0
+F3,selection_notes,3,0.59375,0.6875,0.09375
+F5,clean,3,0.1875,0.53125,0.34375
+F5,selection_notes,3,0.40625,0.59375,0.1875
+F7,clean,3,1.0,1.0,0.0
+F7,selection_notes,3,1.0,1.0,0.0

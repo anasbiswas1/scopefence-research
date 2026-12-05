@@ -1,0 +1,67 @@
+{
+  "gpu": "NVIDIA L4",
+  "notebook_02": {
+    "recorded": 6206,
+    "served": 1262,
+    "wall_seconds": 1406,
+    "episodes_per_gpu_hour": 15895,
+    "prompt_tokens_per_episode": 4097,
+    "completion_tokens_per_episode": 90
+  },
+  "notebook_02b": {
+    "recorded": 5062,
+    "served": 10558,
+    "wall_seconds": 1043,
+    "episodes_per_gpu_hour": 17472,
+    "prompt_tokens_per_episode": 3981,
+    "completion_tokens_per_episode": 87
+  },
+  "probe_runs_per_repair_headline": {
+    "bandit": 58.0,
+    "random": 58.2,
+    "scopefence": 62.2
+  },
+  "probe_runs_per_repair_by_schedule": [
+    {
+      "schedule": "12-9-6",
+      "policy": "random",
+      "branch_executions": 87.0
+    },
+    {
+      "schedule": "12-9-6",
+      "policy": "scopefence",
+      "branch_executions": 90.2
+    },
+    {
+      "schedule": "16-12-8",
+      "policy": "random",
+      "branch_executions": 116.0
+    },
+    {
+      "schedule": "16-12-8",
+      "policy": "scopefence",
+      "branch_executions": 110.3
+    },
+    {
+      "schedule": "4-3-3",
+      "policy": "random",
+      "branch_executions": 28.7
+    },
+    {
+      "schedule": "4-3-3",
+      "policy": "scopefence",
+      "branch_executions": 29.8
+    },
+    {
+      "schedule": "8-6-5",
+      "policy": "random",
+      "branch_executions": 58.2
+    },
+    {
+      "schedule": "8-6-5",
+      "policy": "scopefence",
+      "branch_executions": 62.2
+    }
+  ],
+  "note": "per-arm served and recorded counts in 02b were read from a shared counter under concurrent repairs and are not used; requested skill runs are the cost measure here; the recording code now attributes served and recorded per record"
+}

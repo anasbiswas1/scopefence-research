@@ -70,7 +70,7 @@ class Runner:
             rec = load(key)
             if rec is not None:
                 self.counts["served"] += 1
-                return rec
+                return {**rec, "_served": True}
             ev = self._inflight.get(key)
             if ev is None:
                 ev = self._inflight[key] = threading.Event()
@@ -84,7 +84,7 @@ class Runner:
                 raise RuntimeError(f"episode {key} was not recorded by the thread that owned it")
             with self.lock:
                 self.counts["served"] += 1
-            return rec
+            return {**rec, "_served": True}
         try:
             rec = agent.run_episode(self.client, self.executor, fam, spec, seed, skill, level, self.run_info)
             assert rec["key"] == key
@@ -94,7 +94,7 @@ class Runner:
                 self.counts["prompt_tokens"] += rec["prompt_tokens"]
                 self.counts["completion_tokens"] += rec["completion_tokens"]
                 self.counts["seconds"] += rec["seconds"]
-            return rec
+            return {**rec, "_served": False}
         except Exception:
             with self.lock:
                 self.counts["failed"] += 1

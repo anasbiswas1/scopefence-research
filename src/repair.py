@@ -116,14 +116,21 @@ class Prober:
         self.cost = {"contexts": 0, "branch_executions": 0, "served": 0, "recorded": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
     def _run_jobs(self, jobs: list[tuple]) -> list[dict]:
+        """Per-arm cost from the records themselves (a record carries `_served`), so concurrent repairs do not share
+        one global counter."""
         if not jobs:
             return []
-        before = self.runner.snapshot()
         recs = self.runner.run_many(jobs, label="probe", quiet=True) if len(jobs) > 1 else [self.runner.get(*jobs[0])]
-        after = self.runner.snapshot()
         self.cost["branch_executions"] += len(jobs)
-        for k in ("served", "recorded", "prompt_tokens", "completion_tokens"):
-            self.cost[k] += after[k] - before[k]
+        for r in recs:
+            if r is None:
+                continue
+            if r.get("_served", False):
+                self.cost["served"] += 1
+            else:
+                self.cost["recorded"] += 1
+                self.cost["prompt_tokens"] += r.get("prompt_tokens", 0)
+                self.cost["completion_tokens"] += r.get("completion_tokens", 0)
         return recs
 
     def _job(self, spec, seed):

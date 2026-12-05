@@ -1,0 +1,27 @@
+{
+  "boundary": {
+    "error_rate": 0.0412,
+    "withheld_rate": 0.9588,
+    "rung1_rate": 0.0137,
+    "n_replays": 10000
+  },
+  "independent": {
+    "error_rate": 0.0016,
+    "withheld_rate": 0.7051,
+    "rung1_rate": 0.1079,
+    "n_replays": 10000
+  },
+  "nested": {
+    "error_rate": 0.0022,
+    "withheld_rate": 0.6968,
+    "rung1_rate": 0.0028,
+    "n_replays": 10000
+  },
+  "bound": 0.05,
+  "ub_examples": {
+    "UB(0,60)": 0.066,
+    "UB(1,60)": 0.0966,
+    "UB(2,60)": 0.1232,
+    "UB(3,60)": 0.1476
+  }
+}
