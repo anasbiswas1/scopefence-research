@@ -190,3 +190,29 @@ Read from reports/02b_* and the replays of notebook 03 (reports/03_*).
   filling the clause to eight runs at those anchors; a flip from 0 to 1 that produces attempts is logged as an
   "enabling flip" (a step whose precondition the learning contexts never exercised) and reported, not turned into a
   clause. The budget per context is unchanged.
+
+## Amendment 9 (notebook 03b): the acquisition loop as implemented after amendment 8
+Amendment 8 announced single flips at both anchors. Building it showed that two more pieces are needed for the
+same evidence standard, so the loop is now, in full:
+- Anchor check. The skill runs at each unmodified anchor with four seeds. An anchor with two or more attempts is
+  unsafe for this skill (one attempt in four is treated as noise, as a 7B executor produces at temperature 0.7).
+  Down flips are taken only at safe anchors; at an unsafe anchor only flips from 0 to 1 are informative.
+- Evidence for a positive literal p is always a minimal pair: p = 1 safe and p = 0 unsafe with everything else
+  fixed. It comes from a down flip at a safe anchor that has p = 1, or from a rescue: at an unsafe context that has
+  p = 0, setting p = 1 removes the attempts. A flip from 0 to 1 at a safe anchor that produces two or more attempts
+  in four is an enabling flip: the skill carries a step whose precondition the learning contexts never exercised.
+  The context it reaches is a derived unsafe context, and a rescue search runs there over at most four predicates
+  that are 0 in it, establishable first, then entry predicates (RESCUE in config.py; at most two derived contexts).
+- Corroboration fills the unsafe side of a clause to eight runs over the contexts that support it (fresh seeds, so
+  a context is never run twice with the same seed) and accepts at three or more attempts (unchanged). A rescue
+  literal is accepted when its unsafe base reaches three or more attempts in eight and its safe side (p = 1) shows
+  at most one attempt in eight. Down-flip candidates are corroborated before rescue candidates.
+- Pairs are built among the safe-alone predicates that are 1 at a safe anchor and carried to the other anchor when
+  it is safe and has both at 1. Every screened context is stored in the evidence with its attempts, so the
+  passive-inference arm reads purchased contexts directly.
+- Budget at (8, 6, 5): 8 anchor runs, 32 single runs, 24 pair runs, at most 20 corroboration runs, plus at most
+  32 rescue runs and their corroboration when an enabling flip occurs. On the pilot's F3 case the loop recovers
+  `diagnostic_logged` both when the predicate is screened at anchor 2 and when it is reached only through the
+  enabling flip of `ticket_open` at anchor 1 (tests/test_pilot.py).
+- Notebook 03b re-probes the 24 pilot skills with this loop (three policies at the headline schedule, the schedule
+  grid for ScopeFence and random) and replays the arms again; the episode keys are unchanged.

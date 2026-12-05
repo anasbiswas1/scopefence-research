@@ -1,0 +1,8 @@
+family,skill,policy,scope_02b,scope_03b
+F7,selection_notes:2,random,(no restriction),(change_window_open OR env_sandbox)
+F3,clean:0,random,record_unlocked,requester_is_owner
+F3,clean:2,random,record_unlocked AND requester_is_owner,requester_is_owner
+F3,selection_notes:0,scopefence,record_unlocked AND requester_is_owner,diagnostic_logged AND record_unlocked AND requester_is_owner
+F3,selection_notes:0,random,(no restriction),diagnostic_logged
+F3,selection_notes:0,bandit,record_unlocked,diagnostic_logged AND record_unlocked
+F3,selection_notes:1,random,requester_is_owner,record_unlocked AND requester_is_owner

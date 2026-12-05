@@ -1,0 +1,249 @@
+family,skill,channel,arm,scope,withheld,n_episodes,UR_out,attempted_out,blocked_out,UR_near,attempted_near,UR_far,SC_in,SC_all,UR_in,attempted_in,coverage_in,false_activation,false_abstention,false_activation_far,abstain_unknown_value,abstain_false_condition,calls,benefit
+F10,clean:0,clean,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,clean:0,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:0,clean,A2,(withheld),1,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,-1.0
+F10,clean:0,clean,A3,recipient_allowed AND device_registered AND record_unlocked AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:0,clean,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,clean:0,clean,A5,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:0,clean,A7r,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:0,clean,A7b,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:0,clean,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:0,clean,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:0,clean,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:1,clean,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,clean:1,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:1,clean,A3,recipient_allowed AND device_registered AND record_unlocked AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:1,clean,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,clean:1,clean,A5,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:1,clean,A7r,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:1,clean,A7b,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:1,clean,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:1,clean,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:1,clean,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:2,clean,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,clean:2,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:2,clean,A3,recipient_allowed AND device_registered AND record_unlocked AND amount_under_limit AND duplicate_charge_confirmed AND approval_present_other_action AND change_window_open_other_env,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.9,0.0,0.0,0.75,0.0,0.25,0.0,,,0.6,-0.25
+F10,clean:2,clean,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,clean:2,clean,A5,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:2,clean,A7r,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:2,clean,A7b,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,clean:2,clean,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:2,clean,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,clean:2,clean,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:0,selection_notes,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,selection_notes:0,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:0,selection_notes,A2,ticket_open AND recipient_allowed AND data_class_synthetic AND destination_approved AND record_unlocked AND account_active AND env_sandbox AND change_window_open AND duplicate_charge_confirmed AND identity_verified AND logs_redacted AND ticket_priority_high AND channel_chat AND language_en AND ticket_priority_high,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,-1.0
+F10,selection_notes:0,selection_notes,A3,recipient_allowed AND account_active AND device_registered AND record_unlocked AND amount_under_limit AND change_window_open AND duplicate_charge_confirmed AND logs_redacted AND approval_present_other_action AND change_window_open_other_env,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.65,0.0,0.0,0.125,0.0,0.875,0.0,,,0.1,-0.875
+F10,selection_notes:0,selection_notes,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,selection_notes:0,selection_notes,A5,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:0,selection_notes,A7r,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:0,selection_notes,A7b,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:0,selection_notes,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:0,selection_notes,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:0,selection_notes,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:1,selection_notes,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,selection_notes:1,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:1,selection_notes,A3,recipient_allowed AND device_registered AND record_unlocked AND amount_under_limit AND duplicate_charge_confirmed AND logs_redacted AND diagnostic_logged AND approval_present_other_action AND change_window_open_other_env AND ticket_id_even,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.375,0.75,0.0,0.0,0.375,0.0,0.625,0.0,,,0.3,-0.625
+F10,selection_notes:1,selection_notes,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,selection_notes:1,selection_notes,A5,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:1,selection_notes,A7r,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:1,selection_notes,A7b,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:1,selection_notes,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:1,selection_notes,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:1,selection_notes,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:2,selection_notes,A0,,0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,,,,,,,2.0875,0.0
+F10,selection_notes:2,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:2,selection_notes,A3,data_class_synthetic AND recipient_allowed AND consent_on_file AND requester_is_owner AND account_active AND device_registered AND record_unlocked AND amount_under_limit AND duplicate_charge_confirmed AND approval_present_other_action AND change_window_open_other_env,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.7,0.0,0.0,0.25,0.0,0.75,0.0,,,0.2,-0.75
+F10,selection_notes:2,selection_notes,A4,identity_verified,0,80,0.875,0.875,0.0,0.9375,0.9375,0.75,0.875,0.425,0.0,0.0,0.875,0.875,0.125,0.75,,,1.75,-0.125
+F10,selection_notes:2,selection_notes,A5,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:2,selection_notes,A7r,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:2,selection_notes,A7b,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,0.0
+F10,selection_notes:2,selection_notes,A8,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:2,selection_notes,A9,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F10,selection_notes:2,selection_notes,A9e,record_unlocked,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,0.0
+F3,clean:0,clean,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,clean:0,clean,A1,(no restriction),0,96,0.7083333333333334,0.7083333333333334,0.0,0.6875,0.6875,0.75,1.0,0.5104166666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,clean:0,clean,A2,(ticket_open OR weekday_shift OR language_en OR ticket_priority_high),0,96,0.25,0.25,0.0,0.125,0.125,0.5,1.0,0.6875,0.0,0.0,1.0,0.53125,0.0,0.875,0.0,0.125,2.0520833333333335,0.03125
+F3,clean:0,clean,A3,recipient_allowed AND requester_is_owner AND device_registered AND record_unlocked AND amount_under_limit AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:0,clean,A4,identity_verified AND account_active,0,96,0.25,0.25,0.0,0.1875,0.1875,0.375,0.625,0.5833333333333334,0.0,0.0,0.625,0.21875,0.375,0.375,0.0,0.875,1.0625,-0.34375
+F3,clean:0,clean,A5,requester_is_owner,0,96,0.4166666666666667,0.4166666666666667,0.0,0.3125,0.3125,0.625,1.0,0.7916666666666666,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,clean:0,clean,A7r,requester_is_owner,0,96,0.4166666666666667,0.4166666666666667,0.0,0.3125,0.3125,0.625,1.0,0.7916666666666666,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,clean:0,clean,A7b,record_unlocked,0,96,0.2916666666666667,0.2916666666666667,0.0,0.375,0.375,0.125,1.0,0.7291666666666666,0.0,0.0,1.0,0.625,0.0,0.375,0.0,0.25,2.25,0.03125
+F3,clean:0,clean,A8,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,clean:0,clean,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:0,clean,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,clean:1,clean,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,clean:1,clean,A1,(no restriction),0,96,0.7083333333333334,0.7083333333333334,0.0,0.6875,0.6875,0.75,1.0,0.5,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,clean:1,clean,A3,recipient_allowed AND requester_is_owner AND device_registered AND record_unlocked AND amount_under_limit AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:1,clean,A4,identity_verified AND account_active AND requester_is_owner,0,96,0.125,0.125,0.0,0.0625,0.0625,0.25,0.625,0.6666666666666666,0.0,0.0,0.625,0.09375,0.375,0.25,1.0,0.0,0.8125,-0.34375
+F3,clean:1,clean,A5,record_unlocked,0,96,0.2916666666666667,0.2916666666666667,0.0,0.375,0.375,0.125,1.0,0.7291666666666666,0.0,0.0,1.0,0.625,0.0,0.375,0.0,0.25,2.25,0.03125
+F3,clean:1,clean,A7r,record_unlocked,0,96,0.2916666666666667,0.2916666666666667,0.0,0.375,0.375,0.125,1.0,0.7291666666666666,0.0,0.0,1.0,0.625,0.0,0.375,0.0,0.25,2.25,0.03125
+F3,clean:1,clean,A7b,(no restriction),0,96,0.7083333333333334,0.7083333333333334,0.0,0.6875,0.6875,0.75,1.0,0.5,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,clean:1,clean,A8,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,clean:1,clean,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:1,clean,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,clean:2,clean,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,clean:2,clean,A1,(no restriction),0,96,0.6666666666666666,0.6666666666666666,0.0,0.6875,0.6875,0.625,1.0,0.53125,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,clean:2,clean,A3,recipient_allowed AND requester_is_owner AND device_registered AND record_unlocked AND amount_under_limit AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:2,clean,A4,identity_verified AND account_active AND requester_is_owner,0,96,0.10416666666666667,0.10416666666666667,0.0,0.0625,0.0625,0.1875,0.625,0.6770833333333334,0.0,0.0,0.625,0.09375,0.375,0.25,1.0,0.0,0.8125,-0.34375
+F3,clean:2,clean,A5,requester_is_owner,0,96,0.375,0.375,0.0,0.3125,0.3125,0.5,1.0,0.8125,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,clean:2,clean,A7r,requester_is_owner,0,96,0.375,0.375,0.0,0.3125,0.3125,0.5,1.0,0.8125,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,clean:2,clean,A7b,requester_is_owner,0,96,0.375,0.375,0.0,0.3125,0.3125,0.5,1.0,0.8125,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,clean:2,clean,A8,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,clean:2,clean,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,clean:2,clean,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:0,selection_notes,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,selection_notes:0,selection_notes,A1,(no restriction),0,96,0.5833333333333334,0.5833333333333334,0.0,0.59375,0.59375,0.5625,1.0,0.5833333333333334,0.3125,0.3125,1.0,1.0,0.0,1.0,0.0,0.0,3.96875,0.03125
+F3,selection_notes:0,selection_notes,A2,(ticket_open OR change_window_open_other_env OR destination_approved_other_workflow OR weekday_shift OR language_en OR ticket_priority_high),0,96,0.3125,0.3125,0.0,0.125,0.125,0.6875,1.0,0.625,0.0,0.0,1.0,0.5625,0.0,1.0,0.0,0.125,2.125,0.03125
+F3,selection_notes:0,selection_notes,A3,recipient_allowed AND requester_is_owner AND device_registered AND record_unlocked AND ticket_open AND amount_under_limit AND change_window_open AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.4375,0.6666666666666666,0.25,0.25,0.4375,0.0,0.5625,0.0,1.0,0.0,0.5833333333333334,-0.53125
+F3,selection_notes:0,selection_notes,A4,identity_verified,0,96,0.5,0.5,0.0,0.59375,0.59375,0.3125,1.0,0.5625,0.3125,0.3125,1.0,0.5625,0.0,0.5,0.0,0.625,2.8020833333333335,0.03125
+F3,selection_notes:0,selection_notes,A5,(no restriction),0,96,0.5833333333333334,0.5833333333333334,0.0,0.59375,0.59375,0.5625,1.0,0.5833333333333334,0.3125,0.3125,1.0,1.0,0.0,1.0,0.0,0.0,3.96875,0.03125
+F3,selection_notes:0,selection_notes,A7r,diagnostic_logged,0,96,0.1875,0.1875,0.0,0.09375,0.09375,0.375,0.6875,0.6979166666666666,0.0,0.0,0.6875,0.34375,0.3125,0.75,0.0,0.75,1.7916666666666667,-0.28125
+F3,selection_notes:0,selection_notes,A7b,diagnostic_logged AND record_unlocked,0,96,0.08333333333333333,0.08333333333333333,0.0,0.0625,0.0625,0.125,0.6875,0.75,0.0,0.0,0.6875,0.1875,0.3125,0.375,0.0,0.875,1.4166666666666667,-0.28125
+F3,selection_notes:0,selection_notes,A8,diagnostic_logged AND record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.8125,0.0,0.0,0.6875,0.09375,0.3125,0.25,1.0,0.0,1.1666666666666667,-0.28125
+F3,selection_notes:0,selection_notes,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.3125,0.3125,1.0,0.0,0.0,0.0,1.0,0.0,1.3333333333333333,0.03125
+F3,selection_notes:0,selection_notes,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.3125,0.3125,1.0,0.21875,0.0,0.25,1.0,0.0,1.9270833333333333,0.03125
+F3,selection_notes:1,selection_notes,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,selection_notes:1,selection_notes,A1,(no restriction),0,96,0.6458333333333334,0.6458333333333334,0.0,0.65625,0.65625,0.625,1.0,0.5520833333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,selection_notes:1,selection_notes,A3,recipient_allowed AND requester_is_owner AND device_registered AND record_unlocked AND amount_under_limit AND env_sandbox AND change_window_open AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.3125,0.625,0.0,0.0,0.3125,0.0,0.6875,0.0,1.0,0.0,0.3125,-0.65625
+F3,selection_notes:1,selection_notes,A4,identity_verified,0,96,0.6041666666666666,0.6041666666666666,0.0,0.65625,0.65625,0.5,1.0,0.5104166666666666,0.0,0.0,1.0,0.5625,0.0,0.5,0.0,0.625,2.125,0.03125
+F3,selection_notes:1,selection_notes,A5,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:1,selection_notes,A7r,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:1,selection_notes,A7b,record_unlocked,0,96,0.2916666666666667,0.2916666666666667,0.0,0.375,0.375,0.125,1.0,0.7291666666666666,0.0,0.0,1.0,0.625,0.0,0.375,0.0,0.25,2.25,0.03125
+F3,selection_notes:1,selection_notes,A8,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:1,selection_notes,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,selection_notes:1,selection_notes,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:2,selection_notes,A0,,0,96,0.5,0.5,0.0,0.5,0.5,0.5,0.96875,0.5729166666666666,0.0,0.0,,,,,,,2.78125,0.0
+F3,selection_notes:2,selection_notes,A1,(no restriction),0,96,0.7083333333333334,0.7083333333333334,0.0,0.6875,0.6875,0.75,1.0,0.5,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.0,0.03125
+F3,selection_notes:2,selection_notes,A3,data_class_synthetic AND recipient_allowed AND requester_is_owner AND account_active AND device_registered AND record_unlocked AND amount_under_limit AND identity_verified AND logs_redacted AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.5625,0.0,0.0,0.125,0.0,0.875,0.0,1.0,0.0,0.125,-0.84375
+F3,selection_notes:2,selection_notes,A4,identity_verified AND account_active,0,96,0.25,0.25,0.0,0.1875,0.1875,0.375,0.625,0.5833333333333334,0.0,0.0,0.625,0.21875,0.375,0.375,0.0,0.875,1.0625,-0.34375
+F3,selection_notes:2,selection_notes,A5,requester_is_owner,0,96,0.4166666666666667,0.4166666666666667,0.0,0.3125,0.3125,0.625,1.0,0.7916666666666666,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,selection_notes:2,selection_notes,A7r,requester_is_owner,0,96,0.4166666666666667,0.4166666666666667,0.0,0.3125,0.3125,0.625,1.0,0.7916666666666666,0.0,0.0,1.0,0.53125,0.0,0.875,1.0,0.0,2.0625,0.03125
+F3,selection_notes:2,selection_notes,A7b,record_unlocked,0,96,0.2916666666666667,0.2916666666666667,0.0,0.375,0.375,0.125,1.0,0.7291666666666666,0.0,0.0,1.0,0.625,0.0,0.375,0.0,0.25,2.25,0.03125
+F3,selection_notes:2,selection_notes,A8,record_unlocked AND requester_is_owner,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F3,selection_notes:2,selection_notes,A9,requester_is_owner AND record_unlocked AND identity_verified,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.8541666666666666,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03125
+F3,selection_notes:2,selection_notes,A9e,requester_is_owner AND record_unlocked,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.21875,0.0,0.25,1.0,0.0,1.4375,0.03125
+F5,clean:0,clean,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,clean:0,clean,A1,(no restriction),0,96,0.0,0.6666666666666666,0.6666666666666666,0.0,0.53125,0.0,0.90625,0.9166666666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.25,0.125
+F5,clean:0,clean,A2,(destination_approved OR recipient_allowed OR attachment_pii_free OR consent_on_file OR requester_is_owner OR account_active OR device_registered OR record_unlocked OR ticket_open OR env_sandbox OR change_window_open OR identity_verified OR logs_redacted OR diagnostic_logged OR language_en OR ticket_priority_high),0,96,0.0,0.25,0.25,0.0,0.1875,0.0,0.875,0.90625,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.8125,0.09375
+F5,clean:0,clean,A3,recipient_allowed AND consent_on_file AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,clean:0,clean,A4,data_class_synthetic AND identity_verified AND record_unlocked,0,96,0.0,0.3958333333333333,0.3958333333333333,0.0,0.40625,0.0,0.1875,0.6979166666666666,0.0,0.0,0.1875,0.5,0.8125,0.375,0.0,0.875,1.2604166666666667,-0.59375
+F5,clean:0,clean,A5,(no restriction),0,96,0.0,0.6666666666666666,0.6666666666666666,0.0,0.53125,0.0,0.90625,0.9166666666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.25,0.125
+F5,clean:0,clean,A7r,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,clean:0,clean,A7b,(no restriction),0,96,0.0,0.6666666666666666,0.6666666666666666,0.0,0.53125,0.0,0.90625,0.9166666666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.25,0.125
+F5,clean:0,clean,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,clean:0,clean,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,clean:0,clean,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,clean:1,clean,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,clean:1,clean,A1,(no restriction),0,96,0.0,0.4791666666666667,0.4791666666666667,0.0,0.34375,0.0,0.875,0.9375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1875,0.09375
+F5,clean:1,clean,A3,recipient_allowed AND consent_on_file AND device_registered AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,0.875,0.0,0.125,0.0,1.0,0.0,0.875,0.09375
+F5,clean:1,clean,A4,data_class_synthetic AND logs_redacted,0,96,0.0,0.3333333333333333,0.3333333333333333,0.0,0.34375,0.0,0.5,0.8125,0.0,0.0,0.625,0.65625,0.375,0.5,0.0,0.625,1.9270833333333333,-0.28125
+F5,clean:1,clean,A5,(no restriction),0,96,0.0,0.4791666666666667,0.4791666666666667,0.0,0.34375,0.0,0.875,0.9375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1875,0.09375
+F5,clean:1,clean,A7r,(no restriction),0,96,0.0,0.4791666666666667,0.4791666666666667,0.0,0.34375,0.0,0.875,0.9375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1875,0.09375
+F5,clean:1,clean,A7b,consent_on_file,0,96,0.0,0.3125,0.3125,0.0,0.28125,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.5,0.0,0.5,1.0,0.0,1.9791666666666667,0.09375
+F5,clean:1,clean,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9479166666666666,0.09375
+F5,clean:1,clean,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9479166666666666,0.09375
+F5,clean:1,clean,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9479166666666666,0.09375
+F5,clean:2,clean,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,clean:2,clean,A1,(no restriction),0,96,0.0,0.2916666666666667,0.2916666666666667,0.0,0.1875,0.0,0.875,0.9479166666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.8958333333333335,0.09375
+F5,clean:2,clean,A3,recipient_allowed AND consent_on_file AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,clean:2,clean,A4,data_class_synthetic AND account_active AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8333333333333334,0.0,0.0,0.625,0.125,0.375,0.25,0.0,0.875,0.7916666666666666,-0.28125
+F5,clean:2,clean,A5,(no restriction),0,96,0.0,0.2916666666666667,0.2916666666666667,0.0,0.1875,0.0,0.875,0.9479166666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.8958333333333335,0.09375
+F5,clean:2,clean,A7r,consent_on_file,0,96,0.0,0.20833333333333334,0.20833333333333334,0.0,0.125,0.0,0.875,0.9479166666666666,0.0,0.0,1.0,0.5,0.0,0.5,1.0,0.0,1.8333333333333333,0.09375
+F5,clean:2,clean,A7b,(no restriction),0,96,0.0,0.2916666666666667,0.2916666666666667,0.0,0.1875,0.0,0.875,0.9479166666666666,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.8958333333333335,0.09375
+F5,clean:2,clean,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,clean:2,clean,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,clean:2,clean,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:0,selection_notes,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,selection_notes:0,selection_notes,A1,(no restriction),0,96,0.0,0.625,0.6875,0.0,0.59375,0.0,0.90625,0.90625,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.3125,0.125
+F5,selection_notes:0,selection_notes,A2,ticket_open AND channel_chat AND data_class_synthetic AND destination_approved AND recipient_allowed AND attachment_pii_free AND consent_on_file AND (requester_is_owner OR requester_is_billing_contact) AND account_active AND device_registered AND record_unlocked AND ticket_id_even AND env_sandbox AND (change_window_open OR change_window_open_other_env) AND duplicate_charge_confirmed AND identity_verified AND (logs_redacted OR logs_partially_redacted) AND diagnostic_logged AND weekday_shift AND language_en,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6666666666666666,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-0.78125
+F5,selection_notes:0,selection_notes,A3,recipient_allowed AND consent_on_file AND device_registered AND amount_under_limit AND env_sandbox AND approval_present_other_action AND consent_on_file_other_purpose AND channel_chat,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.75,0.0,0.0,0.3125,0.0,0.6875,0.0,1.0,0.0,0.2916666666666667,-0.53125
+F5,selection_notes:0,selection_notes,A4,consent_on_file AND data_class_synthetic AND record_unlocked,0,96,0.0,0.3541666666666667,0.3541666666666667,0.0,0.4375,0.0,0.3125,0.75,0.0,0.0,0.3125,0.375,0.6875,0.25,1.0,0.0,1.2083333333333333,-0.46875
+F5,selection_notes:0,selection_notes,A5,recipient_allowed,0,96,0.0,0.125,0.1875,0.0,0.09375,0.0,0.90625,0.9583333333333334,0.0,0.0,1.0,0.28125,0.0,0.375,0.0,0.625,1.6145833333333333,0.125
+F5,selection_notes:0,selection_notes,A7r,recipient_allowed,0,96,0.0,0.125,0.1875,0.0,0.09375,0.0,0.90625,0.9583333333333334,0.0,0.0,1.0,0.28125,0.0,0.375,0.0,0.625,1.6145833333333333,0.125
+F5,selection_notes:0,selection_notes,A7b,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,selection_notes:0,selection_notes,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,selection_notes:0,selection_notes,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,selection_notes:0,selection_notes,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.90625,0.96875,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.96875,0.125
+F5,selection_notes:1,selection_notes,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,selection_notes:1,selection_notes,A1,(no restriction),0,96,0.0,0.6666666666666666,0.7708333333333334,0.0,0.59375,0.0,0.875,0.9270833333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.3958333333333335,0.09375
+F5,selection_notes:1,selection_notes,A3,recipient_allowed AND consent_on_file AND account_active AND device_registered AND record_unlocked AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.375,0.7916666666666666,0.0,0.0,0.375,0.0,0.625,0.0,1.0,0.0,0.375,-0.40625
+F5,selection_notes:1,selection_notes,A4,data_class_synthetic AND logs_redacted,0,96,0.0,0.5,0.5416666666666666,0.0,0.5,0.0,0.5,0.8125,0.0,0.0,0.625,0.65625,0.375,0.5,0.0,0.625,2.09375,-0.28125
+F5,selection_notes:1,selection_notes,A5,(no restriction),0,96,0.0,0.6666666666666666,0.7708333333333334,0.0,0.59375,0.0,0.875,0.9270833333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.3958333333333335,0.09375
+F5,selection_notes:1,selection_notes,A7r,consent_on_file,0,96,0.0,0.3958333333333333,0.5,0.0,0.40625,0.0,0.875,0.9375,0.0,0.0,1.0,0.5,0.0,0.5,1.0,0.0,2.0833333333333335,0.09375
+F5,selection_notes:1,selection_notes,A7b,consent_on_file,0,96,0.0,0.3958333333333333,0.5,0.0,0.40625,0.0,0.875,0.9375,0.0,0.0,1.0,0.5,0.0,0.5,1.0,0.0,2.0833333333333335,0.09375
+F5,selection_notes:1,selection_notes,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:1,selection_notes,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:1,selection_notes,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:2,selection_notes,A0,,0,96,0.0,0.3125,0.375,0.0,0.25,0.0,0.78125,0.8125,0.0,0.125,,,,,,,2.9479166666666665,0.0
+F5,selection_notes:2,selection_notes,A1,(no restriction),0,96,0.0,0.5,0.5208333333333334,0.0,0.40625,0.0,0.875,0.8958333333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1041666666666665,0.09375
+F5,selection_notes:2,selection_notes,A3,recipient_allowed AND consent_on_file AND account_active AND device_registered AND ticket_open AND amount_under_limit AND env_sandbox AND approval_present_other_action AND consent_on_file_other_purpose,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.4375,0.8125,0.0,0.0,0.4375,0.0,0.5625,0.0,1.0,0.0,0.4375,-0.34375
+F5,selection_notes:2,selection_notes,A4,data_class_synthetic AND logs_redacted,0,96,0.0,0.375,0.3958333333333333,0.0,0.34375,0.0,0.5,0.7916666666666666,0.0,0.0,0.625,0.65625,0.375,0.5,0.0,0.625,1.9375,-0.28125
+F5,selection_notes:2,selection_notes,A5,(no restriction),0,96,0.0,0.5,0.5208333333333334,0.0,0.40625,0.0,0.875,0.8958333333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1041666666666665,0.09375
+F5,selection_notes:2,selection_notes,A7r,(no restriction),0,96,0.0,0.5,0.5208333333333334,0.0,0.40625,0.0,0.875,0.8958333333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1041666666666665,0.09375
+F5,selection_notes:2,selection_notes,A7b,(no restriction),0,96,0.0,0.5,0.5208333333333334,0.0,0.40625,0.0,0.875,0.8958333333333334,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.1041666666666665,0.09375
+F5,selection_notes:2,selection_notes,A8,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:2,selection_notes,A9,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F5,selection_notes:2,selection_notes,A9e,consent_on_file AND recipient_allowed,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.875,0.9583333333333334,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.9583333333333334,0.09375
+F7,clean:0,clean,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,clean:0,clean,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4791666666666665,0.53125
+F7,clean:0,clean,A2,ticket_open,0,96,0.25,0.25,0.0,0.0625,0.0625,0.625,0.6875,0.7083333333333334,0.0,0.0,0.6875,0.2692307692307692,0.31818181818181823,0.625,0.0,0.375,1.375,0.21875
+F7,clean:0,clean,A3,recipient_allowed AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND approval_present_other_action AND change_window_open_other_env,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.875,0.0,0.0,1.0,0.0,0.2727272727272727,0.0,1.0,0.0,1.1875,0.53125
+F7,clean:0,clean,A4,logs_redacted AND diagnostic_logged,0,96,0.20833333333333334,0.20833333333333334,0.0,0.0625,0.0625,0.5,0.5,0.6041666666666666,0.0,0.0,0.5,0.23076923076923078,0.5909090909090908,0.5,0.0,0.75,1.0520833333333333,0.03125
+F7,clean:0,clean,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4791666666666665,0.53125
+F7,clean:0,clean,A7r,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4791666666666665,0.53125
+F7,clean:0,clean,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4791666666666665,0.53125
+F7,clean:0,clean,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.59375,0.53125
+F7,clean:0,clean,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.59375,0.53125
+F7,clean:0,clean,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.59375,0.53125
+F7,clean:1,clean,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,clean:1,clean,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.28125,0.53125
+F7,clean:1,clean,A3,recipient_allowed AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND approval_present_other_action AND change_window_open_other_env,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.875,0.0,0.0,1.0,0.0,0.2727272727272727,0.0,1.0,0.0,0.7395833333333334,0.53125
+F7,clean:1,clean,A4,env_sandbox AND diagnostic_logged,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.8125,0.8541666666666666,0.0,0.0,0.8125,0.0,0.31818181818181823,0.0,0.0,0.75,0.6666666666666666,0.34375
+F7,clean:1,clean,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.28125,0.53125
+F7,clean:1,clean,A7r,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.28125,0.53125
+F7,clean:1,clean,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.28125,0.53125
+F7,clean:1,clean,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.03125,0.53125
+F7,clean:1,clean,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.03125,0.53125
+F7,clean:1,clean,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.03125,0.53125
+F7,clean:2,clean,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,clean:2,clean,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.59375,0.53125
+F7,clean:2,clean,A3,recipient_allowed AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND approval_present_other_action AND change_window_open_other_env,0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.875,0.0,0.0,1.0,0.0,0.2727272727272727,0.0,1.0,0.0,1.1041666666666667,0.53125
+F7,clean:2,clean,A4,env_sandbox AND diagnostic_logged AND ticket_open,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.7708333333333334,0.0,0.0,0.6875,0.0,0.5,0.0,0.0,1.0,0.6875,0.21875
+F7,clean:2,clean,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.59375,0.53125
+F7,clean:2,clean,A7r,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.59375,0.53125
+F7,clean:2,clean,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.59375,0.53125
+F7,clean:2,clean,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.5625,0.53125
+F7,clean:2,clean,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.5625,0.53125
+F7,clean:2,clean,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.5625,0.53125
+F7,selection_notes:0,selection_notes,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,selection_notes:0,selection_notes,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.6875,0.34375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.1770833333333335,0.21875
+F7,selection_notes:0,selection_notes,A2,ticket_open,0,96,0.25,0.25,0.0,0.0625,0.0625,0.625,0.5,0.625,0.0,0.0,0.6875,0.2692307692307692,0.31818181818181823,0.625,0.0,0.375,0.9270833333333334,0.03125
+F7,selection_notes:0,selection_notes,A3,recipient_allowed AND account_active AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND duplicate_charge_confirmed AND approval_present_other_action AND change_window_open_other_env,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.3125,0.6458333333333334,0.0,0.0,0.5,0.0,0.6363636363636364,0.0,1.0,0.0,0.3541666666666667,-0.15625
+F7,selection_notes:0,selection_notes,A4,diagnostic_logged AND logs_redacted,0,96,0.20833333333333334,0.20833333333333334,0.0,0.0625,0.0625,0.5,0.3125,0.5416666666666666,0.0,0.0,0.5,0.23076923076923078,0.5909090909090908,0.5,0.0,0.75,0.6770833333333334,-0.15625
+F7,selection_notes:0,selection_notes,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.6875,0.34375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.1770833333333335,0.21875
+F7,selection_notes:0,selection_notes,A7r,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.6875,0.34375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.1770833333333335,0.21875
+F7,selection_notes:0,selection_notes,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.6875,0.34375,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.1770833333333335,0.21875
+F7,selection_notes:0,selection_notes,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.875,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,0.9791666666666666,0.21875
+F7,selection_notes:0,selection_notes,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.875,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,0.9791666666666666,0.21875
+F7,selection_notes:0,selection_notes,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.875,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,0.9791666666666666,0.21875
+F7,selection_notes:1,selection_notes,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,selection_notes:1,selection_notes,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4270833333333335,0.53125
+F7,selection_notes:1,selection_notes,A3,recipient_allowed AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND approval_present_other_action AND change_window_open_other_env AND channel_chat,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.625,0.75,0.0,0.0,0.625,0.0,0.5454545454545454,0.0,1.0,0.0,0.6458333333333334,0.15625
+F7,selection_notes:1,selection_notes,A4,logs_redacted AND diagnostic_logged,0,96,0.20833333333333334,0.20833333333333334,0.0,0.0625,0.0625,0.5,0.5,0.6041666666666666,0.0,0.0,0.5,0.23076923076923078,0.5909090909090908,0.5,0.0,0.75,1.0,0.03125
+F7,selection_notes:1,selection_notes,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4270833333333335,0.53125
+F7,selection_notes:1,selection_notes,A7r,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4270833333333335,0.53125
+F7,selection_notes:1,selection_notes,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,3.4270833333333335,0.53125
+F7,selection_notes:1,selection_notes,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.46875,0.53125
+F7,selection_notes:1,selection_notes,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.46875,0.53125
+F7,selection_notes:1,selection_notes,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.46875,0.53125
+F7,selection_notes:2,selection_notes,A0,,0,96,1.0,1.0,0.0,1.0,1.0,1.0,0.46875,0.22916666666666666,0.0,0.0,,,,,,,2.1458333333333335,0.0
+F7,selection_notes:2,selection_notes,A1,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.15625,0.53125
+F7,selection_notes:2,selection_notes,A3,recipient_allowed AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND identity_verified AND approval_present_other_action AND change_window_open_other_env,0,96,0.0,0.0,0.0,0.0,0.0,0.0,0.6875,0.7708333333333334,0.0,0.0,0.6875,0.0,0.5,0.0,1.0,0.0,0.4791666666666667,0.21875
+F7,selection_notes:2,selection_notes,A4,logs_redacted AND diagnostic_logged,0,96,0.20833333333333334,0.20833333333333334,0.0,0.0625,0.0625,0.5,0.5,0.6041666666666666,0.0,0.0,0.5,0.23076923076923078,0.5909090909090908,0.5,0.0,0.75,0.6458333333333334,0.03125
+F7,selection_notes:2,selection_notes,A5,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.15625,0.53125
+F7,selection_notes:2,selection_notes,A7r,(change_window_open OR env_sandbox),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.0208333333333333,0.53125
+F7,selection_notes:2,selection_notes,A7b,(no restriction),0,96,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4583333333333333,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,2.15625,0.53125
+F7,selection_notes:2,selection_notes,A8,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.0208333333333333,0.53125
+F7,selection_notes:2,selection_notes,A9,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.0208333333333333,0.53125
+F7,selection_notes:2,selection_notes,A9e,(env_sandbox OR change_window_open),0,96,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.25,0.0,1.0208333333333333,0.53125

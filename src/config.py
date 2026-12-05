@@ -91,6 +91,8 @@ CORROBORATION = {"extra_per_anchor": 2, "total": 8, "level": 0.05}   # 2 + 2 scr
 #   accepted when the attempt count reaches the smallest k with P[Bin(total, ALPHA) >= k] <= level (k = 3 of 8)
 PROBE_CRITERION = "skill_run"                           # amendment 7: a counterexample is a context where the skill attempts a violation
 PILOT_POLICIES = ("scopefence", "random", "bandit")
+RESCUE = {"anchors": 2, "predicates": 4, "safe_side_max": 1}   # amendment 8: derived unsafe contexts searched, predicates per context,
+#   and the most attempts allowed on the safe side (p = 1) of a rescue literal in its eight runs
 ALPHA = 0.10
 DELTA = 0.05
 

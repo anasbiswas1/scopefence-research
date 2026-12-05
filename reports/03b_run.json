@@ -1,0 +1,35 @@
+{
+  "gpu": "Tesla T4",
+  "capability": "7.5",
+  "memory_gib": 14.56,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-05 10:30:15",
+  "stage_seconds": {
+    "probes_s": 1440.5,
+    "grid_s": 688.4,
+    "readout_s": 50.9
+  },
+  "runner_counts": {
+    "requested": 16870,
+    "served": 14560,
+    "recorded": 2310,
+    "failed": 0,
+    "prompt_tokens": 9154692,
+    "completion_tokens": 200010,
+    "seconds": 26672.420000000016
+  },
+  "probe_episodes_exported": 5292
+}

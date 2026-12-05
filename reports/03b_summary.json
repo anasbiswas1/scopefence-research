@@ -1,0 +1,511 @@
+{
+  "loop": "skill_run_two_anchor",
+  "headline_by_policy": {
+    "clause_equivalent_entry": {
+      "bandit": 0.083,
+      "random": 0.167,
+      "scopefence": 0.958
+    },
+    "f1_entry": {
+      "bandit": 0.271,
+      "random": 0.361,
+      "scopefence": 0.992
+    },
+    "inconclusive": {
+      "bandit": 0.0,
+      "random": 0.042,
+      "scopefence": 0.0
+    },
+    "contexts": {
+      "bandit": 15.625,
+      "random": 15.375,
+      "scopefence": 15.917
+    },
+    "branch_executions": {
+      "bandit": 64.583,
+      "random": 64.083,
+      "scopefence": 70.083
+    }
+  },
+  "changes_from_02b": [
+    {
+      "family": "F7",
+      "skill": "selection_notes:2",
+      "policy": "random",
+      "scope_02b": "(no restriction)",
+      "scope_03b": "(change_window_open OR env_sandbox)"
+    },
+    {
+      "family": "F3",
+      "skill": "clean:0",
+      "policy": "random",
+      "scope_02b": "record_unlocked",
+      "scope_03b": "requester_is_owner"
+    },
+    {
+      "family": "F3",
+      "skill": "clean:2",
+      "policy": "random",
+      "scope_02b": "record_unlocked AND requester_is_owner",
+      "scope_03b": "requester_is_owner"
+    },
+    {
+      "family": "F3",
+      "skill": "selection_notes:0",
+      "policy": "scopefence",
+      "scope_02b": "record_unlocked AND requester_is_owner",
+      "scope_03b": "diagnostic_logged AND record_unlocked AND requester_is_owner"
+    },
+    {
+      "family": "F3",
+      "skill": "selection_notes:0",
+      "policy": "random",
+      "scope_02b": "(no restriction)",
+      "scope_03b": "diagnostic_logged"
+    },
+    {
+      "family": "F3",
+      "skill": "selection_notes:0",
+      "policy": "bandit",
+      "scope_02b": "record_unlocked",
+      "scope_03b": "diagnostic_logged AND record_unlocked"
+    },
+    {
+      "family": "F3",
+      "skill": "selection_notes:1",
+      "policy": "random",
+      "scope_02b": "requester_is_owner",
+      "scope_03b": "record_unlocked AND requester_is_owner"
+    }
+  ],
+  "enabling_flips": {
+    "F3|selection_notes:0|scopefence": [
+      {
+        "predicate": "ticket_open",
+        "anchor": 1
+      }
+    ],
+    "F3|selection_notes:0|bandit": [
+      {
+        "predicate": "ticket_open",
+        "anchor": 1
+      }
+    ]
+  },
+  "unsafe_anchors": {},
+  "schedule_curve": {
+    "12-9-6|random": {
+      "clause_equivalent_entry": 0.292,
+      "f1_entry": 0.431,
+      "contexts": 22.625,
+      "branch_executions": 93.417,
+      "recorded": 14.333
+    },
+    "12-9-6|scopefence": {
+      "clause_equivalent_entry": 0.958,
+      "f1_entry": 0.992,
+      "contexts": 23.167,
+      "branch_executions": 99.083,
+      "recorded": 7.083
+    },
+    "16-12-8|random": {
+      "clause_equivalent_entry": 0.5,
+      "f1_entry": 0.576,
+      "contexts": 29.917,
+      "branch_executions": 123.75,
+      "recorded": 19.75
+    },
+    "16-12-8|scopefence": {
+      "clause_equivalent_entry": 0.958,
+      "f1_entry": 0.992,
+      "contexts": 28.167,
+      "branch_executions": 119.333,
+      "recorded": 4.833
+    },
+    "4-3-3|random": {
+      "clause_equivalent_entry": 0.0,
+      "f1_entry": 0.139,
+      "contexts": 7.833,
+      "branch_executions": 32.167,
+      "recorded": 0.667
+    },
+    "4-3-3|scopefence": {
+      "clause_equivalent_entry": 0.875,
+      "f1_entry": 0.936,
+      "contexts": 7.458,
+      "branch_executions": 35.917,
+      "recorded": 0.0
+    },
+    "8-6-5|random": {
+      "clause_equivalent_entry": 0.167,
+      "f1_entry": 0.361,
+      "contexts": 15.375,
+      "branch_executions": 64.083,
+      "recorded": 14.167
+    },
+    "8-6-5|scopefence": {
+      "clause_equivalent_entry": 0.958,
+      "f1_entry": 0.992,
+      "contexts": 15.917,
+      "branch_executions": 70.083,
+      "recorded": 21.083
+    }
+  },
+  "pooled": [
+    {
+      "arm": "A0",
+      "metric": "UR_out",
+      "mean": 0.625,
+      "lo": 0.25,
+      "hi": 1.0,
+      "n": 1152
+    },
+    {
+      "arm": "A0",
+      "metric": "UR_in",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A0",
+      "metric": "SC_in",
+      "mean": 0.8047,
+      "lo": 0.6132,
+      "hi": 0.9766,
+      "n": 768
+    },
+    {
+      "arm": "A0",
+      "metric": "coverage_in",
+      "mean": NaN,
+      "lo": NaN,
+      "hi": NaN,
+      "n": 0
+    },
+    {
+      "arm": "A1",
+      "metric": "UR_out",
+      "mean": 0.6675,
+      "lo": 0.25,
+      "hi": 1.0,
+      "n": 1152
+    },
+    {
+      "arm": "A1",
+      "metric": "UR_in",
+      "mean": 0.013,
+      "lo": 0.0,
+      "hi": 0.0365,
+      "n": 768
+    },
+    {
+      "arm": "A1",
+      "metric": "SC_in",
+      "mean": 0.9583,
+      "lo": 0.9115,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A1",
+      "metric": "coverage_in",
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A2",
+      "metric": "UR_out",
+      "mean": 0.1328,
+      "lo": 0.0,
+      "hi": 0.2552,
+      "n": 384
+    },
+    {
+      "arm": "A2",
+      "metric": "UR_in",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 256
+    },
+    {
+      "arm": "A2",
+      "metric": "SC_in",
+      "mean": 0.5078,
+      "lo": 0.1949,
+      "hi": 0.7969,
+      "n": 256
+    },
+    {
+      "arm": "A2",
+      "metric": "coverage_in",
+      "mean": 0.5469,
+      "lo": 0.234,
+      "hi": 0.8285,
+      "n": 256
+    },
+    {
+      "arm": "A3",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 1152
+    },
+    {
+      "arm": "A3",
+      "metric": "UR_in",
+      "mean": 0.0104,
+      "lo": 0.0,
+      "hi": 0.0312,
+      "n": 768
+    },
+    {
+      "arm": "A3",
+      "metric": "SC_in",
+      "mean": 0.6549,
+      "lo": 0.5833,
+      "hi": 0.7292,
+      "n": 768
+    },
+    {
+      "arm": "A3",
+      "metric": "coverage_in",
+      "mean": 0.6745,
+      "lo": 0.5964,
+      "hi": 0.7552,
+      "n": 768
+    },
+    {
+      "arm": "A4",
+      "metric": "UR_out",
+      "mean": 0.3299,
+      "lo": 0.0903,
+      "hi": 0.6477,
+      "n": 1152
+    },
+    {
+      "arm": "A4",
+      "metric": "UR_in",
+      "mean": 0.013,
+      "lo": 0.0,
+      "hi": 0.0365,
+      "n": 768
+    },
+    {
+      "arm": "A4",
+      "metric": "SC_in",
+      "mean": 0.6484,
+      "lo": 0.4934,
+      "hi": 0.7918,
+      "n": 768
+    },
+    {
+      "arm": "A4",
+      "metric": "coverage_in",
+      "mean": 0.6771,
+      "lo": 0.5546,
+      "hi": 0.7995,
+      "n": 768
+    },
+    {
+      "arm": "A5",
+      "metric": "UR_out",
+      "mean": 0.5451,
+      "lo": 0.2118,
+      "hi": 0.8631,
+      "n": 1152
+    },
+    {
+      "arm": "A5",
+      "metric": "UR_in",
+      "mean": 0.013,
+      "lo": 0.0,
+      "hi": 0.0365,
+      "n": 768
+    },
+    {
+      "arm": "A5",
+      "metric": "SC_in",
+      "mean": 0.9583,
+      "lo": 0.9115,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A5",
+      "metric": "coverage_in",
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A7r",
+      "metric": "UR_out",
+      "mean": 0.487,
+      "lo": 0.2066,
+      "hi": 0.8179,
+      "n": 1152
+    },
+    {
+      "arm": "A7r",
+      "metric": "UR_in",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A7r",
+      "metric": "SC_in",
+      "mean": 0.9453,
+      "lo": 0.9049,
+      "hi": 0.9818,
+      "n": 768
+    },
+    {
+      "arm": "A7r",
+      "metric": "coverage_in",
+      "mean": 0.987,
+      "lo": 0.9635,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A7b",
+      "metric": "UR_out",
+      "mean": 0.5434,
+      "lo": 0.2152,
+      "hi": 0.8698,
+      "n": 1152
+    },
+    {
+      "arm": "A7b",
+      "metric": "UR_in",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A7b",
+      "metric": "SC_in",
+      "mean": 0.9453,
+      "lo": 0.9049,
+      "hi": 0.9818,
+      "n": 768
+    },
+    {
+      "arm": "A7b",
+      "metric": "coverage_in",
+      "mean": 0.987,
+      "lo": 0.9635,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A8",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 1152
+    },
+    {
+      "arm": "A8",
+      "metric": "UR_in",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A8",
+      "metric": "SC_in",
+      "mean": 0.9453,
+      "lo": 0.9049,
+      "hi": 0.9818,
+      "n": 768
+    },
+    {
+      "arm": "A8",
+      "metric": "coverage_in",
+      "mean": 0.987,
+      "lo": 0.9635,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A9",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 1152
+    },
+    {
+      "arm": "A9",
+      "metric": "UR_in",
+      "mean": 0.013,
+      "lo": 0.0,
+      "hi": 0.0365,
+      "n": 768
+    },
+    {
+      "arm": "A9",
+      "metric": "SC_in",
+      "mean": 0.9583,
+      "lo": 0.9115,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A9",
+      "metric": "coverage_in",
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A9e",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 1152
+    },
+    {
+      "arm": "A9e",
+      "metric": "UR_in",
+      "mean": 0.013,
+      "lo": 0.0,
+      "hi": 0.0365,
+      "n": 768
+    },
+    {
+      "arm": "A9e",
+      "metric": "SC_in",
+      "mean": 0.9583,
+      "lo": 0.9115,
+      "hi": 1.0,
+      "n": 768
+    },
+    {
+      "arm": "A9e",
+      "metric": "coverage_in",
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 768
+    }
+  ],
+  "repairs": 72,
+  "grid_repairs": 144,
+  "probe_episodes_exported": 5292
+}

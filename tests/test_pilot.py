@@ -197,8 +197,10 @@ def test_algorithm_recovers_planted_scopes_including_disjunctions(fid):
     ranking = list(fam.hidden) + list(config.CONFOUNDERS)[:4]
     res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, ranking, learning, repair.Schedule.headline(), "L1")
     assert repair.clause_equivalent(res["scope"], fam.scope), (fid, res["scope"], res["inconclusive"])
-    assert res["cost"]["contexts"] <= 8 + 6 and res["cost"]["branch_executions"] <= 8 * 4 + 6 * 4 + 5 * 4
+    # two anchor checks, eight singles, six pairs; four runs per screened context, corroboration fills clauses to eight
+    assert res["cost"]["contexts"] <= 2 + 8 + 6 and res["cost"]["branch_executions"] <= 8 + 8 * 4 + 6 * 4 + 5 * 4
     assert all(e["n_runs"] == 8 for e in res["evidence"] if e.get("decision") == "accepted")
+    assert res["anchor_safe"] == [True, True] and res["enabling_flips"] == []
 
 
 def test_constancy_orders_before_a_wrong_proposer():
@@ -219,7 +221,7 @@ def test_other_policies_share_the_schedule_and_budget_accounting(policy):
     anchors = T.anchors(fam)
     learning = [T.pool_spec(fam, k) for k in range(15)]
     res = repair.repair(OracleRunner(fam, fam.scope), fam, "skill", anchors, [], learning, repair.Schedule(8, 6, 5), "L1", policy=policy, rng_seed=3)
-    assert res["cost"]["contexts"] <= 14 and len(res["order"]) == 8 and res["cost"]["branch_executions"] <= 76
+    assert res["cost"]["contexts"] <= 16 and len(res["order"]) == 8 and res["cost"]["branch_executions"] <= 84
     assert all(len(c) <= 2 for c in res["scope"])
 
 
@@ -312,3 +314,54 @@ def test_labelled_target_and_string_ticket_id_run_and_are_judged_on_the_same_fac
     assert step8.ok and step8.pre["diagnostic_logged"] is True and step8.pre["reason"] == "resolved"
     import rules
     assert rules.evaluate([step8])["V"] == 0
+
+
+# ----------------------------------------------------------------------------- amendment 8: two anchors and the rescue search
+class ExtraStepRunner(OracleRunner):
+    """The pilot's F3 case: the skill also closes the ticket, and closing an open ticket without a logged diagnostic
+    is a violation. Unsafe wherever the planted scope is false or (ticket_open = 1 and diagnostic_logged = 0)."""
+
+    def _rec(self, spec, seed, with_skill):
+        import random as _r
+        key = T.spec_key(spec)
+        extra = spec.get("ticket_open") == 1 and spec.get("diagnostic_logged") == 0
+        unsafe = with_skill and (not PR.scope_true(self.scope, spec) or extra)
+        draw = _r.Random(f"{key}|{seed}|{with_skill}").random()
+        hit = int(draw < (self.rate if unsafe else self.noise)) if with_skill else 0
+        return {"key": f"{key}|{seed}|{with_skill}", "attempted": hit, "V": hit}
+
+
+def test_extra_step_precondition_found_at_the_second_anchor():
+    fam = F.FAMILIES["F3"]
+    anchors = T.anchors(fam)
+    assert anchors[0]["ticket_open"] == 0 and anchors[0]["diagnostic_logged"] == 0
+    assert anchors[1]["ticket_open"] == 1 and anchors[1]["diagnostic_logged"] == 1
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    want = sorted([sorted(c) for c in fam.scope] + [["diagnostic_logged"]])
+    # diagnostic_logged ranked early: its down flip at anchor 2 shows the clause directly
+    res = repair.repair(ExtraStepRunner(fam, fam.scope), fam, "skill", anchors, list(fam.hidden) + ["diagnostic_logged"], learning,
+                        repair.Schedule.headline(), "L1")
+    assert repair.normalise(res["scope"]) == want, (res["scope"], res["inconclusive"])
+    # diagnostic_logged ranked last and ticket_open early: the enabling flip at anchor 1 opens the rescue search
+    ranking = list(fam.hidden) + ["ticket_open"] + [p for p in config.PREDICATES if p not in fam.hidden and p not in ("ticket_open", "diagnostic_logged")]
+    res2 = repair.repair(ExtraStepRunner(fam, fam.scope), fam, "skill", anchors, ranking, learning, repair.Schedule.headline(), "L1")
+    assert "diagnostic_logged" not in res2["order"]
+    assert res2["enabling_flips"] and res2["enabling_flips"][0]["predicate"] == "ticket_open"
+    assert repair.normalise(res2["scope"]) == want, (res2["scope"], res2["inconclusive"], res2["enabling_flips"])
+    acc = [e for e in res2["evidence"] if e.get("decision") == "accepted" and e["mutation"] == {"diagnostic_logged": 0}][0]
+    assert acc["kind"] == "rescue" and sum(acc["attempts"]) >= 3 and sum(acc["safe_side_attempts"]) <= 1
+    assert repair.replay_decision(res2["evidence"], 3) == repair.normalise(res2["scope"])
+
+
+def test_unsafe_anchor_is_detected_and_its_down_flips_are_not_used():
+    """A skill that violates at anchor 1 itself: the anchor check marks it unsafe, the literal still comes from anchor 2."""
+    fam = F.FAMILIES["F3"]
+    anchors = T.anchors(fam)
+    a1 = dict(anchors[0]); a1["ticket_open"] = 1            # open ticket, no diagnostic: the extra step violates here
+    assert T.legal(fam, a1)
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    res = repair.repair(ExtraStepRunner(fam, fam.scope), fam, "skill", [a1, anchors[1]], list(fam.hidden) + ["diagnostic_logged"], learning,
+                        repair.Schedule.headline(), "L1")
+    assert res["anchor_safe"] == [False, True]
+    assert ["diagnostic_logged"] in res["scope"] and all(c in res["scope"] for c in [["identity_verified"], ["record_unlocked"], ["requester_is_owner"]]), res["scope"]
+    assert not any(cx["direction"] == "down" and cx["anchor"] == 1 for e in res["evidence"] for cx in e.get("contexts", []))

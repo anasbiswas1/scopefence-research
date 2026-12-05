@@ -78,11 +78,17 @@ def proposer_scope(ranking: list[str], learning: list[dict], k: int = 3) -> list
     return out
 
 
-def purchased_contexts(res: dict, anchor: dict) -> list[tuple[dict, list[int]]]:
-    """(spec at anchor 1, attempt list) for every screened context of a repair result."""
+def purchased_contexts(res: dict, anchor: dict | None = None) -> list[tuple[dict, list[int]]]:
+    """(spec, attempt list) for every screened context of a repair result. Results from amendment 8 carry the
+    contexts themselves; older results carry one mutation per entry, applied to the first anchor."""
     out = []
     for e in res["evidence"]:
-        if e.get("phase") in ("single", "pair"):
+        if e.get("phase") not in ("single", "pair", "rescue"):
+            continue
+        if e.get("contexts"):
+            for cx in e["contexts"]:
+                out.append((cx["spec"], list(cx["attempts"])))
+        elif anchor is not None:
             spec = dict(anchor)
             spec.update(e["mutation"])
             attempts = e.get("attempts") or e.get("attempts_screen") or []
@@ -249,6 +255,8 @@ def cluster_bootstrap(groups: dict, n_boot: int = 1000, level: float = 0.90, see
 
 def pooled_metric(frames: dict, arm: str, column: str, sets: tuple, skills_filter=None, n_boot: int = 1000) -> dict:
     """Pooled episode-level mean of `column` over the given sets for one arm, with a family-cluster interval."""
+    if arm == "A0" and column == "active":               # activation is not defined for the no-skill arm
+        return {"mean": np.nan, "lo": np.nan, "hi": np.nan, "n": 0}
     groups = defaultdict(list)
     for (fid, lab, a), rep in frames.items():
         if a != arm or (skills_filter and not skills_filter(lab)):
