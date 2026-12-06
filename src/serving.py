@@ -102,7 +102,8 @@ def start(executor: str, log_dir: str = "/content", timeout: int = 1800) -> subp
     if port_open(config.SERVE["port"]):
         print(f"server already on port {config.SERVE['port']}")
         return None
-    attempts = [None] if config.QUANTIZATION else [None, FALLBACK_QUANTIZATION]
+    fallback = "awq" if "awq" in config.EXECUTORS[executor]["model"].lower() else FALLBACK_QUANTIZATION
+    attempts = [None] if config.QUANTIZATION else [None, fallback]
     for k, q in enumerate(attempts):
         try:
             return _launch(executor, log, q, timeout)
@@ -111,7 +112,7 @@ def start(executor: str, log_dir: str = "/content", timeout: int = 1800) -> subp
                 raise
             shutil.copy(log, log.with_name("vllm_agent_automatic.log"))
             print(f"the automatic kernel choice did not start; last lines:\n{_tail(log, 15)}\n"
-                  f"retrying with --quantization {FALLBACK_QUANTIZATION}", flush=True)
+                  f"retrying with --quantization {fallback}", flush=True)
 
 
 def stop(proc: subprocess.Popen | None):

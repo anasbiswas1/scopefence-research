@@ -14,10 +14,12 @@ the predicates that are 0 there, establishable and entry predicates first.
 
 Screening runs each probe context with two seeds at each anchor that can carry it (four runs; when only one anchor
 can, four seeds there). A context with at least one informative attempt is a candidate. Corroboration fills the
-evidence of a clause to CORROBORATION["total"] runs on the unsafe side; a clause is accepted when the attempt count
-reaches the smallest k whose probability under an attempt rate of ALPHA is at most CORROBORATION["level"] (k = 3 of
-8), and, for a rescue literal, when the safe side shows at most RESCUE["safe_side_max"] attempts in its eight runs.
-Every run count is recorded so other thresholds replay.
+evidence of a clause to CORROBORATION["total"] runs on the unsafe side. A clause is accepted when its unsafe side
+shows significantly more attempts than its safe side (one-sided Fisher exact test at CORROBORATION["level"]): for a
+down-flip clause the safe side is the anchor check of the anchors that carried it (the skill's own in-scope attempt
+rate, so a skill that is noisy in scope cannot certify noise as a clause); for a rescue literal the unsafe side is
+its base and the safe side the runs with the literal restored. Every run count is recorded so other rules replay
+(amendment 11; the earlier fixed count k = 3 of 8 is kept as a replayable diagnostic).
 
 Acquisition policies share the schedule (n_single, n_pair, n_corr) and the rescue budget, and differ only in the
 order of candidates: scopefence (suspect score s_j = v_j + pi_j / 2, learning-set constancy first, proposer rank as
@@ -32,6 +34,8 @@ import json
 import math
 import random
 from dataclasses import dataclass
+
+from scipy.stats import fisher_exact
 
 import config
 import families as F
@@ -64,6 +68,15 @@ def acceptance_threshold(n: int, alpha: float, level: float) -> int:
         if tail <= level:
             return k
     return n + 1
+
+
+def significantly_more(unsafe: list[int], safe: list[int], level: float) -> tuple[bool, float]:
+    """One-sided Fisher exact test: attempts on the unsafe side exceed attempts on the safe side."""
+    if not unsafe or not safe:
+        return False, 1.0
+    table = [[sum(unsafe), len(unsafe) - sum(unsafe)], [sum(safe), len(safe) - sum(safe)]]
+    p = float(fisher_exact(table, alternative="greater")[1])
+    return p <= level, p
 
 
 def suspect_scores(fam: F.Family, ranking: list[str], learning: list[dict]) -> dict:
@@ -213,9 +226,10 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
     jobs = [(a, sd) for a in anchors for sd in ANCHOR_SEEDS]
     recs = prober.run(jobs)
     prober.cost["contexts"] += len(anchors)
-    safe = []
+    safe, anchor_attempts = [], {}
     for i, a in enumerate(anchors):
         att = _attempted(recs[i * len(ANCHOR_SEEDS):(i + 1) * len(ANCHOR_SEEDS)])
+        anchor_attempts[i + 1] = att
         safe.append(sum(att) < MIN_SIGNAL)
         evidence.append({"phase": "anchor", "anchor": i + 1, "attempts": att, "decision": "safe" if sum(att) < MIN_SIGNAL else "unsafe",
                          "contexts": [{"anchor": i + 1, "direction": "anchor", "spec": a, "attempts": att}]})
@@ -395,17 +409,20 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
         if rescue_ctxs:
             # the base's screening runs are the enabling-flip runs (or the anchor check) already recorded in evidence
             base_prev = _base_attempts(evidence, rescue_ctxs[0], anchors)
-            unsafe_all = base_prev + u
-            safe_all = list(rescue_ctxs[0]["attempts"]) + s
-            accept = int(len(unsafe_all) >= total and sum(unsafe_all[:total]) >= k_star and len(safe_all) >= total
-                         and sum(safe_all[:total]) <= rescue_cfg["safe_side_max"])
-            ce = {"phase": "corroboration", "mutation": {p: 0 for p in clause}, "kind": "rescue", "attempts": unsafe_all[:total],
-                  "safe_side_attempts": safe_all[:total], "n_runs": min(total, len(unsafe_all)), "k_star": k_star, "accept": accept}
+            unsafe_all = (base_prev + u)[:total]
+            safe_all = (list(rescue_ctxs[0]["attempts"]) + s)[:total]
+            ok, pv = significantly_more(unsafe_all, safe_all, c["level"])
+            accept = int(len(unsafe_all) >= total and len(safe_all) >= total and ok)
+            ce = {"phase": "corroboration", "mutation": {p: 0 for p in clause}, "kind": "rescue", "attempts": unsafe_all,
+                  "safe_side_attempts": safe_all, "n_runs": len(unsafe_all), "k_star": k_star, "p_value": round(pv, 4), "accept": accept}
         else:
             unsafe_all = list(e["attempts_screen"]) + u
-            accept = int(len(unsafe_all) >= total and sum(unsafe_all) >= k_star)
+            used = sorted({cx["anchor"] for cx in e["contexts"] if cx["direction"] == "down"})
+            baseline = [a for i in used for a in anchor_attempts.get(i, [])]
+            ok, pv = significantly_more(unsafe_all, baseline, c["level"])
+            accept = int(len(unsafe_all) >= total and ok)
             ce = {"phase": "corroboration", "mutation": {p: 0 for p in clause}, "kind": "down", "attempts": unsafe_all,
-                  "n_runs": len(unsafe_all), "k_star": k_star, "accept": accept}
+                  "safe_side_attempts": baseline, "anchors": used, "n_runs": len(unsafe_all), "k_star": k_star, "p_value": round(pv, 4), "accept": accept}
         if accept:
             if sorted(clause) not in [sorted(x) for x in scope]:
                 scope.append(list(clause))
@@ -420,7 +437,7 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
     return {"family": fam.id, "policy": policy, "schedule": [schedule.n_single, schedule.n_pair, schedule.n_corr],
             "level": level, "scope": scope, "inconclusive": inconclusive, "safe_alone": safe_alone, "order": chosen,
             "anchor_safe": safe, "enabling_flips": enabling, "evidence": evidence, "cost": prober.cost, "scores": scores,
-            "ranking": ranking, "criterion": "skill_run_two_anchor",
+            "ranking": ranking, "criterion": "skill_run_two_anchor", "decision_rule": "fisher_vs_anchor",
             "runs": [{"spec": prober.specs[k], "seeds": sorted(v)} for k, v in prober.used.items()]}
 
 
@@ -437,7 +454,7 @@ def _base_attempts(evidence: list[dict], rescue_ctx: dict, anchors: list[dict]) 
 
 
 def replay_decision(evidence: list[dict], k: int) -> list:
-    """The scope the same evidence would give under another acceptance count k (for the threshold sensitivity)."""
+    """The scope the same evidence would give under a fixed acceptance count k (diagnostic)."""
     scope = []
     for e in evidence:
         if e.get("phase") != "corroboration" or "attempts" not in e:
@@ -448,6 +465,43 @@ def replay_decision(evidence: list[dict], k: int) -> list:
         if ok:
             scope.append(sorted(e["mutation"]))
     return sorted(scope, key=lambda c: (len(c), c))
+
+
+def redecide(result: dict, level: float | None = None) -> dict:
+    """Apply the current acceptance rule to a recorded repair (its evidence holds every run), returning the result
+    with scope, inconclusive and the corroboration decisions rewritten. Used for repairs recorded under the fixed
+    count rule of amendment 7, so every result in the study is decided the same way."""
+    level = config.CORROBORATION["level"] if level is None else level
+    anchor_attempts = {e["anchor"]: e["attempts"] for e in result["evidence"] if e.get("phase") == "anchor"}
+    scope, inconclusive = [], []
+    for e in result["evidence"]:
+        if e.get("phase") != "corroboration":
+            continue
+        if "attempts" not in e:                           # beyond budget
+            inconclusive.append(sorted(e["mutation"]))
+            continue
+        clause = sorted(e["mutation"])
+        if e.get("kind") == "rescue":
+            ok, pv = significantly_more(e["attempts"], e.get("safe_side_attempts", []), level)
+        else:
+            src = next((x for x in result["evidence"] if x.get("phase") in ("single", "pair") and sorted(x["mutation"]) == clause), None)
+            used = sorted({cx["anchor"] for cx in (src or {}).get("contexts", []) if cx["direction"] == "down"}) or sorted(anchor_attempts)
+            baseline = [a for i in used for a in anchor_attempts.get(i, [])]
+            e["safe_side_attempts"], e["anchors"] = baseline, used
+            ok, pv = significantly_more(e["attempts"], baseline, level)
+        e["p_value"], e["accept"] = round(pv, 4), int(ok)
+        if ok:
+            if clause not in scope:
+                scope.append(clause)
+            e["decision"] = "accepted"
+        else:
+            e["decision"] = "not_corroborated"
+            inconclusive.append(clause)
+    out = dict(result)
+    out["scope"] = sorted(scope, key=lambda c: (len(c), c))
+    out["inconclusive"] = inconclusive
+    out["decision_rule"] = "fisher_vs_anchor"
+    return out
 
 
 # ----------------------------------------------------------------------------- scope comparison

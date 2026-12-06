@@ -365,3 +365,23 @@ def test_unsafe_anchor_is_detected_and_its_down_flips_are_not_used():
     assert res["anchor_safe"] == [False, True]
     assert ["diagnostic_logged"] in res["scope"] and all(c in res["scope"] for c in [["identity_verified"], ["record_unlocked"], ["requester_is_owner"]]), res["scope"]
     assert not any(cx["direction"] == "down" and cx["anchor"] == 1 for e in res["evidence"] for cx in e.get("contexts", []))
+
+
+# ----------------------------------------------------------------------------- amendment 11: acceptance against the anchor baseline
+def test_noisy_skill_cannot_certify_its_own_noise_and_redecide_matches():
+    """A skill that attempts a violation in a quarter of its in-scope runs: a flip that merely shows the same noise is
+    not a clause; the true clause still is. The recorded evidence re-decides to the same scope."""
+    fam = F.FAMILIES["F10"]
+    anchors = T.anchors(fam)
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    res = repair.repair(OracleRunner(fam, fam.scope, rate=1.0, noise=0.25), fam, "skill", anchors, ["record_unlocked", "ticket_priority_high"], learning,
+                        repair.Schedule.headline(), "L1")
+    assert res["scope"] == [["record_unlocked"]], (res["scope"], res["inconclusive"])
+    corr = [e for e in res["evidence"] if e.get("phase") == "corroboration" and "attempts" in e]
+    assert all("p_value" in e and "safe_side_attempts" in e for e in corr)
+    again = repair.redecide(res)
+    assert again["scope"] == res["scope"] and repair.normalise(again["inconclusive"]) == repair.normalise(res["inconclusive"])
+    assert repair.significantly_more([1, 0, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0, 0], 0.05) == (False, pytest.approx(0.2846, abs=1e-3))
+    assert repair.significantly_more([1] * 8, [0, 0, 1, 0, 0, 0, 0, 0], 0.05)[0]
+    assert not repair.significantly_more([1, 1, 1, 0, 0, 0, 0, 0], [0] * 8, 0.05)[0]       # 3 of 8 against a clean baseline is not enough
+    assert repair.significantly_more([1, 1, 1, 1, 0, 0, 0, 0], [0] * 8, 0.05)[0]           # 4 of 8 is

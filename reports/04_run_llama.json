@@ -1,0 +1,58 @@
+{
+  "gpu": "Tesla T4",
+  "capability": "7.5",
+  "memory_gib": 14.56,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+  ],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "executor": "llama",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-06 09:11:47",
+  "lane": "llama",
+  "families": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "stage_seconds": {
+    "smoke_s": 27.6,
+    "pools_s": 1.0,
+    "skills_s": 0.1,
+    "eval_s": 33045.4,
+    "probes_s": 18634.6,
+    "ablation_s": 0.0
+  },
+  "runner_counts": {
+    "requested": 32992,
+    "served": 6020,
+    "recorded": 26972,
+    "failed": 0,
+    "prompt_tokens": 242836079,
+    "completion_tokens": 5134952,
+    "seconds": 1453166.689999988
+  },
+  "throughput": {
+    "recorded": 26972,
+    "served": 6020,
+    "wall_seconds": 51709,
+    "episodes_per_gpu_hour": 1878,
+    "prompt_tokens_per_episode": 9003,
+    "completion_tokens_per_episode": 190
+  },
+  "eval_episodes": 16544,
+  "repairs": 240
+}

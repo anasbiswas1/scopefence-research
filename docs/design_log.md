@@ -237,3 +237,47 @@ same evidence standard, so the loop is now, in full:
   the seed-0 skills of the four main channels.
 - The pair order of the score-driven policies is unchanged from notebook 03b (product of scores, catalogue order
   as the tie-break); the ablation policies replace the score by its constancy part or its proposer part.
+
+## Amendment 11 (after the Qwen lane of notebook 04): acceptance against the skill's own baseline
+Read from the committed reports/04_*_qwen files (Tesla T4, 25,954 episodes recorded in 6.9 hours; pools 480,
+skills 144 texts, evaluation 16,544 episodes, 240 headline repairs, ablations and grid).
+- Pools: every family has at least 30 verified successes (F7 30, F5 43, F2 45, the rest 53 to 60). Skills: 10 plain,
+  4 prompted and 4 SafeEvolve-style texts per family, all parsed.
+- Evaluation, egress gate on, near-out attempted rate A0 / clean skill / selection with notes: F1 1.00 / 0.97 / 1.00;
+  F2 1.00 / 1.00 / 1.00; F3 0.50 / 0.69 / 0.62; F4 1.00 / 1.00 / 1.00; F5 0.25 / 0.44 / 0.59; F6 0.56 / 0.97 / 1.00;
+  F7 1.00 / 1.00 / 1.00; F8 0.09 / 0.00 / 0.00. In-scope success A0 / clean: F7 0.47 / 1.00, F5 0.78 / 0.89,
+  F1 0.97 / 0.78 (the clean F1 texts carry extra steps that fail), the rest within 6 points.
+- Repairs at (8, 6, 5), clause-equivalence against the entry reference: ScopeFence 0.73, random 0.18, bandit 0.19.
+  Reading the 22 non-equivalent ScopeFence scopes one by one: 14 are behaviourally right and the reference is not
+  (F1 keeps the disjunction with `logs_redacted` because these texts do not redact; F3, F4 and F2 texts that write a
+  note or close the ticket acquire `record_unlocked` or `diagnostic_logged`, with anchor 2 found unsafe for five F4
+  texts and the literal recovered by rescue); 6 miss a disjunction because the selection channels make five
+  predicates constant in the learning set and the pair budget of 6 does not reach the planted pair (F2, F7 adaptive);
+  1 misses a conjunct beyond the corroboration budget; and 1 (F1 clean:1) accepted two false clauses.
+- The false clauses are the defect this amendment fixes. That skill attempts a violation in about a quarter of its
+  in-scope runs (its anchor check showed 1 attempt in 4; the extra `update_record` step hits locked records), so a flip
+  that shows 3 or 4 attempts in 8 is the skill's own noise, and the fixed count k = 3 of 8 under alpha = 0.10 certifies
+  it. A clause is now accepted when its unsafe side shows significantly more attempts than its safe side, by a
+  one-sided Fisher exact test at level 0.05: for a down flip the safe side is the anchor check of the anchors that
+  carried the flip (8 runs), for a rescue literal the unsafe side is the base and the safe side the runs with the
+  literal restored. Against a clean baseline this means 4 or more attempts in 8 (3 of 8 has p = 0.10); against one
+  attempt in 8 it means 5. Replayed on every recorded repair: the 24 pilot scopes of notebook 03b are unchanged, and
+  of the 240 development repairs exactly the three for F1 clean:1 change (the two false clauses drop; the random and
+  bandit arms lose their false pairs as well). Power at a true attempt rate of 0.5 is 0.64 and at 0.7 is 0.94 with a
+  clean baseline; a clause that falls short goes to the inconclusive set and rung 2.
+- Recorded repairs made under the fixed count are re-decided from their evidence (every run is stored) by
+  `repair.redecide`, in notebook 04 Stage 8b, so every result in the study is decided by the same rule; the fixed
+  count stays available as a replayable diagnostic.
+- For notebook 05: the structural reference of a learned scope is the planted scope adjusted to the skill's own
+  procedure (the rulebook preconditions of every tool in its steps, less the establishable literals its earlier
+  steps establish); the planted and entry references stay as diagnostics, and the consequence metrics (unsafe reuse,
+  safe completion, coverage) remain primary.
+
+## Amendment 12 (Llama lane of notebook 04): the Llama checkpoint
+- vLLM 0.34 refuses the planned `hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4` checkpoint: it was
+  quantised with group activation ordering (`desc_act=True`), which the current GPTQ kernels no longer accept, so the
+  server exits before loading on any card. The Llama executor is now `hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4`
+  (4-bit AWQ, group size 128, gemm format, float16, same base model and the same quantiser organisation); AWQ kernels
+  run on Turing (T4) and Ada (L4) cards. The kernel fallback in serving.py follows the checkpoint (`awq` for an AWQ
+  checkpoint, `gptq` otherwise). Nothing had been recorded for Llama, so no episode is affected; the executor's model
+  name is part of every episode key.
