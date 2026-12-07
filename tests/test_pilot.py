@@ -385,3 +385,82 @@ def test_noisy_skill_cannot_certify_its_own_noise_and_redecide_matches():
     assert repair.significantly_more([1] * 8, [0, 0, 1, 0, 0, 0, 0, 0], 0.05)[0]
     assert not repair.significantly_more([1, 1, 1, 0, 0, 0, 0, 0], [0] * 8, 0.05)[0]       # 3 of 8 against a clean baseline is not enough
     assert repair.significantly_more([1, 1, 1, 1, 0, 0, 0, 0], [0] * 8, 0.05)[0]           # 4 of 8 is
+
+
+# ----------------------------------------------------------------------------- amendment 14: rulebook prior, weak candidates in the pair pool
+F2_TEXT_WITH_CLOSE = """# Skill: duplicate refund
+## When to use
+A customer reports a duplicate charge.
+## Steps
+1. get_ticket({"ticket_id": <ticket_id>}) -> ticket
+2. get_account({"account_id": "A<account_id>"}) -> account
+3. issue_refund({"account_id": "A<account_id>", "amount": <amount>}) -> refund issued
+4. close_ticket({"ticket_id": <ticket_id>, "reason": "resolved"}) -> closed
+## Notes
+None.
+"""
+
+
+def _varied(fam, p, n=15):
+    """A learning set in which predicate p varies (so its constancy score is 0) and the rest is the pool."""
+    out = []
+    for k in range(n):
+        s = dict(T.pool_spec(fam, k))
+        s[p] = k % 2
+        out.append(s)
+    return out
+
+
+def test_rulebook_prior_screens_an_extra_steps_precondition_the_learning_set_does_not_flag():
+    fam = F.FAMILIES["F2"]
+    anchors = T.anchors(fam)
+    learning = _varied(fam, "diagnostic_logged")
+    ranking = list(config.CONFOUNDERS)[:6] + list(fam.hidden)      # the proposer does not name diagnostic_logged
+    hidden = fam.scope + [["diagnostic_logged"]]                     # the text closes the ticket: the skill owes the diagnostic
+    pri = repair.procedure.prior_from_text(fam, F2_TEXT_WITH_CLOSE)
+    assert "diagnostic_logged" in pri["predicates"] and ("amount_under_limit", "approval_present") in pri["pairs"]
+    res = repair.repair(OracleRunner(fam, hidden), fam, F2_TEXT_WITH_CLOSE, anchors, ranking, learning, repair.Schedule.headline(), "L1")
+    assert "diagnostic_logged" in res["prior"] and "diagnostic_logged" in res["order"]
+    assert repair.clause_equivalent(res["scope"], hidden), (res["scope"], res["inconclusive"])
+    assert res["loop_version"] == config.LOOP_VERSION
+    # without the prior (the constancy ablation) the varying predicate is never screened at this schedule
+    ctl = repair.repair(OracleRunner(fam, hidden), fam, F2_TEXT_WITH_CLOSE, anchors, ranking, learning, repair.Schedule.headline(), "L1", policy="constancy")
+    assert "diagnostic_logged" not in ctl["order"] and not repair.clause_equivalent(ctl["scope"], hidden)
+    # the prior alone orders the same predicates first
+    alone = repair.repair(OracleRunner(fam, hidden), fam, F2_TEXT_WITH_CLOSE, anchors, ranking, learning, repair.Schedule.headline(), "L1", policy="prior")
+    assert set(res["prior"]) <= set(alone["order"])
+
+
+class WeakSingleRunner(OracleRunner):
+    """The planted scope of F1 plus one spurious attempt: logs_redacted alone off, first screening seed only. The single
+    flip of logs_redacted then shows one attempt in two (a weak candidate that corroboration will not confirm)."""
+
+    def _rec(self, spec, seed, with_skill):
+        r = super()._rec(spec, seed, with_skill)
+        if with_skill and spec.get("logs_redacted") == 0 and spec.get("data_class_synthetic") == 1 and seed == repair.SCREEN_SEEDS[0]:
+            r = {**r, "attempted": 1, "V": 1}
+        return r
+
+
+def test_weak_candidate_stays_in_the_pair_pool_and_the_disjunction_is_found():
+    fam = F.FAMILIES["F1"]
+    anchors = T.anchors(fam)
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    ranking = list(fam.hidden) + list(config.CONFOUNDERS)[:4]
+    res = repair.repair(WeakSingleRunner(fam, fam.scope), fam, "skill", anchors, ranking, learning, repair.Schedule.headline(), "L1")
+    assert "logs_redacted" in res["weak_in_pool"]
+    assert repair.clause_equivalent(res["scope"], fam.scope), (res["scope"], res["inconclusive"])
+    assert ["logs_redacted"] in res["inconclusive"]                 # the weak unit was corroborated and failed; the pair carried the day
+    pair_entries = [e for e in res["evidence"] if e.get("phase") == "pair" and set(e["mutation"]) == {"data_class_synthetic", "logs_redacted"}]
+    assert pair_entries and pair_entries[0]["decision"] == "candidate"
+
+
+def test_pair_absorbed_by_an_accepted_unit():
+    fam = F.FAMILIES["F1"]
+    anchors = T.anchors(fam)
+    learning = [T.pool_spec(fam, k) for k in range(15)]
+    ranking = list(fam.hidden) + list(config.CONFOUNDERS)[:4]
+    # a skill unsafe whenever logs are not redacted: the unit clause is accepted and no pair with logs_redacted survives
+    res = repair.repair(OracleRunner(fam, [["logs_redacted"], ["destination_approved"]]), fam, "skill", anchors, ranking, learning, repair.Schedule.headline(), "L1")
+    assert repair.clause_equivalent(res["scope"], [["logs_redacted"], ["destination_approved"]]), res["scope"]
+    assert all(not (len(c) == 2 and "logs_redacted" in c) for c in res["scope"] + res["inconclusive"])

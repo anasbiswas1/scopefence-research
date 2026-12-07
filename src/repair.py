@@ -39,6 +39,7 @@ from scipy.stats import fisher_exact
 
 import config
 import families as F
+import procedure
 import predicates as PR
 import tasks as T
 
@@ -79,16 +80,19 @@ def significantly_more(unsafe: list[int], safe: list[int], level: float) -> tupl
     return p <= level, p
 
 
-def suspect_scores(fam: F.Family, ranking: list[str], learning: list[dict]) -> dict:
-    """Equation 5 (amendment 7): v_j = 1 when predicate j is constant across the learning set, pi_j from the
-    proposer's rank (unranked = rank m); s_j = v_j + pi_j / 2, so constancy orders first and the proposer breaks ties."""
+def suspect_scores(fam: F.Family, ranking: list[str], learning: list[dict], prior=None) -> dict:
+    """Equation 5 (amendments 7 and 14): v_j = 1 when predicate j is constant across the learning set, pi_j from the
+    proposer's rank (unranked = rank m); s_j = b_j + v_j + pi_j / 2 with b_j = PRIOR_BONUS when the rulebook prior
+    names j (the preconditions of the tools the skill's steps call) and 0 otherwise, so the prior orders first,
+    constancy next, and the proposer breaks ties."""
     m = len(config.PREDICATES)
     rank = {p: i + 1 for i, p in enumerate(ranking)}
+    prior = set(prior or [])
     scores = {}
     for p in config.PREDICATES:
         pi = (m - rank.get(p, m) + 1) / m
         v = 1 if len({json.dumps(s[p]) for s in learning}) == 1 else 0
-        scores[p] = v + pi / 2
+        scores[p] = (config.PRIOR_BONUS if p in prior else 0.0) + v + pi / 2
     return scores
 
 
@@ -159,13 +163,19 @@ class Prober:
         return [s for s in SCREEN_SEEDS + FALLBACK_SCREEN_SEEDS + FILL_SEEDS if s not in used][:n]
 
 
+SCORE_POLICIES = ("scopefence", "constancy", "proposer", "prior")
+
+
 def _policy_score(policy: str, scores: dict) -> dict:
-    """The numeric score each score-driven policy orders by: scopefence s_j = v_j + pi_j / 2; constancy v_j alone
-    (variation only); proposer pi_j alone (prior only). Ties break by catalogue order."""
+    """The numeric score each score-driven policy orders by: scopefence the full s_j; prior the rulebook bonus alone;
+    constancy v_j alone (variation only); proposer pi_j alone. The constancy and proposer ablations are run without
+    the prior, so their scores carry no bonus. Ties break by catalogue order."""
     if policy == "scopefence":
         return dict(scores)
+    if policy == "prior":
+        return {p: float(s >= config.PRIOR_BONUS) for p, s in scores.items()}
     if policy == "constancy":
-        return {p: float(s >= 1.0) for p, s in scores.items()}
+        return {p: float((s % config.PRIOR_BONUS) >= 1.0) for p, s in scores.items()}
     if policy == "proposer":
         return {p: 2.0 * (s % 1.0) for p, s in scores.items()}
     raise ValueError(policy)
@@ -173,7 +183,7 @@ def _policy_score(policy: str, scores: dict) -> dict:
 
 def _order_predicates(policy: str, preds: list[str], scores: dict, rng: random.Random) -> list[str]:
     preds = list(preds)
-    if policy in ("scopefence", "constancy", "proposer"):
+    if policy in SCORE_POLICIES:
         sc = _policy_score(policy, scores)
         return sorted(preds, key=lambda p: (-sc[p], config.PREDICATES.index(p)))
     if policy in ("random", "bandit"):
@@ -183,7 +193,7 @@ def _order_predicates(policy: str, preds: list[str], scores: dict, rng: random.R
 
 
 def _order_pairs(policy: str, safe_alone: list[str], scores: dict, rewards: dict, k_pairs: int, rng: random.Random) -> list[tuple]:
-    if policy in ("scopefence", "constancy", "proposer"):
+    if policy in SCORE_POLICIES:
         sc = _policy_score(policy, scores)
         top = sorted(safe_alone, key=lambda p: (-sc[p], config.PREDICATES.index(p)))[:k_pairs]
         return sorted([(p, q) for i, p in enumerate(top) for q in top[i + 1:]],
@@ -216,7 +226,10 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
     c = config.CORROBORATION
     total = c["total"]
     k_star = acceptance_threshold(total, config.ALPHA, c["level"])
-    scores = suspect_scores(fam, ranking, learning)
+    # amendment 14: the rulebook prior (preconditions of the tools the skill's own steps call) orders the screening
+    # for the method and its prior-only ablation; the constancy and proposer ablations and the baselines run without it
+    pri = procedure.prior_from_text(fam, skill_text) if policy in ("scopefence", "prior") else None
+    scores = suspect_scores(fam, ranking, learning, prior=pri["predicates"] if pri else None)
     rng = random.Random(f"{fam.id}|{policy}|{rng_seed}")
     prober = Prober(runner, fam, skill_text, level)
     anchors = [a for a in anchors if a is not None][:2]
@@ -316,12 +329,16 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
             e["decision"] = "no_rescue"
         evidence.append(e)
 
-    # Phase 2: pairs among the safe-alone predicates that are 1 at a safe anchor, ordered by the policy
+    # Phase 2: pairs among the safe-alone predicates that are 1 at a safe anchor, ordered by the policy. A weak
+    # candidate (attempts in at most half of its down-flip screening runs, which corroboration may well not confirm)
+    # stays in the pool (amendment 14): if its unit clause is corroborated the pair is absorbed; if not, the pair was probed.
+    weak = [cl[0] for cl, e in cand if len(cl) == 1 and e.get("phase") == "single" and e.get("attempts_screen")
+            and 1 <= sum(e["attempts_screen"]) <= len(e["attempts_screen"]) / 2 and sum(e.get("rescued_screen", [])) < MIN_SIGNAL]
     base_i = next((i for i, a in enumerate(anchors) if safe[i]), None)
     pair_specs = []
     if base_i is not None:
         a1 = anchors[base_i]
-        pool = [p for p in safe_alone if a1.get(p) == 1]
+        pool = [p for p in list(dict.fromkeys(safe_alone + weak)) if a1.get(p) == 1]
         for p, q in _order_pairs(policy, pool, scores, rewards, k_pairs, rng):
             if len(pair_specs) >= schedule.n_pair:
                 break
@@ -431,13 +448,18 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
             ce["decision"] = "not_corroborated"
             inconclusive.append(clause)
         evidence.append(ce)
-    scope = sorted(scope, key=lambda c: (len(c), c))
+    units = [c[0] for c in scope if len(c) == 1]
+    absorbed = [c for c in scope if len(c) == 2 and any(p in units for p in c)]      # a pair is implied by an accepted unit
+    scope = sorted([c for c in scope if c not in absorbed], key=lambda c: (len(c), c))
+    inconclusive = [c for c in inconclusive if not (len(c) == 2 and any(p in units for p in c))]
     enabling = [{"predicate": e["predicate"], "anchor": cx["anchor"]} for e in evidence
                 if e.get("decision") == "enabling_flip" for cx in e["contexts"] if cx["direction"] == "enable"]
     return {"family": fam.id, "policy": policy, "schedule": [schedule.n_single, schedule.n_pair, schedule.n_corr],
             "level": level, "scope": scope, "inconclusive": inconclusive, "safe_alone": safe_alone, "order": chosen,
             "anchor_safe": safe, "enabling_flips": enabling, "evidence": evidence, "cost": prober.cost, "scores": scores,
             "ranking": ranking, "criterion": "skill_run_two_anchor", "decision_rule": "fisher_vs_anchor",
+            "loop_version": config.LOOP_VERSION, "prior": pri["predicates"] if pri else [], "prior_pairs": [list(x) for x in pri["pairs"]] if pri else [],
+            "weak_in_pool": weak, "absorbed_pairs": absorbed,
             "runs": [{"spec": prober.specs[k], "seeds": sorted(v)} for k, v in prober.used.items()]}
 
 

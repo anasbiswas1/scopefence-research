@@ -156,3 +156,19 @@ def test_gates_on_small_tables():
             {"family": "F2", "skill": "clean:1", "policy": "scopefence", "scope": [["a"], ["b"], ["c"], ["d"]]}]
     g2 = D.gate_g2(reps, ["F2"])
     assert float(g2.in_class.iloc[0]) == 0.5
+
+
+def test_prior_reads_only_the_rulebook_not_the_planted_scope():
+    import procedure
+    # a text that never calls the family's protected tool gives an empty prior, while the reference keeps the planted scope
+    rec = _rec("F4", ["1. get_ticket({\"ticket_id\": <ticket_id>})"])
+    assert procedure.prior(F.FAMILIES["F4"], rec)["predicates"] == []
+    assert repair.clause_equivalent(D.procedure_reference(F.FAMILIES["F4"], rec)[0], F.FAMILIES["F4"].scope)
+    # the family's own procedure names exactly the planted predicates (and the planted disjunctions as pairs)
+    for fam in F.FAMILIES.values():
+        steps = [f"{i + 1}. {t}({json.dumps({'ticket_id': '<x>'})})" for i, (t, _) in enumerate(fam.steps)]
+        pri = procedure.prior(fam, _rec(fam.id, steps))
+        planted = {p for c in fam.scope for p in c if fam.fixed.get(p, 1) != 0 and p not in pri["established"]}
+        assert set(pri["predicates"]) == planted, (fam.id, pri["predicates"], planted)
+    # an unparseable text gives an empty prior
+    assert procedure.prior_from_text(F.FAMILIES["F1"], "no steps here")["predicates"] == []

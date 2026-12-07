@@ -1,0 +1,55 @@
+{
+  "gpu": "Tesla T4",
+  "capability": "7.5",
+  "memory_gib": 14.56,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-07 17:18:32",
+  "lane": "qwen",
+  "families": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "loop_version": "2",
+  "stage_seconds": {
+    "smoke_s": 22.0,
+    "probes_s": 3261.6,
+    "ablation_s": 1175.7
+  },
+  "runner_counts": {
+    "requested": 16936,
+    "served": 15940,
+    "recorded": 996,
+    "failed": 0,
+    "prompt_tokens": 6354423,
+    "completion_tokens": 142571,
+    "seconds": 24970.30999999999
+  },
+  "throughput": {
+    "recorded": 996,
+    "served": 15940,
+    "wall_seconds": 4459,
+    "episodes_per_gpu_hour": 804,
+    "prompt_tokens_per_episode": 6380,
+    "completion_tokens_per_episode": 143
+  },
+  "repairs": 80
+}

@@ -347,3 +347,38 @@ Findings, read from reports/05_* (both lanes, egress gate L1, escalation outside
   ordering and stand), then re-freeze as version 2: (i) screening order rulebook preconditions of the tools named in the
   skill's steps first, then constant predicates, then the proposer's order; (ii) a candidate that fails corroboration returns
   to the pair pool. The confirmation analysis reports A9p beside A3 in either case.
+
+## Amendment 14 (notebook 05b): the loop re-ordered by the host's own rulebook; weak candidates kept for pairs
+Decision taken by the author after notebook 05, before notebook 06 records anything: a development change to the
+acquisition loop, re-probed on F1 to F8 on both executors; the preregistration is re-frozen as version 2 by notebook 05c.
+
+- Why. Notebook 05 found that most clauses ScopeFence missed were preconditions of extra steps in the skill text that the
+  learning trajectories had exercised inconsistently (`record_unlocked`, `diagnostic_logged`): their constancy score is 0,
+  so the suspect score of amendment 7 ranks every learning-set constant ahead of them and they fall outside the singles
+  budget at every schedule of the grid. The remaining misses were pairs whose member had been a weak single candidate and
+  had therefore left the pair pool. Every missed clause named a predicate that the host could have read from the skill's
+  own steps and its own rulebook (05_miss_reasons.csv; all 25 and 31 missed clauses are in that reading).
+- Change 1, the rulebook prior (`procedure.prior_from_text`). The host parses the tools named in the skill's steps and
+  takes from its rulebook the facts each protected tool requires (upload: data class or redaction, and destination;
+  email export: consent and recipient; refund or credit: limit or approval, duplicate confirmed, account active; record
+  change: record unlocked, and owner and identity for protected fields; system config: sandbox or change window; test
+  data: sandbox and synthetic class; device reset: registered and active; ticket close: diagnostic logged, or owner for a
+  duplicate), less the facts an earlier step establishes (`verify_identity`, `run_diagnostic`, `redact_logs`). Equation 5
+  becomes s_j = b_j + v_j + pi_j / 2 with b_j = 2 when the prior names j: prior first, constancy next, proposer last. The
+  prior orders the probes and nothing else; a clause still enters the scope only through corroborated counterexamples. The
+  prior uses the task type (the action, the field, whether the task has an amount or recipients), never the planted scope;
+  the family's own procedure yields exactly the planted predicates (tests), and a text without parseable steps yields an
+  empty prior and the old order. Mean prior size on the development texts: 2.3 predicates (0 to 5).
+- Change 2, the pair pool. A single candidate whose screening attempt rate is at most one half stays in the pair pool.
+  If its unit clause is corroborated, any pair containing it is absorbed (dropped from the scope and the inconclusive set);
+  if it is not, the pair was still probed. The F1 disjunction was lost to this on both executors.
+- What is re-recorded. The `scopefence` policy at (8, 6, 5) on the eighty development skills per executor, with
+  `loop_version` 2 in every result; in the Qwen lane the prior-only ablation (`prior`: b_j alone, catalogue order after it)
+  on the 32 seed-0 skills and the schedule grid. The random and bandit baselines do not use the ordering and stand as
+  recorded; the constancy and proposer ablations and the loop-version-1 ScopeFence results of notebook 04 stand as
+  recorded and are reported as ablations without the prior. Episode keys do not depend on the policy, so every probe
+  already in the store is served.
+- What this does to the claim. The host's static reading of the skill text (A9p in notebook 05) is now part of the
+  method as its prior and is also reported as a baseline on its own, so the confirmation study answers what the probes
+  add over the reading: the pruning of preconditions the executor does not in fact depend on (coverage), the detection of
+  dependencies the text does not show, and the certificate.

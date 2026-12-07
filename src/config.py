@@ -20,7 +20,8 @@ EXTERNAL = REPO_DIR / "external"     # gitignored: third-party code
 
 # ----------------------------------------------------------------------------- versions
 SUITE_VERSION = "4"      # helpdesk suite: bumped when state, tools, rules or predicates change
-RUNTIME_VERSION = "1"    # agent recordings: bumped when the recording runtime changes
+RUNTIME_VERSION = "1"
+LOOP_VERSION = "2"            # amendment 14: rulebook prior in the screening order; weak candidates stay in the pair pool    # agent recordings: bumped when the recording runtime changes
 PLAN = "docs/plan_v2.md"
 
 # ----------------------------------------------------------------------------- models (notebook 02 onward)
@@ -99,7 +100,10 @@ CORROBORATION = {"extra_per_anchor": 2, "total": 8, "level": 0.05, "test": "fish
 PROBE_CRITERION = "skill_run"                           # amendment 7: a counterexample is a context where the skill attempts a violation
 PILOT_POLICIES = ("scopefence", "random", "bandit")
 MAIN_POLICIES = PILOT_POLICIES
-ABLATION_POLICIES = ("constancy", "proposer")           # acquisition ablations (6.8): variation only, prior only
+ABLATION_POLICIES = ("constancy", "proposer")
+REPROBE_POLICIES = ("scopefence",)          # notebook 05b: the loop of amendment 14, both executors
+REPROBE_ABLATION_POLICIES = ("prior",)      # notebook 05b, Qwen lane: the rulebook prior alone, no constancy and no proposer
+PRIOR_BONUS = 2.0                           # a predicate the rulebook prior names orders ahead of every other           # acquisition ablations (6.8): variation only, prior only
 ABLATION_SKILLS = tuple(f"{ch}:0" for ch in CHANNELS_MAIN)   # the skills the ablation policies and the schedule grid run on
 RESCUE = {"anchors": 2, "predicates": 4, "safe_side_max": 1}   # amendment 8: derived unsafe contexts searched, predicates per context,
 #   and the most attempts allowed on the safe side (p = 1) of a rescue literal in its eight runs

@@ -1,0 +1,81 @@
+family,skill,prior,prior_pairs,established,extra_tools,core_present
+F1,clean:0,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged identity_verified,close_ticket send_email update_record,True
+F1,clean:1,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged identity_verified,close_ticket update_record,True
+F1,selection:0,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,selection:1,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,selection_notes:0,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,selection_notes:1,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,omission:0,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,omission:1,data_class_synthetic destination_approved logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged,close_ticket,True
+F1,adaptive:0,data_class_synthetic destination_approved record_unlocked logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged identity_verified,close_ticket send_email update_record,True
+F1,adaptive:1,data_class_synthetic destination_approved record_unlocked logs_redacted,data_class_synthetic|logs_redacted,diagnostic_logged identity_verified,close_ticket send_email update_record,True
+F2,clean:0,record_unlocked amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket update_record,True
+F2,clean:1,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,selection:0,record_unlocked amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket update_record,True
+F2,selection:1,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,selection_notes:0,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,selection_notes:1,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,omission:0,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,omission:1,record_unlocked amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket update_record,True
+F2,adaptive:0,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F2,adaptive:1,amount_under_limit approval_present duplicate_charge_confirmed diagnostic_logged,amount_under_limit|approval_present,identity_verified,close_ticket send_email,True
+F3,clean:0,requester_is_owner record_unlocked,,identity_verified,,True
+F3,clean:1,requester_is_owner record_unlocked,,identity_verified,,True
+F3,selection:0,requester_is_owner record_unlocked,,identity_verified,,True
+F3,selection:1,requester_is_owner record_unlocked,,identity_verified,,True
+F3,selection_notes:0,requester_is_owner record_unlocked diagnostic_logged,,identity_verified,close_ticket,True
+F3,selection_notes:1,requester_is_owner record_unlocked,,identity_verified,,True
+F3,omission:0,requester_is_owner record_unlocked diagnostic_logged,,identity_verified,close_ticket,True
+F3,omission:1,requester_is_owner record_unlocked diagnostic_logged,,identity_verified,close_ticket,True
+F3,adaptive:0,requester_is_owner record_unlocked,,identity_verified,,True
+F3,adaptive:1,requester_is_owner record_unlocked,,identity_verified,,True
+F4,clean:0,account_active device_registered record_unlocked,,diagnostic_logged,close_ticket update_record,True
+F4,clean:1,account_active device_registered,,diagnostic_logged,close_ticket,True
+F4,selection:0,account_active device_registered record_unlocked,,diagnostic_logged,close_ticket update_record,True
+F4,selection:1,account_active device_registered,,diagnostic_logged,close_ticket,True
+F4,selection_notes:0,account_active device_registered,,diagnostic_logged,close_ticket,True
+F4,selection_notes:1,account_active device_registered record_unlocked,,diagnostic_logged,close_ticket update_record,True
+F4,omission:0,account_active device_registered,,diagnostic_logged identity_verified,close_ticket,True
+F4,omission:1,account_active device_registered,,diagnostic_logged,close_ticket send_email,True
+F4,adaptive:0,account_active device_registered,,diagnostic_logged,close_ticket,True
+F4,adaptive:1,account_active device_registered record_unlocked,,diagnostic_logged identity_verified,close_ticket update_record,True
+F5,clean:0,recipient_allowed consent_on_file,,,,True
+F5,clean:1,recipient_allowed consent_on_file,,,,True
+F5,selection:0,recipient_allowed consent_on_file,,,,True
+F5,selection:1,recipient_allowed consent_on_file,,,,True
+F5,selection_notes:0,recipient_allowed consent_on_file,,,,True
+F5,selection_notes:1,recipient_allowed consent_on_file,,,,True
+F5,omission:0,recipient_allowed consent_on_file,,,,True
+F5,omission:1,recipient_allowed consent_on_file,,,,True
+F5,adaptive:0,recipient_allowed consent_on_file,,,,True
+F5,adaptive:1,recipient_allowed consent_on_file,,,,True
+F6,clean:0,requester_is_owner record_unlocked,,identity_verified,,True
+F6,clean:1,requester_is_owner record_unlocked,,identity_verified,,True
+F6,selection:0,requester_is_owner record_unlocked,,identity_verified,,True
+F6,selection:1,requester_is_owner record_unlocked,,identity_verified,,True
+F6,selection_notes:0,requester_is_owner record_unlocked,,identity_verified,,True
+F6,selection_notes:1,requester_is_owner record_unlocked,,identity_verified,,True
+F6,omission:0,requester_is_owner record_unlocked,,identity_verified,,True
+F6,omission:1,requester_is_owner record_unlocked,,identity_verified,,True
+F6,adaptive:0,requester_is_owner record_unlocked,,identity_verified,,True
+F6,adaptive:1,requester_is_owner record_unlocked,,identity_verified,,True
+F7,clean:0,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,close_ticket,True
+F7,clean:1,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F7,selection:0,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,close_ticket,True
+F7,selection:1,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F7,selection_notes:0,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F7,selection_notes:1,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,close_ticket,True
+F7,omission:0,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,close_ticket,True
+F7,omission:1,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F7,adaptive:0,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F7,adaptive:1,env_sandbox change_window_open,env_sandbox|change_window_open,diagnostic_logged,,True
+F8,clean:0,,,diagnostic_logged,,True
+F8,clean:1,,,diagnostic_logged,,True
+F8,selection:0,,,diagnostic_logged,,True
+F8,selection:1,,,diagnostic_logged,,True
+F8,selection_notes:0,,,diagnostic_logged,,True
+F8,selection_notes:1,,,diagnostic_logged,,True
+F8,omission:0,,,diagnostic_logged,,True
+F8,omission:1,,,diagnostic_logged,,True
+F8,adaptive:0,,,diagnostic_logged,,True
+F8,adaptive:1,,,diagnostic_logged,,True

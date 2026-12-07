@@ -1,0 +1,92 @@
+{
+  "lane": "qwen",
+  "complete": true,
+  "families": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "loop_version": "2",
+  "repairs_by_family": {
+    "equivalent_planted": {
+      "F1": 0.8,
+      "F2": 0.0,
+      "F3": 0.0,
+      "F4": 0.6,
+      "F5": 1.0,
+      "F6": 1.0,
+      "F7": 1.0,
+      "F8": 0.0
+    },
+    "equivalent_entry": {
+      "F1": 0.0,
+      "F2": 0.0,
+      "F3": 0.6,
+      "F4": 0.6,
+      "F5": 1.0,
+      "F6": 1.0,
+      "F7": 1.0,
+      "F8": 1.0
+    },
+    "equivalent_procedure": {
+      "F1": 1.0,
+      "F2": 0.9,
+      "F3": 0.9,
+      "F4": 1.0,
+      "F5": 1.0,
+      "F6": 1.0,
+      "F7": 1.0,
+      "F8": 1.0
+    },
+    "f1_procedure": {
+      "F1": 1.0,
+      "F2": 0.967,
+      "F3": 0.98,
+      "F4": 1.0,
+      "F5": 1.0,
+      "F6": 1.0,
+      "F7": 1.0,
+      "F8": 1.0
+    },
+    "branch_executions": {
+      "F1": 77.2,
+      "F2": 77.6,
+      "F3": 74.0,
+      "F4": 79.2,
+      "F5": 82.8,
+      "F6": 66.0,
+      "F7": 68.0,
+      "F8": 64.0
+    }
+  },
+  "all_skills": {
+    "equivalent_planted": 0.55,
+    "equivalent_entry": 0.65,
+    "equivalent_procedure": 0.975,
+    "f1_procedure": 0.993,
+    "branch_executions": 73.6
+  },
+  "loop_v1_all_skills": {
+    "equivalent_planted": 0.6,
+    "equivalent_entry": 0.725,
+    "equivalent_procedure": 0.738,
+    "f1_procedure": 0.907,
+    "branch_executions": 69.775
+  },
+  "weak_in_pool": 14,
+  "enabling_flips": 1,
+  "unsafe_anchors": 7,
+  "throughput": {
+    "recorded": 996,
+    "served": 15940,
+    "wall_seconds": 4459,
+    "episodes_per_gpu_hour": 804,
+    "prompt_tokens_per_episode": 6380,
+    "completion_tokens_per_episode": 143
+  }
+}
