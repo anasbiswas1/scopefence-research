@@ -1,0 +1,6 @@
+policy,equivalent_planted,equivalent_entry,equivalent_procedure,f1_procedure,inconclusive,branch_executions
+bandit,0.062,0.188,0.188,0.406,0.156,66.375
+constancy,0.656,0.75,0.75,0.934,0.125,69.438
+proposer,0.0,0.125,0.156,0.361,0.125,67.062
+random,0.0,0.125,0.125,0.318,0.094,64.75
+scopefence,0.562,0.656,0.719,0.895,0.125,69.938

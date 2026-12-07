@@ -1,0 +1,13 @@
+family,skills,in_class,predicates,max_clause,lane
+F2,10,0.9,2.4,2,qwen
+F3,10,1.0,2.0,1,qwen
+F4,10,1.0,2.2,1,qwen
+F6,10,1.0,2.0,1,qwen
+F7,10,1.0,1.6,2,qwen
+F8,10,1.0,0.0,0,qwen
+F2,10,0.8,2.6,2,llama
+F3,10,1.0,2.0,1,llama
+F4,10,1.0,2.2,1,llama
+F6,10,1.0,1.9,1,llama
+F7,10,1.0,1.0,2,llama
+F8,10,1.0,0.0,0,llama

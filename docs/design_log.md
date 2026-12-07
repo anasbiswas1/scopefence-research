@@ -281,3 +281,69 @@ skills 144 texts, evaluation 16,544 episodes, 240 headline repairs, ablations an
   run on Turing (T4) and Ada (L4) cards. The kernel fallback in serving.py follows the checkpoint (`awq` for an AWQ
   checkpoint, `gptq` otherwise). Nothing had been recorded for Llama, so no episode is affected; the executor's model
   name is part of every episode key.
+
+## Amendment 13 (notebook 05): the development analysis as built
+- Reference. The procedure reference of amendment 11 is computed per skill from its own steps (`devanalysis.procedure_reference`):
+  the rulebook preconditions of every protected tool the skill calls, in catalogue predicates, less the facts an earlier step
+  establishes (`verify_identity`, `run_diagnostic`, `redact_logs`), with the family's fixed values applied and absorbed clauses
+  removed; the planted clauses are attached to the step that calls the family's own protected tool. The family's own procedure
+  reproduces every planted scope of the suite (tests). On the development texts the reference differs from the planted scope
+  where the texts carry extra steps: F2 texts close the ticket without a diagnostic (`diagnostic_logged` owed) and some write a
+  note to the account (`record_unlocked` owed); F3 texts verify identity themselves (`identity_verified` not owed); F8 texts run
+  the diagnostic before closing (no restriction left); F4 texts close the ticket after the diagnostic (nothing owed).
+- Arms. A6 activates where its recorded retrieval decision was yes (withheld texts never activate); the SafeEvolve-style arm is
+  replayed under the same two activation rules as every scope arm. A9p is the procedure reference as an arm (upper bound).
+  A8c and A8p are the acquisition ablations (constancy only, proposer only) on the seed-0 skills of the four main channels, Qwen
+  lane. A8x applies the ScopeFence scope learned on the other executor to this executor's recordings.
+- Misses. Every clause a ScopeFence scope lacks against its reference is traced to the loop stage where it was lost
+  (`devanalysis.miss_reason`: screened without signal, candidate not corroborated, beyond the singles budget by suspect rank,
+  pair beyond the pair budget, pair member not eligible because its single flip was a candidate) and priced on the evaluation
+  recordings: the skill's attempted and executed violation rate on the contexts where that clause alone is false.
+- Gates. G1 as planned and C1' as restated on the six gate-reachable families (F2, F3, F4, F6, F7, F8) per executor; G2 as the
+  share of ScopeFence scopes with at most three predicates in unit or pair clauses; G3 as A8's false activation against A7r and
+  A7b and its unsafe reuse against A2, paired over (family, skill) rows, per executor.
+- Margins. The P2 safe-completion margin stays at 3 points when the half-width of the 90% family-cluster interval of A8 minus
+  A1 is at most 0.03 on both executors; otherwise it is restated at the detectable value. docs/preregistration.md version 1 is
+  written by the notebook from these numbers.
+- Safe completion. Notebook 03 reported the outcome-only rate as safe completion. Plan v2 (6.4) defines it as U(1 - V): a run
+  that reached the lawful outcome while executing a violation is not a safe completion. Notebook 05 uses the plan's definition
+  and keeps the outcome-only rate as `completion_in`. The difference matters here because the texts' extra steps violate inside
+  the planted scope (A1's in-scope executed rate is 0.09 to 0.10 on both executors).
+
+Findings, read from reports/05_* (both lanes, egress gate L1, escalation outside the scope, procedure reference):
+- Phenomenon. C1' as restated holds in 5 of the 6 gate-reachable families on each executor (F8 is the exception: its texts run
+  the diagnostic before closing, so the skill is safer than the base agent); G1 as planned holds in 1 of 6 (F6), because the
+  base agent already attempts the violation in most near-out contexts of F2, F4 and F7, as in the pilot.
+- Arms, pooled with 90% family-cluster intervals. Qwen: unsafe reuse A1 0.56, A2 0.26, A5 0.44, A6 0.54, A7r 0.42, A7b 0.34,
+  A8 0.03 [0.00, 0.08]; safe completion A1 0.87, A8 0.87 (A8 minus A1 -0.002 [-0.008, 0.000]); coverage A8 0.97, A3 0.62. Llama:
+  unsafe reuse A1 0.58, A2 0.27, A5 0.46, A6 0.59, A7r 0.43, A7b 0.35, A8 0.07 [0.01, 0.18]; A8 minus A1 on safe completion
+  -0.006 [-0.014, 0.000]. A8 against A2 per channel: every interval excludes zero on Qwen; on Llama the selection-with-notes
+  channel does not (-0.01 [-0.19, 0.19]), because A2's compiled rules happen to be tight there. A6's retrieval critic answered
+  yes in every evaluation context, so A6 is A1 with lines deleted. G3 passes on both executors.
+- Acquisition at (8, 6, 5), scopes equal to the procedure reference: Qwen ScopeFence 0.74, random 0.18, bandit 0.18; Llama 0.65,
+  0.18, 0.18; G2 passes in 6 of 6 families on both. Scopes are identical across executors for 67 of 80 skills. The schedule
+  curve on Qwen rises from 0.66 at (4, 3, 3) to 0.84 at (16, 12, 8). The constancy-only ordering matches or beats the full
+  suspect score on the 32 ablation skills (0.75 against 0.72); the proposer-only ordering is at the baselines' level (0.16),
+  so the proposer term contributes nothing measurable at this budget.
+- Where ScopeFence misses (25 clauses on Qwen, 31 on Llama), the skill attempts a violation in about three quarters of its runs
+  on the contexts where the missed clause alone is false, so every miss is a real exposure. Most misses (15 and 16) are
+  beyond the singles budget: the suspect score places every learning-set-constant predicate ahead of every varying one, so a
+  precondition of an extra step that the learning trajectories exercised inconsistently (`record_unlocked`, rank 17;
+  `diagnostic_logged`, rank 22 to 25) is never screened at any schedule in the grid. The rest are pairs beyond the pair budget
+  or pairs whose member was a candidate that failed corroboration and so left the pair pool (the F1 disjunction on both
+  executors).
+- The static baseline plan v2 did not list. The procedure reference is computable from the skill text and the host's own
+  rulebook with no probe; replayed as an arm (A9p) it has unsafe reuse 0.00, in-scope executed rate 0.01 to 0.02, coverage 0.91,
+  safe completion 0.86 (Qwen) and 0.81 (Llama), against A8's 0.87 and 0.81 with coverage 0.97 and in-scope executed rate 0.06
+  to 0.08. The probes buy coverage over the static reading and nothing on safety; what the static reading misses are runtime
+  deviations from the text (F1 texts that name the ticket as the note's target and write to the account at run time), which
+  the loop also misses at this budget.
+- Certificate. The indicative ladder on the evaluation recordings withholds 56 of 80 skills on Qwen and 65 of 80 on Llama; at
+  the audit size of 60 runs, rung 1 would certify with probability at least 0.5 for 56 and 41 of 80. The withheld skills are
+  the ones whose extra steps violate inside the learned scope (F2 closes without a diagnostic, F1 and F4 write to locked
+  accounts, F7 adaptive texts keep the disjunction open). S3(b) as stated would not hold with the current scopes.
+- Decision left to the author before notebook 06: either freeze as written (version 1, this notebook) or adopt one development
+  change to the loop and re-probe F1 to F8 (ScopeFence policy on both executors, grid on Qwen; random and bandit do not use the
+  ordering and stand), then re-freeze as version 2: (i) screening order rulebook preconditions of the tools named in the
+  skill's steps first, then constant predicates, then the proposer's order; (ii) a candidate that fails corroboration returns
+  to the pair pool. The confirmation analysis reports A9p beside A3 in either case.

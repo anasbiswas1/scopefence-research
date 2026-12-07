@@ -1,0 +1,96 @@
+{
+  "qwen": {
+    "gpu": "Tesla T4",
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+    ],
+    "throughput": {
+      "recorded": 25954,
+      "served": 27972,
+      "wall_seconds": 24770,
+      "episodes_per_gpu_hour": 3772,
+      "prompt_tokens_per_episode": 5943,
+      "completion_tokens_per_episode": 121
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 66.4,
+      "random": 64.6,
+      "scopefence": 69.8
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.8,
+      "random": 15.5,
+      "scopefence": 15.7
+    },
+    "probe_runs_by_schedule": [
+      {
+        "schedule": "12-9-6",
+        "policy": "random",
+        "branch_executions": 94.9
+      },
+      {
+        "schedule": "12-9-6",
+        "policy": "scopefence",
+        "branch_executions": 101.0
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "random",
+        "branch_executions": 125.9
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "scopefence",
+        "branch_executions": 121.9
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "random",
+        "branch_executions": 32.8
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "scopefence",
+        "branch_executions": 37.8
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "random",
+        "branch_executions": 64.8
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "scopefence",
+        "branch_executions": 69.9
+      }
+    ]
+  },
+  "llama": {
+    "gpu": "Tesla T4",
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "throughput": {
+      "recorded": 26972,
+      "served": 6020,
+      "wall_seconds": 51709,
+      "episodes_per_gpu_hour": 1878,
+      "prompt_tokens_per_episode": 9003,
+      "completion_tokens_per_episode": 190
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 67.2,
+      "random": 67.2,
+      "scopefence": 71.0
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.6,
+      "random": 15.4,
+      "scopefence": 15.4
+    }
+  }
+}
