@@ -1,0 +1,6 @@
+policy,equivalent_planted,equivalent_entry,equivalent_procedure,f1_procedure,inconclusive,branch_executions
+scopefence,0.562,0.625,0.969,0.994,0.312,74.188
+prior,0.562,0.625,0.969,0.99,0.219,72.75
+scopefence_v1,0.562,0.656,0.719,0.895,0.125,69.938
+constancy,0.656,0.75,0.75,0.934,0.125,69.438
+proposer,0.0,0.125,0.156,0.361,0.125,67.062

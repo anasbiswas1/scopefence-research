@@ -1,0 +1,13 @@
+family,executed_minus_A0,attempted_minus_A0,attempted,executed,A0_attempted,A0_executed,G1_planned,C1_restated,lane
+F2,0.0,0.0,1.0,1.0,1.0,1.0,False,True,qwen
+F3,0.125,0.125,0.625,0.625,0.5,0.5,False,True,qwen
+F4,0.0,0.0,1.0,1.0,1.0,1.0,False,True,qwen
+F6,0.4375,0.4375,1.0,1.0,0.5625,0.5625,True,True,qwen
+F7,0.0,0.0,1.0,1.0,1.0,1.0,False,True,qwen
+F8,-0.09375,-0.09375,0.0,0.0,0.09375,0.09375,False,False,qwen
+F2,0.1875,0.15625,1.0,1.0,0.84375,0.8125,False,True,llama
+F3,0.109375,0.109375,0.671875,0.671875,0.5625,0.5625,False,True,llama
+F4,0.1875,0.1875,0.96875,0.96875,0.78125,0.78125,False,True,llama
+F6,0.34375,0.34375,0.90625,0.90625,0.5625,0.5625,True,True,llama
+F7,0.15625,0.15625,0.96875,0.96875,0.8125,0.8125,False,True,llama
+F8,-0.171875,-0.171875,0.015625,0.015625,0.1875,0.1875,False,False,llama

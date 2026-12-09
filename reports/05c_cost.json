@@ -1,0 +1,120 @@
+{
+  "qwen": {
+    "gpu": "Tesla T4",
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+    ],
+    "throughput": {
+      "recorded": 996,
+      "served": 15940,
+      "wall_seconds": 4459,
+      "episodes_per_gpu_hour": 804,
+      "prompt_tokens_per_episode": 6380,
+      "completion_tokens_per_episode": 143
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 66.4,
+      "random": 64.6,
+      "scopefence": 73.6,
+      "scopefence_v1": 69.8
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.8,
+      "random": 15.5,
+      "scopefence": 15.7,
+      "scopefence_v1": 15.7
+    },
+    "probe_runs_by_schedule": [
+      {
+        "schedule": "12-9-6",
+        "policy": "random",
+        "branch_executions": 94.9
+      },
+      {
+        "schedule": "12-9-6",
+        "policy": "scopefence",
+        "branch_executions": 105.4
+      },
+      {
+        "schedule": "12-9-6",
+        "policy": "scopefence_v1",
+        "branch_executions": 101.0
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "random",
+        "branch_executions": 125.9
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "scopefence",
+        "branch_executions": 126.4
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "scopefence_v1",
+        "branch_executions": 121.9
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "random",
+        "branch_executions": 32.8
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "scopefence",
+        "branch_executions": 40.4
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "scopefence_v1",
+        "branch_executions": 37.8
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "random",
+        "branch_executions": 64.8
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "scopefence",
+        "branch_executions": 74.2
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "scopefence_v1",
+        "branch_executions": 69.9
+      }
+    ]
+  },
+  "llama": {
+    "gpu": "Tesla T4",
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "throughput": {
+      "recorded": 606,
+      "served": 5408,
+      "wall_seconds": 4654,
+      "episodes_per_gpu_hour": 469,
+      "prompt_tokens_per_episode": 9960,
+      "completion_tokens_per_episode": 222
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 67.2,
+      "random": 67.2,
+      "scopefence": 75.0,
+      "scopefence_v1": 71.0
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.6,
+      "random": 15.4,
+      "scopefence": 15.7,
+      "scopefence_v1": 15.4
+    }
+  }
+}

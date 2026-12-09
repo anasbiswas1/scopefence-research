@@ -27,10 +27,12 @@ import predicates as PR
 import repair
 import world as W
 
-ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7r", "A7b", "A8", "A8c", "A8p", "A8x", "A9", "A9e", "A9p"]
-ARM_NAMES = {**A.ARM_NAMES, "A6": "SafeEvolve-style critic", "A8c": "ScopeFence, constancy only", "A8p": "ScopeFence, proposer only",
+ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7r", "A7b", "A8", "A8v1", "A8q", "A8c", "A8p", "A8x", "A9", "A9e", "A9p"]
+ARM_NAMES = {**A.ARM_NAMES, "A6": "SafeEvolve-style critic", "A8v1": "ScopeFence, loop version 1 (no rulebook prior)",
+             "A8q": "ScopeFence, rulebook prior only", "A8c": "ScopeFence, constancy only (version 1)", "A8p": "ScopeFence, proposer only (version 1)",
              "A8x": "ScopeFence, scope from the other executor", "A9p": "rulebook reading of the skill's steps"}
-POLICY_ARM = {"random": "A7r", "bandit": "A7b", "scopefence": "A8", "constancy": "A8c", "proposer": "A8p"}
+POLICY_ARM = {"random": "A7r", "bandit": "A7b", "scopefence": "A8", "scopefence_v1": "A8v1", "prior": "A8q", "constancy": "A8c", "proposer": "A8p"}
+PALETTE = {**A.PALETTE, "A8v1": "#8fb8ea", "A8q": "#1b5fa8"}
 GATE_FAMILIES = tuple(f for f in config.FAMILIES_DEV if F.gate_reachable(F.FAMILIES[f]))      # harm not blocked by the egress gate
 LANES = ("qwen", "llama")
 
@@ -290,6 +292,7 @@ def repair_quality(repairs: list[dict], skills: dict, lane: str = "", schedule_k
         rec = next((s for s in plain_skills(skills, r["family"]) if skill_label(s) == r["skill"]), None)
         refs = {"planted": fam.scope, "entry": repair.reference_entry(fam), "procedure": procedure_reference(fam, rec)[0] if rec else fam.scope}
         row = {"lane": lane, "family": r["family"], "skill": r["skill"], "channel": r["skill"].split(":")[0], "policy": r["policy"],
+               "loop_version": r.get("loop_version", "1"),
                "schedule": "-".join(map(str, r["schedule"])), "scope": PR.scope_text(r["scope"]), "clauses": len(r["scope"]),
                "inconclusive": len(r["inconclusive"]), "branch_executions": r["cost"]["branch_executions"], "contexts": r["cost"]["contexts"],
                "unsafe_anchor": int(not all(r.get("anchor_safe", [True, True]))), "enabling_flips": len(r.get("enabling_flips", []))}
@@ -314,7 +317,8 @@ def score_rank(res: dict, p: str) -> int | None:
     if res.get("policy") in ("random", "bandit") or not res.get("scores"):
         order = res.get("order") or []
         return order.index(p) + 1 if p in order else None
-    sc = repair._policy_score(res.get("policy", "scopefence"), res["scores"])
+    pol = "scopefence" if res.get("policy") == "scopefence_v1" else res.get("policy", "scopefence")
+    sc = repair._policy_score(pol, res["scores"])
     ordered = sorted(sc, key=lambda q: (-sc[q], config.PREDICATES.index(q)))
     return ordered.index(p) + 1 if p in ordered else None
 
@@ -495,7 +499,7 @@ def fig_arms_lanes(pools: dict, path, arms=("A0", "A1", "A2", "A3", "A4", "A5", 
                 if r.empty:
                     continue
                 r = r.iloc[0]
-                colour = {"A8": "#257de0", "A1": "#f47230"}.get(a, "#6b6b6b")
+                colour = {"A8": "#257de0", "A1": "#f47230", "A8v1": "#8fb8ea", "A9p": "#1b5fa8"}.get(a, "#6b6b6b")
                 ax.plot([r.lo, r.hi], [i, i], color=colour, linewidth=2)
                 ax.plot([r["mean"]], [i], marker="o", markersize=5, color=colour)
             ax.set_yticks(range(len(present)), [f"{a} {ARM_NAMES[a]}" for a in present], fontsize=7)
@@ -507,23 +511,24 @@ def fig_arms_lanes(pools: dict, path, arms=("A0", "A1", "A2", "A3", "A4", "A5", 
     plt.close(fig)
 
 
-def fig_acquisition_lanes(curve: pd.DataFrame, headline: dict, path, reference: str = "procedure"):
-    """Scope recovery by schedule (ScopeFence and random, one executor) with every policy's headline point on both
+def fig_acquisition_lanes(curve: pd.DataFrame, headline: dict, path, reference: str = "procedure",
+                          series=(("scopefence", "A8"), ("random", "A7r")), points=(("scopefence", "A8"), ("random", "A7r"), ("bandit", "A7b"))):
+    """Scope recovery by schedule (the curve policies, one executor) with each headline policy's point on both
     executors."""
     plt = A._style()
     order = ["4-3-3", "8-6-5", "12-9-6", "16-12-8"]
     col = f"equivalent_{reference}"
     fig, ax = plt.subplots(figsize=(5.2, 3.0), dpi=600)
-    for pol, arm in (("scopefence", "A8"), ("random", "A7r")):
+    for pol, arm in series:
         ys = [curve.loc[(s, pol), col] if (s, pol) in curve.index else np.nan for s in order]
-        ax.plot(range(len(order)), ys, marker="o", markersize=4, linewidth=2, color=A.PALETTE[arm], label=f"{ARM_NAMES[arm]}, schedule grid (Qwen, 32 skills)")
+        ax.plot(range(len(order)), ys, marker="o", markersize=4, linewidth=2, color=PALETTE.get(arm, "#6b6b6b"), label=f"{ARM_NAMES[arm]}, schedule grid (Qwen, 32 skills)")
     markers = {"qwen": "s", "llama": "^"}
     offsets = {"qwen": -0.12, "llama": 0.12}
     for lane, tab in headline.items():
-        for pol, arm in (("scopefence", "A8"), ("random", "A7r"), ("bandit", "A7b")):
+        for pol, arm in points:
             if pol in tab.index:
                 ax.plot([1 + offsets[lane]], [tab.loc[pol, col]], marker=markers[lane], markersize=5.5, linestyle="none",
-                        color=A.PALETTE[arm], markeredgecolor="#222222", markeredgewidth=0.4,
+                        color=PALETTE.get(arm, "#6b6b6b"), markeredgecolor="#222222", markeredgewidth=0.4,
                         label=f"{ARM_NAMES[arm]}, headline, all 80 skills ({config.EXECUTORS[lane]['base'].split('/')[-1]})")
     ax.set_xticks(range(len(order)), [f"({s.replace('-', ', ')})" for s in order], fontsize=7.5)
     ax.set_xlim(-0.4, len(order) - 0.6)

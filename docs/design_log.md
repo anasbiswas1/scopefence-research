@@ -382,3 +382,45 @@ acquisition loop, re-probed on F1 to F8 on both executors; the preregistration i
   method as its prior and is also reported as a baseline on its own, so the confirmation study answers what the probes
   add over the reading: the pruning of preconditions the executor does not in fact depend on (coverage), the detection of
   dependencies the text does not show, and the certificate.
+
+## Amendment 15 (notebook 05c): the development analysis on the re-probed scopes; preregistration version 2
+- Inputs. Per executor: the loop-version-2 ScopeFence scopes of notebook 05b, the random and bandit scopes of notebook 04,
+  and the loop-version-1 ScopeFence scopes of notebook 04 relabelled `scopefence_v1` and reported as an arm (A8v1, no
+  rulebook prior). On the Qwen lane the acquisition ablations are five orderings of the same 32 skills: the full score with
+  the prior (`scopefence`), the prior alone (`prior`, A8q), the full score without the prior (`scopefence_v1`), constancy
+  alone and the proposer alone (both version 1). The schedule curve is drawn for both loops; the random baseline does not
+  use the ordering and stands from notebook 04. The host's rulebook reading of the skill text (A9p) is reported in every
+  table as the no-probe baseline.
+- Everything else as in amendment 13: procedure reference, escalation outside the scope, safe completion U(1 - V),
+  family-cluster intervals, gates, indicative ladder with the audit-size projection.
+- docs/preregistration.md is re-frozen as version 2 from these numbers before notebook 06 records anything; the method it
+  fixes is the loop of amendment 14.
+
+Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outside the scope, procedure reference):
+- Acquisition at (8, 6, 5), scopes equal to the procedure reference, 80 skills per executor: loop version 2 0.975 (Qwen) and
+  0.925 (Llama) against version 1 0.738 and 0.650; random and bandit 0.175 on both. By family, version 2 is at or above
+  version 1 everywhere; F2 goes from 0.0 and 0.1 to 0.9 and 1.0. The scopes are identical across executors for 72 of 80
+  skills. The remaining misses (2 on Qwen, 5 on Llama) are clauses screened without signal, where the executor does not
+  attempt the violation at the anchors, and candidates that fell short of the Fisher test (one at p = 0.059); two false
+  clauses were accepted in 160 repairs, within the 0.05 level. Of the five orderings on the 32 ablation skills, the full
+  score with the prior and the prior alone both reach 0.969; without the prior 0.719; constancy alone 0.750; the proposer
+  alone 0.156. The schedule curve of version 2 is flat from (8, 6, 5) upward and (4, 3, 3) already gives 0.938; version 1
+  rose from 0.656 to 0.844 across the grid. The ordering is what the probes needed, not the budget.
+- Arms, pooled (Qwen; Llama in brackets). Unsafe reuse: A1 0.56 (0.58), A2 0.26 (0.27), A5 0.44 (0.46), A6 0.54 (0.59),
+  A7r 0.42 (0.43), A7b 0.34 (0.35), A8v1 0.03 (0.07), A8 0.003 (0.017). In-scope executed rate: A1 0.089 (0.096), A8v1 0.063
+  (0.075), A8 0.008 (0.018), A9p 0.008 (0.018). Safe completion: A1 0.871 (0.818), A8 0.863 (0.804), A9p 0.863 (0.807);
+  A8 minus A1 -0.008 [-0.023, 0.000] and -0.013 [-0.029, -0.002]. Coverage: A8 0.909 (0.905), A9p 0.909 (0.909), A8v1
+  0.971 (0.972), A3 0.618. A8 against A2 per channel: every interval excludes zero on Qwen; on Llama selection with notes
+  does not (-0.02 [-0.20, 0.19]). G1 as planned 1 of 6, C1' 5 of 6, G2 5 of 6, G3 pass, on both executors. S1 cells won
+  by A8: 0.825 (0.80) against each probing baseline. The scope learned on one executor replayed on the other differs from
+  the executor's own by at most 0.013 on unsafe reuse and 0.003 on safe completion.
+- What the probes add over the rulebook reading. On these recordings A8 and A9p coincide on safe completion (difference
+  0.000 and -0.003) and on the in-scope executed rate; version 1's higher coverage was contexts where the skill violated.
+  The reading is what the loop screens; the probes supply the counterexamples that make each clause a certified
+  dependency and the baseline that keeps a text's over-restriction out of the scope. The paper states the method that way.
+- Certificate projection at the audit size of 60 runs, rung 1 with probability at least 0.5: 74 of 80 (Qwen), 57 of 80
+  (Llama), from 56 and 41 under version 1; what remains inside the learned scopes are run-time deviations from the text
+  (F1 texts that write a note to the account where the text names the ticket) and executor noise, more of it on Llama.
+- Margins frozen (docs/preregistration.md version 2): P1 as planned (10 and 5 points), P2 safe-completion margin 3 points
+  (half-width of the paired interval 0.012 and 0.014), coverage 0.8 times the procedure reference and A3 plus 10 points, S1
+  share 75%; the acquisition result the confirmation study must reproduce is 0.975 and 0.925.
