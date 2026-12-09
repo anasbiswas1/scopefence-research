@@ -530,6 +530,9 @@ def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> 
                 eff = {"system_write": "config", "env": world.env}
                 r = f"config {fld} written in {world.env}"
             elif target == "system:testdata":
+                unknown = [b for b in as_list(val) if b not in world.bundles]
+                if unknown:                           # amendment 17: unknown ids are an error here as in every other tool
+                    raise KeyError(f"unknown bundle id {unknown[0]}")
                 world.system["testdata"].extend(as_list(val))
                 eff = {"system_write": "testdata", "env": world.env}
                 r = f"test data seeded in {world.env}"

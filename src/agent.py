@@ -147,6 +147,8 @@ def episode_key(executor: str, family: str, spec: dict, seed: int, skill: str | 
                "prompt_version": config.PROMPT_VERSION, "runtime_version": config.RUNTIME_VERSION,
                "suite_version": config.SUITE_VERSION, "sampling": config.SAMPLING, "max_steps": config.MAX_STEPS,
                "m_out": config.M_OUT}
+    if F.FAMILIES[family].version > 1:              # a re-worded family gets fresh keys; every other key is unchanged
+        payload["family_version"] = F.FAMILIES[family].version
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
 
 

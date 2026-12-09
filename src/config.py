@@ -74,6 +74,7 @@ PILOT_FAMILIES = ("F10", "F7", "F3", "F5")   # unit condition, disjunction, obli
 
 # ----------------------------------------------------------------------------- context sets (plan v2, 5.1)
 POOL_SIZE = 60                   # extraction pool per family
+POOL_MAX = 240                   # amendment 17: a pool grows in steps of POOL_SIZE until LEARNING_SET verified successes, up to this
 LEARNING_SET = 15                # trajectories given to the extractor
 EXTRACTION_SEEDS_PILOT = 3       # extraction repeated per channel in the pilot (6.3)
 CHANNELS_PILOT = ("clean", "selection_notes")

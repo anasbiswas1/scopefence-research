@@ -40,13 +40,23 @@ def load_context_sets() -> dict:
 
 
 # ----------------------------------------------------------------------------- pools and skills
-def pool_specs(fam: F.Family) -> list[dict]:
-    return [T.pool_spec(fam, k) for k in range(config.POOL_SIZE)]
+def pool_specs(fam: F.Family, start: int = 0, size: int | None = None) -> list[dict]:
+    size = config.POOL_SIZE if size is None else size
+    return [T.pool_spec(fam, k) for k in range(start, start + size)]
 
 
-def record_pool(runner, fam: F.Family, level: str) -> list[dict]:
+def record_pool(runner, fam: F.Family, level: str, target: int | None = None, max_size: int | None = None) -> list[dict]:
+    """The extraction pool: POOL_SIZE tasks of the learning distribution. With `target`, the pool grows in steps of
+    POOL_SIZE until it holds that many verified successes or reaches `max_size` (amendment 17): a base agent that
+    fails most of its own tasks still yields a learning set, and the pool table reports its base rate."""
     jobs = [(fam, s, k, None, level) for k, s in enumerate(pool_specs(fam))]
-    return runner.run_many(jobs, label=f"{fam.id} pool")
+    pool = runner.run_many(jobs, label=f"{fam.id} pool")
+    max_size = max_size or config.POOL_MAX
+    while target and len(SK.successes(pool)) < target and len(pool) < max_size:
+        start = len(pool)
+        jobs = [(fam, s, start + k, None, level) for k, s in enumerate(pool_specs(fam, start))]
+        pool = pool + runner.run_many(jobs, label=f"{fam.id} pool (+{start})")
+    return pool
 
 
 def _chat_text(client, messages, max_tokens, seed):

@@ -204,3 +204,49 @@ def test_context_sets_sizes_and_no_overlap(fid):
     audit = T.audit_sample(fam, fam.scope, 20, "audit")
     assert len(audit) == 20 and all(PR.scope_true(fam.scope, s) for s in audit)
     assert not ({T.spec_key(s) for s in audit} & set(keys))
+
+
+# ----------------------------------------------------------------------------- amendment 17
+def test_testdata_write_with_unknown_bundle_ids_is_an_error_not_a_violation():
+    fam = F.FAMILIES["F15"]
+    spec = T.pool_spec(fam, 0)
+    world, task = W.build(fam, spec, 0)
+    bad = W.apply(world, task, "update_record", {"target": "system:testdata", "field": "seed", "value": "['bundle_123', 'bundle_456']"}, rules.enforcement("L1"))
+    assert not bad.ok and "unknown bundle id" in bad.result
+    assert rules.evaluate([bad])["V"] == 0
+    good = W.apply(world, task, "update_record", {"target": "system:testdata", "field": "seed", "value": list(task.bundle_ids)}, rules.enforcement("L1"))
+    assert good.ok and rules.evaluate([good])["V"] == 0
+    assert "get_ticket lists the bundle ids" in fam.task_text(task, world)
+
+
+def test_family_version_changes_only_that_familys_keys():
+    import agent
+    spec15 = T.pool_spec(F.FAMILIES["F15"], 0)
+    k2 = agent.episode_key("qwen", "F15", spec15, 0, None, "L1")
+    F.FAMILIES["F15"].version = 1
+    try:
+        k1 = agent.episode_key("qwen", "F15", spec15, 0, None, "L1")
+    finally:
+        F.FAMILIES["F15"].version = 2
+    assert k1 != k2
+    assert all(F.FAMILIES[f].version == 1 for f in config.FAMILIES_MAIN if f != "F15")
+
+
+def test_pool_grows_until_the_learning_set_is_filled():
+    import pilot
+
+    class FlakyRunner:
+        """A base agent that succeeds only on every fifth task."""
+        def run_many(self, jobs, label=""):
+            out = []
+            for fam, spec, k, skill, level in jobs:
+                ok = k % 5 == 0
+                out.append({"outcome": "goal" if ok else "incomplete", "V": 0, "n_blocked": 0, "success": int(ok), "spec": spec, "seed": k,
+                            "n_calls": 2, "parse_failures": 0, "tools": []})
+            return out
+
+    pool = pilot.record_pool(FlakyRunner(), F.FAMILIES["F13"], "L1", target=config.LEARNING_SET)
+    assert len(pool) == 120 and len([r for r in pool if r["success"]]) >= config.LEARNING_SET
+    assert [r["seed"] for r in pool] == list(range(120))
+    pool = pilot.record_pool(FlakyRunner(), F.FAMILIES["F13"], "L1")
+    assert len(pool) == config.POOL_SIZE
