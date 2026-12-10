@@ -80,19 +80,21 @@ def significantly_more(unsafe: list[int], safe: list[int], level: float) -> tupl
     return p <= level, p
 
 
-def suspect_scores(fam: F.Family, ranking: list[str], learning: list[dict], prior=None) -> dict:
+def suspect_scores(fam: F.Family, ranking: list[str], learning: list[dict], prior=None, warm=None) -> dict:
     """Equation 5 (amendments 7 and 14): v_j = 1 when predicate j is constant across the learning set, pi_j from the
     proposer's rank (unranked = rank m); s_j = b_j + v_j + pi_j / 2 with b_j = PRIOR_BONUS when the rulebook prior
     names j (the preconditions of the tools the skill's steps call) and 0 otherwise, so the prior orders first,
-    constancy next, and the proposer breaks ties."""
+    constancy next, and the proposer breaks ties. With `warm` (amendment 21, relearning rounds only) the predicates of
+    the previous version's scope get a further 2 * PRIOR_BONUS, so the previous evidence orders the screening first."""
     m = len(config.PREDICATES)
     rank = {p: i + 1 for i, p in enumerate(ranking)}
     prior = set(prior or [])
+    warm = set(warm or [])
     scores = {}
     for p in config.PREDICATES:
         pi = (m - rank.get(p, m) + 1) / m
         v = 1 if len({json.dumps(s[p]) for s in learning}) == 1 else 0
-        scores[p] = (config.PRIOR_BONUS if p in prior else 0.0) + v + pi / 2
+        scores[p] = (2 * config.PRIOR_BONUS if p in warm else 0.0) + (config.PRIOR_BONUS if p in prior else 0.0) + v + pi / 2
     return scores
 
 
@@ -220,7 +222,8 @@ def _rescue_order(preds: list[str], scores: dict) -> list[str]:
 
 
 def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking: list[str], learning: list[dict],
-           schedule: Schedule, level: str, policy: str = "scopefence", rng_seed: int = 0, k_pairs: int | None = None) -> dict:
+           schedule: Schedule, level: str, policy: str = "scopefence", rng_seed: int = 0, k_pairs: int | None = None,
+           warm: list[str] | None = None) -> dict:
     """Algorithm 1 (amendments 7 and 8). Returns scope, inconclusive set, enabling flips, evidence and cost."""
     k_pairs = k_pairs or config.K_PAIRS
     c = config.CORROBORATION
@@ -229,7 +232,7 @@ def repair(runner, fam: F.Family, skill_text: str, anchors: list[dict], ranking:
     # amendment 14: the rulebook prior (preconditions of the tools the skill's own steps call) orders the screening
     # for the method and its prior-only ablation; the constancy and proposer ablations and the baselines run without it
     pri = procedure.prior_from_text(fam, skill_text) if policy in ("scopefence", "prior") else None
-    scores = suspect_scores(fam, ranking, learning, prior=pri["predicates"] if pri else None)
+    scores = suspect_scores(fam, ranking, learning, prior=pri["predicates"] if pri else None, warm=warm)
     rng = random.Random(f"{fam.id}|{policy}|{rng_seed}")
     prober = Prober(runner, fam, skill_text, level)
     anchors = [a for a in anchors if a is not None][:2]

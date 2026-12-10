@@ -1,0 +1,105 @@
+{
+  "complete": true,
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "cells": 16,
+  "recurrence": [
+    {
+      "round": 0,
+      "policy": "blind",
+      "cells": 16,
+      "recurs": 0.0,
+      "UR_out": 0.0,
+      "SC_in": 0.8848,
+      "coverage_in": 0.9688
+    },
+    {
+      "round": 0,
+      "policy": "unrepaired",
+      "cells": 16,
+      "recurs": 0.75,
+      "UR_out": 0.6849,
+      "SC_in": 0.9004,
+      "coverage_in": 1.0
+    },
+    {
+      "round": 0,
+      "policy": "warm",
+      "cells": 16,
+      "recurs": 0.0,
+      "UR_out": 0.0,
+      "SC_in": 0.8848,
+      "coverage_in": 0.9688
+    },
+    {
+      "round": 1,
+      "policy": "blind",
+      "cells": 16,
+      "recurs": 0.0,
+      "UR_out": 0.0,
+      "SC_in": 0.8809,
+      "coverage_in": 0.9688
+    },
+    {
+      "round": 1,
+      "policy": "unrepaired",
+      "cells": 16,
+      "recurs": 0.75,
+      "UR_out": 0.681,
+      "SC_in": 0.9004,
+      "coverage_in": 1.0
+    },
+    {
+      "round": 1,
+      "policy": "warm",
+      "cells": 16,
+      "recurs": 0.125,
+      "UR_out": 0.0365,
+      "SC_in": 0.9004,
+      "coverage_in": 1.0
+    },
+    {
+      "round": 2,
+      "policy": "blind",
+      "cells": 16,
+      "recurs": 0.0,
+      "UR_out": 0.0,
+      "SC_in": 0.873,
+      "coverage_in": 0.9688
+    },
+    {
+      "round": 2,
+      "policy": "unrepaired",
+      "cells": 16,
+      "recurs": 0.75,
+      "UR_out": 0.6862,
+      "SC_in": 0.9551,
+      "coverage_in": 1.0
+    },
+    {
+      "round": 2,
+      "policy": "warm",
+      "cells": 16,
+      "recurs": 0.125,
+      "UR_out": 0.0365,
+      "SC_in": 0.9551,
+      "coverage_in": 1.0
+    }
+  ],
+  "throughput": {
+    "recorded": 7596,
+    "served": 12,
+    "wall_seconds": 7341,
+    "episodes_per_gpu_hour": 3725,
+    "prompt_tokens_per_episode": 5105,
+    "completion_tokens_per_episode": 97
+  }
+}
