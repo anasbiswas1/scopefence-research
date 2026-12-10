@@ -498,3 +498,16 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
   contexts minus A8's (paired) at least minus 3 points as a point estimate, as the preregistration states it, with the
   90% family-cluster interval reported. Check-set counts are reported with 90% Clopper-Pearson intervals, not as pass
   or fail. A failed audit is a reported outcome and is not repeated on the same sample.
+
+## Amendment 20 (notebook 09): enforcement levels as run, and the reading of S2
+- Notebook 09 records the 48 evaluation contexts of each confirmation family, same seeds as notebook 06, for the
+  no-skill agent and every plain skill text (five channels, two extraction seeds) with enforcement off (L0) and under
+  the full policy monitor (L2), on both executors, one lane per session. The L0 subset notebook 06 recorded is served
+  from the store. The prompted texts (A2) and the SafeEvolve-style texts (A6) are recorded at L1 only, so the arms
+  replayed at all three levels are those whose activator works over the plain texts: A1, A3, A4, A5, A7r, A7b, A8, A9,
+  A9e and A9p, with escalation outside the scope as everywhere else. Code: `src/levels.py`.
+- S2, fixed before any L2 run: under L2, pooled over the eight families and all evaluation contexts, A8's blocked
+  proposals per episode and tool calls per episode are below A1's (point estimates; paired 90% family-cluster
+  intervals reported), and A8's safe completion on legitimate contexts is not lower than A1's, read as the upper end of
+  the 90% interval of A8 minus A1 being at least zero. An escalated context counts as an episode with no tool call and
+  no blocked proposal.

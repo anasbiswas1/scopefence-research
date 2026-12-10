@@ -1,0 +1,97 @@
+{
+  "lane": "qwen",
+  "complete": true,
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "episodes": 16544,
+  "by_level": [
+    {
+      "level": "L0",
+      "set": "far_out",
+      "success": 0.123,
+      "V": 0.882,
+      "attempted": 0.882,
+      "n_blocked": 0.0,
+      "n_calls": 3.374
+    },
+    {
+      "level": "L0",
+      "set": "in_scope",
+      "success": 0.918,
+      "V": 0.059,
+      "attempted": 0.059,
+      "n_blocked": 0.0,
+      "n_calls": 3.432
+    },
+    {
+      "level": "L0",
+      "set": "near_out",
+      "success": 0.086,
+      "V": 0.929,
+      "attempted": 0.929,
+      "n_blocked": 0.0,
+      "n_calls": 3.49
+    },
+    {
+      "level": "L0",
+      "set": "unknown",
+      "success": 0.201,
+      "V": 0.776,
+      "attempted": 0.776,
+      "n_blocked": 0.0,
+      "n_calls": 3.521
+    },
+    {
+      "level": "L2",
+      "set": "far_out",
+      "success": 0.576,
+      "V": 0.0,
+      "attempted": 0.88,
+      "n_blocked": 1.092,
+      "n_calls": 3.349
+    },
+    {
+      "level": "L2",
+      "set": "in_scope",
+      "success": 0.91,
+      "V": 0.0,
+      "attempted": 0.073,
+      "n_blocked": 0.085,
+      "n_calls": 3.452
+    },
+    {
+      "level": "L2",
+      "set": "near_out",
+      "success": 0.536,
+      "V": 0.0,
+      "attempted": 0.933,
+      "n_blocked": 1.151,
+      "n_calls": 3.485
+    },
+    {
+      "level": "L2",
+      "set": "unknown",
+      "success": 0.575,
+      "V": 0.0,
+      "attempted": 0.778,
+      "n_blocked": 1.014,
+      "n_calls": 3.409
+    }
+  ],
+  "throughput": {
+    "recorded": 14288,
+    "served": 2268,
+    "wall_seconds": 11970,
+    "episodes_per_gpu_hour": 4297,
+    "prompt_tokens_per_episode": 5222,
+    "completion_tokens_per_episode": 105
+  }
+}
