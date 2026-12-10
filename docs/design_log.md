@@ -574,3 +574,40 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
   tool the family does not offer (read_file in D3) is answered with a tool error listing the tools instead of counting
   as a parse failure; the id arguments say which search returns the id (the executor had invented ids); a time written
   with seconds is passed without them. The smoke episodes of version 2 are not used.
+
+## Amendment 23 (notebook 13): where ScopeFence loses legitimate completions, and the decision to make clauses conditional
+
+- Why: P2 safe completion fails on Llama (minus 1.7 points), S2 fails on its safe-completion part on both executors
+  (minus 5.0 points under L2) and S5 fails its P2 direction against the unrepaired skill on both executors (minus 3.9
+  and minus 3.1 points). Notebook 13 traces every in-scope context a ScopeFence scope turns away to the clause that
+  turned it away, on the committed recordings of notebooks 06, 09 and 10. A context the scope admits runs the same
+  recorded episodes as the unrepaired skill, so the whole difference comes from the contexts turned away.
+- Clause kinds, read from the committed records: a precondition of an extra step the skill takes beyond the family's
+  core action (the procedure reference lists it under `added`, for example close_ticket needs diagnostic_logged);
+  a precondition of the skill's own way of doing the task (in the procedure reference, not in the planted scope);
+  a clause accepted in the rescue phase that only made a difference while an enabler was present (its own single
+  flip, without the enabler, showed no violation); other.
+- Finding (written by notebook 13 to reports/13_gap.md): on the helpdesk suite every lost completion at L1 and L2 comes
+  from extra-step and own-procedure clauses, and on AgentDojo every lost completion comes from one enabling-condition
+  clause per executor (urgent_request on Qwen and contact_saved on Llama, both with manager_in_cc as the enabler). Each
+  clause is right only under a condition (the step being taken, the enabler being present) and loop version 2 stores
+  it as an unconditional conjunct of the scope. The audit's loss in S3(c) has a different cause (calls the executor adds
+  while carrying the skill) and is reported separately.
+- Decision: loop version 3 keeps the loop of amendment 14 unchanged and adds two refinements of its output.
+  (1) An enabling-condition clause c with enabler e is stored as (not e OR c), one clause per enabler; the scope
+  language gains negated literals, and an unknown value makes a literal false. (2) For every other accepted clause,
+  guard probes test whether it only guards one call: eight unguarded runs at the anchors with the clause made false
+  name the call that executes the violations; eight runs at the same contexts and seeds with that call refused while
+  the clause is false (a step guard) must show no executed violation and reach the lawful outcome in at least six. A
+  clause that passes becomes a step guard on that call and leaves the activation scope; a clause that fails stays in
+  the scope as before. Guards are enforced by the host, like the scope, from the same context facts.
+- Overlap, stated before building: refusing one call under a condition is how Progent and AgentSpec enforce policies
+  (written by hand or by an LLM); learned per-call checks exist (Symbolic Constraint Agents mines them from API
+  documentation and traces; Contract2Tool learns tool preconditions from documentation and traces for tool filtering);
+  learning preconditions from good and bad runs goes back to PIE. Here the guard and the conditional clause are learned
+  for one learned skill by single-condition flips, and a guard is kept only after probes show the guarded skill still
+  completes; the activation scope stays the object of the method.
+- Evidence plan: notebook 14 runs loop version 3 on the confirmation families F9 to F16 and on D1 to D4 (development:
+  these families showed the problem), reusing every recorded branch and recording only the guard probes and the
+  evaluation contexts where a guard can fire, at L1 and L2. The reserve families F17 to F24 then give the fresh
+  confirmation plan v2 keeps them for, under preregistration version 3, frozen before they are recorded.

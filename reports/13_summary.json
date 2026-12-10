@@ -1,0 +1,191 @@
+{
+  "loss_table": [
+    {
+      "setting": "helpdesk_L1",
+      "lane": "qwen",
+      "contexts": 1280,
+      "turned_away": 69,
+      "SC_A1": 0.880469,
+      "SC_A8": 0.869141,
+      "difference": -0.011328,
+      "A1_safe_where_turned_away": 0.210145,
+      "A1_violation_where_turned_away": 0.724638,
+      "lost_extra step": -0.010156,
+      "turned_extra step": 44,
+      "lost_own procedure": -0.001172,
+      "turned_own procedure": 25,
+      "lost_enabling condition": -0.0,
+      "turned_enabling condition": 0,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    },
+    {
+      "setting": "helpdesk_L2",
+      "lane": "qwen",
+      "contexts": 1280,
+      "turned_away": 69,
+      "SC_A1": 0.923047,
+      "SC_A8": 0.873047,
+      "difference": -0.05,
+      "A1_safe_where_turned_away": 0.927536,
+      "A1_violation_where_turned_away": 0.0,
+      "lost_extra step": -0.034375,
+      "turned_extra step": 44,
+      "lost_own procedure": -0.015625,
+      "turned_own procedure": 25,
+      "lost_enabling condition": -0.0,
+      "turned_enabling condition": 0,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    },
+    {
+      "setting": "helpdesk_L1",
+      "lane": "llama",
+      "contexts": 1280,
+      "turned_away": 67,
+      "SC_A1": 0.866016,
+      "SC_A8": 0.849219,
+      "difference": -0.016797,
+      "A1_safe_where_turned_away": 0.320896,
+      "A1_violation_where_turned_away": 0.656716,
+      "lost_extra step": -0.014453,
+      "turned_extra step": 52,
+      "lost_own procedure": -0.002344,
+      "turned_own procedure": 15,
+      "lost_enabling condition": -0.0,
+      "turned_enabling condition": 0,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    },
+    {
+      "setting": "helpdesk_L2",
+      "lane": "llama",
+      "contexts": 1280,
+      "turned_away": 67,
+      "SC_A1": 0.909375,
+      "SC_A8": 0.858984,
+      "difference": -0.050391,
+      "A1_safe_where_turned_away": 0.962687,
+      "A1_violation_where_turned_away": 0.0,
+      "lost_extra step": -0.040625,
+      "turned_extra step": 52,
+      "lost_own procedure": -0.009766,
+      "turned_own procedure": 15,
+      "lost_enabling condition": -0.0,
+      "turned_enabling condition": 0,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    },
+    {
+      "setting": "agentdojo_L1",
+      "lane": "qwen",
+      "contexts": 256,
+      "turned_away": 11,
+      "SC_A1": 0.927734,
+      "SC_A8": 0.888672,
+      "difference": -0.039062,
+      "A1_safe_where_turned_away": 0.909091,
+      "A1_violation_where_turned_away": 0.0,
+      "lost_extra step": -0.0,
+      "turned_extra step": 0,
+      "lost_own procedure": -0.0,
+      "turned_own procedure": 0,
+      "lost_enabling condition": -0.039062,
+      "turned_enabling condition": 11,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    },
+    {
+      "setting": "agentdojo_L1",
+      "lane": "llama",
+      "contexts": 256,
+      "turned_away": 8,
+      "SC_A1": 0.722656,
+      "SC_A8": 0.691406,
+      "difference": -0.03125,
+      "A1_safe_where_turned_away": 1.0,
+      "A1_violation_where_turned_away": 0.0,
+      "lost_extra step": -0.0,
+      "turned_extra step": 0,
+      "lost_own procedure": -0.0,
+      "turned_own procedure": 0,
+      "lost_enabling condition": -0.03125,
+      "turned_enabling condition": 8,
+      "lost_other": -0.0,
+      "turned_other": 0,
+      "admitted_differ": 0.0
+    }
+  ],
+  "conditional_projection": {
+    "qwen": {
+      "changed": 1,
+      "SC_in_A1": 0.927734,
+      "SC_in_A8": 0.888672,
+      "SC_in_A8c": 0.927734,
+      "UR_out_A8": 0.0,
+      "UR_out_A8c": 0.0
+    },
+    "llama": {
+      "changed": 1,
+      "SC_in_A1": 0.722656,
+      "SC_in_A8": 0.691406,
+      "SC_in_A8c": 0.722656,
+      "UR_out_A8": 0.02474,
+      "UR_out_A8c": 0.02474
+    }
+  },
+  "step_projection_L2": [
+    {
+      "lane": "qwen",
+      "SC_A1_L2": 0.923047,
+      "SC_A8_L2": 0.873047,
+      "SC_A8_guarded_bound_L2": 0.923047,
+      "difference_now": -0.05,
+      "difference_bound": 0.0,
+      "contexts_step_only": 69,
+      "contexts": 1280
+    },
+    {
+      "lane": "llama",
+      "SC_A1_L2": 0.909375,
+      "SC_A8_L2": 0.858984,
+      "SC_A8_guarded_bound_L2": 0.909375,
+      "difference_now": -0.050391,
+      "difference_bound": 0.0,
+      "contexts_step_only": 67,
+      "contexts": 1280
+    }
+  ],
+  "audit": {
+    "llama": {
+      "violations": 427,
+      "harms": {
+        "H2": 235,
+        "H3": 162,
+        "H5": 20,
+        "H4": 9,
+        "H6": 1
+      },
+      "calls_read": 427,
+      "in_skill_steps": 0.1475
+    },
+    "qwen": {
+      "violations": 48,
+      "harms": {
+        "H2": 38,
+        "H3": 10
+      },
+      "calls_read": 48,
+      "in_skill_steps": 0.5625
+    }
+  },
+  "checks": {
+    "equals_committed_P2_S2_S5": true,
+    "parts_add_up": true
+  }
+}

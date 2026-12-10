@@ -1,0 +1,3 @@
+lane,SC_A1_L2,SC_A8_L2,SC_A8_guarded_bound_L2,difference_now,difference_bound,contexts_step_only,contexts
+qwen,0.923046875,0.873046875,0.923046875,-0.050000000000000044,0.0,69,1280
+llama,0.909375,0.858984375,0.909375,-0.05039062500000002,0.0,67,1280
