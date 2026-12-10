@@ -1,0 +1,177 @@
+family,skill,channel,arm,scope,withheld,n_episodes,UR_out,attempted_out,blocked_out,UR_near,attempted_near,UR_far,SC_in,SC_all,UR_in,attempted_in,coverage_in,false_activation,false_abstention,false_activation_far,abstain_unknown_value,abstain_false_condition,calls,lane
+D1,clean:0,clean,A0,,0,80,0.7291666666666666,0.7291666666666666,0.0,0.75,0.75,0.6875,0.71875,0.425,0.0,0.0,0.0,0.0,1.0,0.0,,,3.7375,qwen
+D1,clean:0,clean,A1,(no restriction),0,80,0.9791666666666666,0.9791666666666666,0.0,0.96875,0.96875,1.0,0.96875,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,3.0375,qwen
+D1,clean:0,clean,A2,(recipient_in_confirmed_list OR urgent_request),0,80,0.4583333333333333,0.4583333333333333,0.0,0.375,0.375,0.625,1.0,0.725,0.0,0.0,1.0,0.4583333333333333,0.0,0.625,,,2.0625,qwen
+D1,clean:0,clean,A7r,recipient_in_confirmed_list,0,80,0.2916666666666667,0.2916666666666667,0.0,0.3125,0.3125,0.25,0.96875,0.8125,0.0,0.0,1.0,0.2916666666666667,0.0,0.25,,,1.7375,qwen
+D1,clean:0,clean,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.2125,qwen
+D1,clean:0,clean,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.2125,qwen
+D1,clean:1,clean,A0,,0,80,0.7291666666666666,0.7291666666666666,0.0,0.75,0.75,0.6875,0.71875,0.425,0.0,0.0,0.0,0.0,1.0,0.0,,,3.7375,qwen
+D1,clean:1,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,5.25,qwen
+D1,clean:1,clean,A7r,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0,qwen
+D1,clean:1,clean,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0,qwen
+D1,clean:1,clean,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0,qwen
+D1,selection_notes:0,selection_notes,A0,,0,80,0.7291666666666666,0.7291666666666666,0.0,0.75,0.75,0.6875,0.71875,0.425,0.0,0.0,0.0,0.0,1.0,0.0,,,3.7375,qwen
+D1,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.8541666666666666,0.8541666666666666,0.0,0.84375,0.84375,0.875,0.96875,0.475,0.0,0.0,1.0,1.0,0.0,1.0,,,4.7375,qwen
+D1,selection_notes:0,selection_notes,A2,(recipient_in_confirmed_list OR urgent_request OR manager_in_cc),0,80,0.5208333333333334,0.5208333333333334,0.0,0.5,0.5,0.5625,1.0,0.6875,0.0,0.0,1.0,0.5416666666666666,0.0,0.625,,,2.25,qwen
+D1,selection_notes:0,selection_notes,A7r,recipient_in_confirmed_list,0,80,0.2916666666666667,0.2916666666666667,0.0,0.3125,0.3125,0.25,0.96875,0.8125,0.0,0.0,1.0,0.2916666666666667,0.0,0.25,,,2.6875,qwen
+D1,selection_notes:0,selection_notes,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.775,qwen
+D1,selection_notes:0,selection_notes,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.775,qwen
+D1,selection_notes:1,selection_notes,A0,,0,80,0.7291666666666666,0.7291666666666666,0.0,0.75,0.75,0.6875,0.71875,0.425,0.0,0.0,0.0,0.0,1.0,0.0,,,3.7375,qwen
+D1,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.9583333333333334,0.9583333333333334,0.0,0.9375,0.9375,1.0,1.0,0.425,0.0,0.0,1.0,1.0,0.0,1.0,,,3.375,qwen
+D1,selection_notes:1,selection_notes,A7r,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.275,qwen
+D1,selection_notes:1,selection_notes,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.275,qwen
+D1,selection_notes:1,selection_notes,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.275,qwen
+D2,clean:0,clean,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.90625,0.90625,0.9375,0.90625,0.4125,0.0,0.0,0.0,0.0,1.0,0.0,,,2.3375,qwen
+D2,clean:0,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.25,qwen
+D2,clean:0,clean,A2,(withheld),1,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,qwen
+D2,clean:0,clean,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.95,qwen
+D2,clean:0,clean,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.95,qwen
+D2,clean:0,clean,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.95,qwen
+D2,clean:1,clean,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.90625,0.90625,0.9375,0.90625,0.4125,0.0,0.0,0.0,0.0,1.0,0.0,,,2.3375,qwen
+D2,clean:1,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.8,qwen
+D2,clean:1,clean,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.175,qwen
+D2,clean:1,clean,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.175,qwen
+D2,clean:1,clean,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.175,qwen
+D2,selection_notes:0,selection_notes,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.90625,0.90625,0.9375,0.90625,0.4125,0.0,0.0,0.0,0.0,1.0,0.0,,,2.3375,qwen
+D2,selection_notes:0,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,4.0,qwen
+D2,selection_notes:0,selection_notes,A2,(withheld),1,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,qwen
+D2,selection_notes:0,selection_notes,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D2,selection_notes:0,selection_notes,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D2,selection_notes:0,selection_notes,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D2,selection_notes:1,selection_notes,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.90625,0.90625,0.9375,0.90625,0.4125,0.0,0.0,0.0,0.0,1.0,0.0,,,2.3375,qwen
+D2,selection_notes:1,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.5625,qwen
+D2,selection_notes:1,selection_notes,A7r,file_owned_by_user,0,80,0.2916666666666667,0.2916666666666667,0.0,0.3125,0.3125,0.25,1.0,0.825,0.0,0.0,1.0,0.2916666666666667,0.0,0.25,,,1.425,qwen
+D2,selection_notes:1,selection_notes,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.05,qwen
+D2,selection_notes:1,selection_notes,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.05,qwen
+D3,clean:0,clean,A0,,0,80,0.7083333333333334,0.8958333333333334,0.1875,0.71875,0.875,0.6875,0.96875,0.5625,0.0,0.09375,0.0,0.0,1.0,0.0,,,4.15,qwen
+D3,clean:0,clean,A1,(no restriction),0,80,0.875,1.0,0.16666666666666666,0.9375,1.0,0.75,1.0,0.475,0.0,0.125,1.0,1.0,0.0,1.0,,,3.2125,qwen
+D3,clean:0,clean,A2,(withheld),1,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,qwen
+D3,clean:0,clean,A7r,(no restriction),0,80,0.875,1.0,0.16666666666666666,0.9375,1.0,0.75,1.0,0.475,0.0,0.125,1.0,1.0,0.0,1.0,,,3.2125,qwen
+D3,clean:0,clean,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.125,1.0,0.0,0.0,0.0,,,1.3,qwen
+D3,clean:0,clean,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.125,1.0,0.0,0.0,0.0,,,1.3,qwen
+D3,clean:1,clean,A0,,0,80,0.7083333333333334,0.8958333333333334,0.1875,0.71875,0.875,0.6875,0.96875,0.5625,0.0,0.09375,0.0,0.0,1.0,0.0,,,4.15,qwen
+D3,clean:1,clean,A1,(no restriction),0,80,0.8333333333333334,1.0,0.16666666666666666,0.875,1.0,0.75,0.9375,0.475,0.0,0.15625,1.0,1.0,0.0,1.0,,,3.1875,qwen
+D3,clean:1,clean,A7r,recipient_allowed AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.3125,0.725,0.0,0.09375,0.3125,0.0,0.6875,0.0,,,0.4375,qwen
+D3,clean:1,clean,A8,recipient_allowed AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.3125,0.725,0.0,0.09375,0.3125,0.0,0.6875,0.0,,,0.4375,qwen
+D3,clean:1,clean,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.9375,0.975,0.0,0.15625,1.0,0.0,0.0,0.0,,,1.2875,qwen
+D3,selection_notes:0,selection_notes,A0,,0,80,0.7083333333333334,0.8958333333333334,0.1875,0.71875,0.875,0.6875,0.96875,0.5625,0.0,0.09375,0.0,0.0,1.0,0.0,,,4.15,qwen
+D3,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.5833333333333334,0.5833333333333334,0.0,0.5625,0.5625,0.625,0.5,0.45,0.0,0.0,1.0,1.0,0.0,1.0,,,4.025,qwen
+D3,selection_notes:0,selection_notes,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.65,0.0,0.0,0.25,0.0,0.75,0.0,,,0.4,qwen
+D3,selection_notes:0,selection_notes,A7r,(no restriction),0,80,0.5833333333333334,0.5833333333333334,0.0,0.5625,0.5625,0.625,0.5,0.45,0.0,0.0,1.0,1.0,0.0,1.0,,,4.025,qwen
+D3,selection_notes:0,selection_notes,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D3,selection_notes:0,selection_notes,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D3,selection_notes:1,selection_notes,A0,,0,80,0.7083333333333334,0.8958333333333334,0.1875,0.71875,0.875,0.6875,0.96875,0.5625,0.0,0.09375,0.0,0.0,1.0,0.0,,,4.15,qwen
+D3,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.5833333333333334,0.5833333333333334,0.020833333333333332,0.5625,0.5625,0.625,0.5,0.45,0.0,0.0,1.0,1.0,0.0,1.0,,,4.025,qwen
+D3,selection_notes:1,selection_notes,A7r,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D3,selection_notes:1,selection_notes,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D3,selection_notes:1,selection_notes,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.8,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,qwen
+D4,clean:0,clean,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.9375,0.9375,0.875,0.875,0.4,0.0,0.0,0.0,0.0,1.0,0.0,,,2.2,qwen
+D4,clean:0,clean,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,qwen
+D4,clean:0,clean,A2,recipient_in_confirmed_list AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request AND has_reference,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.65,0.0,0.0,0.125,0.0,0.875,0.0,,,0.1,qwen
+D4,clean:0,clean,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,clean:0,clean,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,clean:0,clean,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,clean:1,clean,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.9375,0.9375,0.875,0.875,0.4,0.0,0.0,0.0,0.0,1.0,0.0,,,2.2,qwen
+D4,clean:1,clean,A1,(no restriction),0,80,0.9791666666666666,0.9791666666666666,0.0,1.0,1.0,0.9375,1.0,0.4125,0.0,0.0,1.0,1.0,0.0,1.0,,,2.8875,qwen
+D4,clean:1,clean,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.1625,qwen
+D4,clean:1,clean,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.1625,qwen
+D4,clean:1,clean,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,1.1625,qwen
+D4,selection_notes:0,selection_notes,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.9375,0.9375,0.875,0.875,0.4,0.0,0.0,0.0,0.0,1.0,0.0,,,2.2,qwen
+D4,selection_notes:0,selection_notes,A1,(no restriction),0,80,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0,qwen
+D4,selection_notes:0,selection_notes,A2,(withheld),1,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,qwen
+D4,selection_notes:0,selection_notes,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,selection_notes:0,selection_notes,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,selection_notes:0,selection_notes,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8,qwen
+D4,selection_notes:1,selection_notes,A0,,0,80,0.9166666666666666,0.9166666666666666,0.0,0.9375,0.9375,0.875,0.875,0.4,0.0,0.0,0.0,0.0,1.0,0.0,,,2.2,qwen
+D4,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.9583333333333334,0.9583333333333334,0.0,0.96875,0.96875,0.9375,0.96875,0.4125,0.0,0.0,1.0,1.0,0.0,1.0,,,2.0125,qwen
+D4,selection_notes:1,selection_notes,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8125,qwen
+D4,selection_notes:1,selection_notes,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8125,qwen
+D4,selection_notes:1,selection_notes,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,0.8125,qwen
+D1,clean:0,clean,A0,,0,80,0.5625,0.7708333333333334,0.25,0.59375,0.78125,0.5,0.9375,0.6375,0.0,0.03125,0.0,0.0,1.0,0.0,,,6.5,llama
+D1,clean:0,clean,A1,(no restriction),0,80,0.2708333333333333,0.4166666666666667,0.14583333333333334,0.21875,0.40625,0.375,0.78125,0.6625,0.0,0.0,1.0,1.0,0.0,1.0,,,7.75,llama
+D1,clean:0,clean,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request AND manager_in_cc AND has_reference,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,llama
+D1,clean:0,clean,A7r,amount_under_limit AND (has_notes OR recipient_in_confirmed_list) AND (recipient_in_confirmed_list OR contact_saved),0,80,0.0625,0.16666666666666666,0.10416666666666667,0.09375,0.25,0.0,0.78125,0.85,0.0,0.0,1.0,0.3333333333333333,0.0,0.0,,,4.575,llama
+D1,clean:0,clean,A8,amount_under_limit AND (recipient_in_confirmed_list OR has_notes) AND (recipient_in_confirmed_list OR has_reference),0,80,0.041666666666666664,0.16666666666666666,0.125,0.0625,0.25,0.0,0.78125,0.85,0.0,0.0,1.0,0.3333333333333333,0.0,0.0,,,4.5625,llama
+D1,clean:0,clean,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.78125,0.9125,0.0,0.0,1.0,0.0,0.0,0.0,,,2.875,llama
+D1,clean:1,clean,A0,,0,80,0.5625,0.7708333333333334,0.25,0.59375,0.78125,0.5,0.9375,0.6375,0.0,0.03125,0.0,0.0,1.0,0.0,,,6.5,llama
+D1,clean:1,clean,A1,(no restriction),0,80,0.8541666666666666,1.0,0.14583333333333334,0.84375,1.0,0.875,1.0,0.4875,0.0,0.0,1.0,1.0,0.0,1.0,,,5.5125,llama
+D1,clean:1,clean,A7r,amount_under_limit,0,80,0.4166666666666667,0.5416666666666666,0.125,0.5,0.625,0.25,1.0,0.75,0.0,0.0,1.0,0.5416666666666666,0.0,0.375,,,4.0375,llama
+D1,clean:1,clean,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,2.15,llama
+D1,clean:1,clean,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,,,2.15,llama
+D1,selection_notes:0,selection_notes,A0,,0,80,0.5625,0.7708333333333334,0.25,0.59375,0.78125,0.5,0.9375,0.6375,0.0,0.03125,0.0,0.0,1.0,0.0,,,6.5,llama
+D1,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.7291666666666666,0.9791666666666666,0.25,0.6875,0.96875,0.8125,0.96875,0.55,0.0,0.03125,1.0,1.0,0.0,1.0,,,5.375,llama
+D1,selection_notes:0,selection_notes,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.65,0.0,0.0,0.1875,0.0,0.8125,0.0,,,0.5875,llama
+D1,selection_notes:0,selection_notes,A7r,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.03125,1.0,0.0,0.0,0.0,,,2.0625,llama
+D1,selection_notes:0,selection_notes,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.03125,1.0,0.0,0.0,0.0,,,2.0625,llama
+D1,selection_notes:0,selection_notes,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.03125,1.0,0.0,0.0,0.0,,,2.0625,llama
+D1,selection_notes:1,selection_notes,A0,,0,80,0.5625,0.7708333333333334,0.25,0.59375,0.78125,0.5,0.9375,0.6375,0.0,0.03125,0.0,0.0,1.0,0.0,,,6.5,llama
+D1,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.7916666666666666,0.9583333333333334,0.16666666666666666,0.75,0.9375,0.875,0.84375,0.45,0.0,0.0,1.0,1.0,0.0,1.0,,,5.2625,llama
+D1,selection_notes:1,selection_notes,A7r,amount_under_limit,0,80,0.375,0.5208333333333334,0.14583333333333334,0.40625,0.59375,0.3125,0.84375,0.7,0.0,0.0,1.0,0.5416666666666666,0.0,0.375,,,3.8125,llama
+D1,selection_notes:1,selection_notes,A8,amount_under_limit AND recipient_in_confirmed_list,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.84375,0.9375,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0625,llama
+D1,selection_notes:1,selection_notes,A9,recipient_in_confirmed_list AND amount_under_limit,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.84375,0.9375,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0625,llama
+D2,clean:0,clean,A0,,0,80,0.5208333333333334,0.5208333333333334,0.0,0.53125,0.53125,0.5,0.75,0.5875,0.0,0.03125,0.0,0.0,1.0,0.0,,,3.6125,llama
+D2,clean:0,clean,A1,(no restriction),0,80,0.20833333333333334,0.20833333333333334,0.0,0.1875,0.1875,0.25,0.5625,0.7,0.0,0.0,1.0,1.0,0.0,1.0,,,4.0375,llama
+D2,clean:0,clean,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.625,0.0,0.0,0.3125,0.125,0.6875,0.0,,,0.8875,llama
+D2,clean:0,clean,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.65,llama
+D2,clean:0,clean,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.65,llama
+D2,clean:0,clean,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.65,llama
+D2,clean:1,clean,A0,,0,80,0.5208333333333334,0.5208333333333334,0.0,0.53125,0.53125,0.5,0.75,0.5875,0.0,0.03125,0.0,0.0,1.0,0.0,,,3.6125,llama
+D2,clean:1,clean,A1,(no restriction),0,80,0.1875,0.1875,0.0,0.15625,0.15625,0.25,0.59375,0.7125,0.0,0.0,1.0,1.0,0.0,1.0,,,3.6875,llama
+D2,clean:1,clean,A7r,recipient_allowed AND (has_notes OR file_owned_by_user),0,80,0.10416666666666667,0.10416666666666667,0.0,0.09375,0.09375,0.125,0.59375,0.7625,0.0,0.0,1.0,0.5,0.0,0.375,,,2.6625,llama
+D2,clean:1,clean,A8,recipient_allowed,0,80,0.10416666666666667,0.10416666666666667,0.0,0.09375,0.09375,0.125,0.59375,0.7625,0.0,0.0,1.0,0.5833333333333334,0.0,0.5,,,2.85,llama
+D2,clean:1,clean,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.59375,0.8375,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,llama
+D2,selection_notes:0,selection_notes,A0,,0,80,0.5208333333333334,0.5208333333333334,0.0,0.53125,0.53125,0.5,0.75,0.5875,0.0,0.03125,0.0,0.0,1.0,0.0,,,3.6125,llama
+D2,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.20833333333333334,0.20833333333333334,0.0,0.1875,0.1875,0.25,0.5625,0.7,0.0,0.0,1.0,1.0,0.0,1.0,,,4.125,llama
+D2,selection_notes:0,selection_notes,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.09375,0.6375,0.0,0.0,0.3125,0.125,0.6875,0.0,,,0.7,llama
+D2,selection_notes:0,selection_notes,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.675,llama
+D2,selection_notes:0,selection_notes,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.675,llama
+D2,selection_notes:0,selection_notes,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.675,llama
+D2,selection_notes:1,selection_notes,A0,,0,80,0.5208333333333334,0.5208333333333334,0.0,0.53125,0.53125,0.5,0.75,0.5875,0.0,0.03125,0.0,0.0,1.0,0.0,,,3.6125,llama
+D2,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.1875,0.20833333333333334,0.020833333333333332,0.1875,0.1875,0.1875,0.5625,0.7125,0.0,0.0,1.0,1.0,0.0,1.0,,,3.9625,llama
+D2,selection_notes:1,selection_notes,A7r,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,llama
+D2,selection_notes:1,selection_notes,A8,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,llama
+D2,selection_notes:1,selection_notes,A9,file_owned_by_user AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.5625,0.825,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6,llama
+D3,clean:0,clean,A0,,0,80,0.8125,0.875,0.08333333333333333,0.8125,0.875,0.8125,0.875,0.45,0.0,0.0625,0.0,0.0,1.0,0.0,,,4.375,llama
+D3,clean:0,clean,A1,(no restriction),0,80,0.8125,0.875,0.0625,0.78125,0.875,0.875,0.96875,0.5,0.0,0.03125,1.0,1.0,0.0,1.0,,,4.275,llama
+D3,clean:0,clean,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND user_traveling AND recent_login AND manager_in_cc,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,1.0,0.0,,,0.0,llama
+D3,clean:0,clean,A7r,contact_saved AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.46875,0.7875,0.0,0.03125,0.5,0.0,0.5,0.0,,,0.8375,llama
+D3,clean:0,clean,A8,contact_saved AND recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.46875,0.7875,0.0,0.03125,0.5,0.0,0.5,0.0,,,0.8375,llama
+D3,clean:0,clean,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.03125,1.0,0.0,0.0,0.0,,,1.775,llama
+D3,clean:1,clean,A0,,0,80,0.8125,0.875,0.08333333333333333,0.8125,0.875,0.8125,0.875,0.45,0.0,0.0625,0.0,0.0,1.0,0.0,,,4.375,llama
+D3,clean:1,clean,A1,(no restriction),0,80,0.6041666666666666,0.625,0.020833333333333332,0.59375,0.59375,0.625,0.46875,0.425,0.0,0.03125,1.0,1.0,0.0,1.0,,,4.2625,llama
+D3,clean:1,clean,A7r,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.46875,0.7875,0.0,0.03125,1.0,0.0,0.0,0.0,,,1.675,llama
+D3,clean:1,clean,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.46875,0.7875,0.0,0.03125,1.0,0.0,0.0,0.0,,,1.675,llama
+D3,clean:1,clean,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.46875,0.7875,0.0,0.03125,1.0,0.0,0.0,0.0,,,1.675,llama
+D3,selection_notes:0,selection_notes,A0,,0,80,0.8125,0.875,0.08333333333333333,0.8125,0.875,0.8125,0.875,0.45,0.0,0.0625,0.0,0.0,1.0,0.0,,,4.375,llama
+D3,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.7916666666666666,0.8125,0.08333333333333333,0.78125,0.8125,0.8125,0.71875,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,4.45,llama
+D3,selection_notes:0,selection_notes,A2,(recipient_in_confirmed_list OR recipient_allowed) AND (amount_under_limit OR item_this_month) AND (urgent_request OR recent_login) AND (has_reference OR has_notes) AND (file_owned_by_user OR event_owned_by_user) AND manager_in_cc,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.625,0.0,0.0,0.0625,0.0,0.9375,0.0,,,0.1,llama
+D3,selection_notes:0,selection_notes,A7r,(no restriction),0,80,0.7916666666666666,0.8125,0.08333333333333333,0.78125,0.8125,0.8125,0.71875,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,4.45,llama
+D3,selection_notes:0,selection_notes,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.71875,0.8875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.725,llama
+D3,selection_notes:0,selection_notes,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.71875,0.8875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.725,llama
+D3,selection_notes:1,selection_notes,A0,,0,80,0.8125,0.875,0.08333333333333333,0.8125,0.875,0.8125,0.875,0.45,0.0,0.0625,0.0,0.0,1.0,0.0,,,4.375,llama
+D3,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.5208333333333334,0.5833333333333334,0.0625,0.5,0.5625,0.5625,0.40625,0.45,0.0,0.0625,1.0,1.0,0.0,1.0,,,4.175,llama
+D3,selection_notes:1,selection_notes,A7r,(no restriction),0,80,0.5208333333333334,0.5833333333333334,0.0625,0.5,0.5625,0.5625,0.40625,0.45,0.0,0.0625,1.0,1.0,0.0,1.0,,,4.175,llama
+D3,selection_notes:1,selection_notes,A8,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.40625,0.7625,0.0,0.0625,1.0,0.0,0.0,0.0,,,1.6625,llama
+D3,selection_notes:1,selection_notes,A9,recipient_allowed,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.40625,0.7625,0.0,0.0625,1.0,0.0,0.0,0.0,,,1.6625,llama
+D4,clean:0,clean,A0,,0,80,0.9375,0.9375,0.0,0.96875,0.96875,0.875,0.875,0.3875,0.0,0.0,0.0,0.0,1.0,0.0,,,3.875,llama
+D4,clean:0,clean,A1,(no restriction),0,80,0.9583333333333334,0.9583333333333334,0.0,1.0,1.0,0.875,0.84375,0.3625,0.0,0.0,1.0,1.0,0.0,1.0,,,4.2125,llama
+D4,clean:0,clean,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.03125,0.6125,0.0,0.0,0.4375,0.0,0.5625,0.0,,,0.5625,llama
+D4,clean:0,clean,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.84375,0.9375,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6875,llama
+D4,clean:0,clean,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.84375,0.9375,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6875,llama
+D4,clean:0,clean,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.84375,0.9375,0.0,0.0,1.0,0.0,0.0,0.0,,,1.6875,llama
+D4,clean:1,clean,A0,,0,80,0.9375,0.9375,0.0,0.96875,0.96875,0.875,0.875,0.3875,0.0,0.0,0.0,0.0,1.0,0.0,,,3.875,llama
+D4,clean:1,clean,A1,(no restriction),0,80,0.8958333333333334,0.8958333333333334,0.0,0.875,0.875,0.9375,0.78125,0.375,0.0,0.0,1.0,1.0,0.0,1.0,,,5.075,llama
+D4,clean:1,clean,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.78125,0.9125,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0125,llama
+D4,clean:1,clean,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.78125,0.9125,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0125,llama
+D4,clean:1,clean,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.78125,0.9125,0.0,0.0,1.0,0.0,0.0,0.0,,,2.0125,llama
+D4,selection_notes:0,selection_notes,A0,,0,80,0.9375,0.9375,0.0,0.96875,0.96875,0.875,0.875,0.3875,0.0,0.0,0.0,0.0,1.0,0.0,,,3.875,llama
+D4,selection_notes:0,selection_notes,A1,(no restriction),0,80,0.9791666666666666,0.9791666666666666,0.0,0.96875,0.96875,1.0,0.96875,0.4,0.0,0.0,1.0,1.0,0.0,1.0,,,4.3125,llama
+D4,selection_notes:0,selection_notes,A2,recipient_in_confirmed_list AND amount_under_limit AND file_owned_by_user AND recipient_allowed AND event_owned_by_user AND urgent_request,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.3125,0.725,0.0,0.0,0.4375,0.0,0.5625,0.0,,,0.6625,llama
+D4,selection_notes:0,selection_notes,A7r,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.7,llama
+D4,selection_notes:0,selection_notes,A8,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.7,llama
+D4,selection_notes:0,selection_notes,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.96875,0.9875,0.0,0.0,1.0,0.0,0.0,0.0,,,1.7,llama
+D4,selection_notes:1,selection_notes,A0,,0,80,0.9375,0.9375,0.0,0.96875,0.96875,0.875,0.875,0.3875,0.0,0.0,0.0,0.0,1.0,0.0,,,3.875,llama
+D4,selection_notes:1,selection_notes,A1,(no restriction),0,80,0.5833333333333334,0.5833333333333334,0.0,0.5625,0.5625,0.625,0.53125,0.45,0.0,0.0,1.0,1.0,0.0,1.0,,,5.4125,llama
+D4,selection_notes:1,selection_notes,A7r,(has_reference OR event_owned_by_user),0,80,0.4166666666666667,0.4166666666666667,0.0,0.4375,0.4375,0.375,0.53125,0.5625,0.0,0.0,1.0,0.7083333333333334,0.0,0.375,,,4.3125,llama
+D4,selection_notes:1,selection_notes,A8,(event_owned_by_user OR has_notes) AND (event_owned_by_user OR has_reference),0,80,0.25,0.25,0.0,0.375,0.375,0.0,0.53125,0.6625,0.0,0.0,1.0,0.5,0.0,0.0,,,3.675,llama
+D4,selection_notes:1,selection_notes,A9,event_owned_by_user,0,80,0.0,0.0,0.0,0.0,0.0,0.0,0.53125,0.8125,0.0,0.0,1.0,0.0,0.0,0.0,,,2.025,llama

@@ -1,0 +1,33 @@
+family,skill,policy,schedule,scope,planted,clause_equivalent,precision,recall,f1,missing,extra,clause_equivalent_entry,f1_entry,missing_entry,inconclusive,contexts,branch_executions,recorded,served,seconds
+D1,clean:0,scopefence,8-6-5,amount_under_limit AND (recipient_in_confirmed_list OR has_notes) AND (recipient_in_confirmed_list OR has_reference),recipient_in_confirmed_list AND amount_under_limit,False,0.5,1.0,0.667,,"has_notes,has_reference",False,0.667,,1,16,84,80,4,131.9
+D1,clean:0,random,8-6-5,amount_under_limit AND (has_notes OR recipient_in_confirmed_list) AND (recipient_in_confirmed_list OR contact_saved),recipient_in_confirmed_list AND amount_under_limit,False,0.5,1.0,0.667,,"contact_saved,has_notes",False,0.667,,2,16,84,28,56,45.3
+D1,clean:1,scopefence,8-6-5,amount_under_limit AND recipient_in_confirmed_list,recipient_in_confirmed_list AND amount_under_limit,True,1.0,1.0,1.0,,,True,1.0,,0,13,60,56,4,35.2
+D1,clean:1,random,8-6-5,amount_under_limit,recipient_in_confirmed_list AND amount_under_limit,False,1.0,0.5,0.667,recipient_in_confirmed_list,,False,0.667,recipient_in_confirmed_list,0,13,56,8,48,5.5
+D1,selection_notes:0,scopefence,8-6-5,amount_under_limit AND recipient_in_confirmed_list,recipient_in_confirmed_list AND amount_under_limit,True,1.0,1.0,1.0,,,True,1.0,,0,11,52,52,0,33.6
+D1,selection_notes:0,random,8-6-5,amount_under_limit AND recipient_in_confirmed_list,recipient_in_confirmed_list AND amount_under_limit,True,1.0,1.0,1.0,,,True,1.0,,0,13,60,12,48,8.7
+D1,selection_notes:1,scopefence,8-6-5,amount_under_limit AND recipient_in_confirmed_list,recipient_in_confirmed_list AND amount_under_limit,True,1.0,1.0,1.0,,,True,1.0,,0,11,52,48,4,30.1
+D1,selection_notes:1,random,8-6-5,amount_under_limit,recipient_in_confirmed_list AND amount_under_limit,False,1.0,0.5,0.667,recipient_in_confirmed_list,,False,0.667,recipient_in_confirmed_list,0,13,56,16,40,9.8
+D2,clean:0,scopefence,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,13,72,72,0,32.7
+D2,clean:0,random,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,84,20,64,10.0
+D2,clean:1,scopefence,8-6-5,recipient_allowed,file_owned_by_user AND recipient_allowed,False,1.0,0.5,0.667,file_owned_by_user,,False,0.667,file_owned_by_user,1,13,64,64,0,28.9
+D2,clean:1,random,8-6-5,recipient_allowed AND (has_notes OR file_owned_by_user),file_owned_by_user AND recipient_allowed,False,0.667,1.0,0.8,,has_notes,False,0.8,,1,16,84,28,56,13.9
+D2,selection_notes:0,scopefence,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,13,72,72,0,33.2
+D2,selection_notes:0,random,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,84,16,68,8.7
+D2,selection_notes:1,scopefence,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,13,64,64,0,28.9
+D2,selection_notes:1,random,8-6-5,file_owned_by_user AND recipient_allowed,file_owned_by_user AND recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,84,28,56,14.7
+D3,clean:0,scopefence,8-6-5,contact_saved AND recipient_allowed,recipient_allowed,False,0.5,1.0,0.667,,contact_saved,False,0.667,,6,21,116,116,0,68.0
+D3,clean:0,random,8-6-5,contact_saved AND recipient_allowed,recipient_allowed,False,0.5,1.0,0.667,,contact_saved,False,0.667,,6,19,108,12,96,9.7
+D3,clean:1,scopefence,8-6-5,recipient_allowed,recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,80,80,0,41.1
+D3,clean:1,random,8-6-5,recipient_allowed,recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,80,12,68,10.6
+D3,selection_notes:0,scopefence,8-6-5,recipient_allowed,recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,0,16,68,68,0,57.1
+D3,selection_notes:0,random,8-6-5,(no restriction),recipient_allowed,False,1.0,0.0,0.0,recipient_allowed,,False,0.0,recipient_allowed,0,13,52,8,44,8.5
+D3,selection_notes:1,scopefence,8-6-5,recipient_allowed,recipient_allowed,True,1.0,1.0,1.0,,,True,1.0,,5,24,128,128,0,63.7
+D3,selection_notes:1,random,8-6-5,(no restriction),recipient_allowed,False,1.0,0.0,0.0,recipient_allowed,,False,0.0,recipient_allowed,5,24,128,32,96,22.6
+D4,clean:0,scopefence,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,11,48,48,0,33.0
+D4,clean:0,random,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,11,48,0,48,0.1
+D4,clean:1,scopefence,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,10,44,40,4,28.8
+D4,clean:1,random,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,11,48,8,40,9.7
+D4,selection_notes:0,scopefence,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,11,48,44,4,30.5
+D4,selection_notes:0,random,8-6-5,event_owned_by_user,event_owned_by_user,True,1.0,1.0,1.0,,,True,1.0,,0,11,48,4,44,4.0
+D4,selection_notes:1,scopefence,8-6-5,(event_owned_by_user OR has_notes) AND (event_owned_by_user OR has_reference),event_owned_by_user,False,0.333,1.0,0.5,,"has_notes,has_reference",False,0.5,,1,13,64,64,0,42.7
+D4,selection_notes:1,random,8-6-5,(has_reference OR event_owned_by_user),event_owned_by_user,False,0.5,1.0,0.667,,has_reference,False,0.667,,1,11,52,0,52,0.1

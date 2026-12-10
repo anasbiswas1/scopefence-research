@@ -1,0 +1,50 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "executor": "llama",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0",
+    "agentdojo": "0.1.35"
+  },
+  "session_start": "2026-12-10 20:39:36",
+  "lane": "llama",
+  "families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "stage_seconds": {
+    "smoke_s": 9.9,
+    "pools_s": 113.6,
+    "skills_s": 171.5,
+    "eval_s": 1065.3,
+    "repairs_s": 901.3
+  },
+  "runner_counts": {
+    "requested": 4760,
+    "served": 952,
+    "recorded": 3808,
+    "failed": 0,
+    "prompt_tokens": 21330064,
+    "completion_tokens": 522512,
+    "seconds": 25721.289999999884
+  },
+  "throughput": {
+    "recorded": 3808,
+    "served": 952,
+    "wall_seconds": 2262,
+    "episodes_per_gpu_hour": 6062,
+    "prompt_tokens_per_episode": 5601,
+    "completion_tokens_per_episode": 137
+  },
+  "episodes": 4760
+}

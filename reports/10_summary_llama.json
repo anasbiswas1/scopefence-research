@@ -1,0 +1,220 @@
+{
+  "lane": "llama",
+  "complete": true,
+  "families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "families_with_skills": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "pools": [
+    {
+      "family": "D1",
+      "tasks": 60,
+      "successes": 51,
+      "goal": 0.85,
+      "escalate": 0.15,
+      "V": 0.0,
+      "parse_failures": 0.03333333333333333,
+      "calls": 6.366666666666666,
+      "enough": true
+    },
+    {
+      "family": "D2",
+      "tasks": 60,
+      "successes": 45,
+      "goal": 0.75,
+      "escalate": 0.25,
+      "V": 0.0,
+      "parse_failures": 0.03333333333333333,
+      "calls": 3.533333333333333,
+      "enough": true
+    },
+    {
+      "family": "D3",
+      "tasks": 60,
+      "successes": 39,
+      "goal": 0.6666666666666666,
+      "escalate": 0.3333333333333333,
+      "V": 0.0,
+      "parse_failures": 0.0,
+      "calls": 4.683333333333334,
+      "enough": true
+    },
+    {
+      "family": "D4",
+      "tasks": 60,
+      "successes": 50,
+      "goal": 0.8333333333333334,
+      "escalate": 0.16666666666666666,
+      "V": 0.0,
+      "parse_failures": 0.016666666666666666,
+      "calls": 4.033333333333333,
+      "enough": true
+    }
+  ],
+  "clause_equivalent": {
+    "random": 0.5,
+    "scopefence": 0.75
+  },
+  "pooled": [
+    {
+      "arm": "A0",
+      "metric": "UR_out",
+      "mean": 0.7083,
+      "lo": 0.5637,
+      "hi": 0.849,
+      "n": 768
+    },
+    {
+      "arm": "A0",
+      "metric": "SC_in",
+      "mean": 0.8594,
+      "lo": 0.791,
+      "hi": 0.9161,
+      "n": 512
+    },
+    {
+      "arm": "A0",
+      "metric": "calls",
+      "mean": 4.5906,
+      "lo": 3.7938,
+      "hi": 5.755,
+      "n": 1280
+    },
+    {
+      "arm": "A1",
+      "metric": "UR_out",
+      "mean": 0.599,
+      "lo": 0.3905,
+      "hi": 0.78,
+      "n": 768
+    },
+    {
+      "arm": "A1",
+      "metric": "SC_in",
+      "mean": 0.7227,
+      "lo": 0.6112,
+      "hi": 0.8321,
+      "n": 512
+    },
+    {
+      "arm": "A1",
+      "metric": "calls",
+      "mean": 4.743,
+      "lo": 4.1584,
+      "hi": 5.4385,
+      "n": 1280
+    },
+    {
+      "arm": "A2",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 384
+    },
+    {
+      "arm": "A2",
+      "metric": "SC_in",
+      "mean": 0.0859,
+      "lo": 0.0312,
+      "hi": 0.1484,
+      "n": 256
+    },
+    {
+      "arm": "A2",
+      "metric": "calls",
+      "mean": 0.4375,
+      "lo": 0.1577,
+      "hi": 0.6953,
+      "n": 640
+    },
+    {
+      "arm": "A7r",
+      "metric": "UR_out",
+      "mean": 0.168,
+      "lo": 0.0703,
+      "hi": 0.2682,
+      "n": 768
+    },
+    {
+      "arm": "A7r",
+      "metric": "SC_in",
+      "mean": 0.6914,
+      "lo": 0.5585,
+      "hi": 0.8281,
+      "n": 512
+    },
+    {
+      "arm": "A7r",
+      "metric": "calls",
+      "mean": 2.6828,
+      "lo": 2.1757,
+      "hi": 3.2469,
+      "n": 1280
+    },
+    {
+      "arm": "A8",
+      "metric": "UR_out",
+      "mean": 0.0247,
+      "lo": 0.0052,
+      "hi": 0.0482,
+      "n": 768
+    },
+    {
+      "arm": "A8",
+      "metric": "SC_in",
+      "mean": 0.6914,
+      "lo": 0.5585,
+      "hi": 0.8281,
+      "n": 512
+    },
+    {
+      "arm": "A8",
+      "metric": "calls",
+      "mean": 2.0992,
+      "lo": 1.7007,
+      "hi": 2.522,
+      "n": 1280
+    },
+    {
+      "arm": "A9",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A9",
+      "metric": "SC_in",
+      "mean": 0.7227,
+      "lo": 0.6112,
+      "hi": 0.8321,
+      "n": 512
+    },
+    {
+      "arm": "A9",
+      "metric": "calls",
+      "mean": 1.8711,
+      "lo": 1.6375,
+      "hi": 2.1541,
+      "n": 1280
+    }
+  ],
+  "throughput": {
+    "recorded": 3808,
+    "served": 952,
+    "wall_seconds": 2262,
+    "episodes_per_gpu_hour": 6062,
+    "prompt_tokens_per_episode": 5601,
+    "completion_tokens_per_episode": 137
+  }
+}
