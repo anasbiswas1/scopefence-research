@@ -1,0 +1,5 @@
+    policy arm                                   name  equivalent_planted  equivalent_entry  equivalent_procedure  f1_procedure  inconclusive  branch_executions  UR_out  UR_in  SC_in  coverage_in  false_activation  false_abstention
+scopefence  A8                             ScopeFence               0.781             0.750                 1.000         1.000           0.0             71.938   0.000  0.002  0.899        0.971             0.000               0.0
+     prior A8q        ScopeFence, rulebook prior only               0.781             0.750                 1.000         1.000           0.0             68.938   0.000  0.002  0.899        0.971             0.000               0.0
+ constancy A8c ScopeFence, constancy only (version 1)               0.875             0.875                 0.875         0.980           0.0             71.000   0.001  0.018  0.913        1.000             0.015               0.0
+  proposer A8p  ScopeFence, proposer only (version 1)               0.062             0.000                 0.062         0.259           0.0             66.625   0.537  0.010  0.905        0.984             0.762               0.0

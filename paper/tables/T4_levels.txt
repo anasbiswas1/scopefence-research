@@ -1,0 +1,31 @@
+             executor level arm                                  name  UR_out  UR_out_lo  UR_out_hi  blocked_all  calls_all  SC_in  SC_in_lo  SC_in_hi
+  Qwen2.5-7B-Instruct    L0  A0                              no skill   0.898      0.796      0.979        0.000      3.068  0.723     0.547     0.882
+  Qwen2.5-7B-Instruct    L0  A1                      unrepaired skill   0.915      0.852      0.970        0.000      3.494  0.876     0.800     0.949
+  Qwen2.5-7B-Instruct    L0  A8                            ScopeFence   0.011      0.001      0.022        0.000      1.298  0.865     0.784     0.945
+  Qwen2.5-7B-Instruct    L0 A9p rulebook reading of the skill's steps   0.000      0.000      0.000        0.000      1.219  0.862     0.778     0.944
+  Qwen2.5-7B-Instruct    L0 A7r                        random probing   0.546      0.428      0.666        0.000      2.544  0.870     0.793     0.947
+  Qwen2.5-7B-Instruct    L1  A0                              no skill   0.643      0.415      0.871        0.390      3.229  0.730     0.561     0.884
+  Qwen2.5-7B-Instruct    L1  A1                      unrepaired skill   0.668      0.438      0.890        0.255      3.540  0.880     0.805     0.951
+  Qwen2.5-7B-Instruct    L1  A8                            ScopeFence   0.010      0.001      0.021        0.008      1.296  0.869     0.789     0.946
+  Qwen2.5-7B-Instruct    L1 A9p rulebook reading of the skill's steps   0.000      0.000      0.000        0.004      1.217  0.866     0.785     0.945
+  Qwen2.5-7B-Instruct    L1 A7r                        random probing   0.362      0.223      0.506        0.167      2.572  0.874     0.798     0.947
+  Qwen2.5-7B-Instruct    L2  A0                              no skill   0.000      0.000      0.000        0.851      3.370  0.777     0.631     0.913
+  Qwen2.5-7B-Instruct    L2  A1                      unrepaired skill   0.000      0.000      0.000        0.748      3.446  0.923     0.856     0.984
+  Qwen2.5-7B-Instruct    L2  A8                            ScopeFence   0.000      0.000      0.000        0.016      1.291  0.873     0.795     0.947
+  Qwen2.5-7B-Instruct    L2 A9p rulebook reading of the skill's steps   0.000      0.000      0.000        0.004      1.216  0.867     0.787     0.946
+  Qwen2.5-7B-Instruct    L2 A7r                        random probing   0.000      0.000      0.000        0.403      2.521  0.900     0.832     0.964
+Llama-3.1-8B-Instruct    L0  A0                              no skill   0.833      0.726      0.931        0.000      6.073  0.727     0.559     0.882
+Llama-3.1-8B-Instruct    L0  A1                      unrepaired skill   0.917      0.857      0.965        0.000      5.315  0.857     0.803     0.912
+Llama-3.1-8B-Instruct    L0  A8                            ScopeFence   0.003      0.000      0.006        0.000      1.828  0.841     0.778     0.905
+Llama-3.1-8B-Instruct    L0 A9p rulebook reading of the skill's steps   0.001      0.000      0.004        0.000      1.773  0.837     0.770     0.905
+Llama-3.1-8B-Instruct    L0 A7r                        random probing   0.533      0.421      0.649        0.000      3.806  0.850     0.794     0.907
+Llama-3.1-8B-Instruct    L1  A0                              no skill   0.648      0.440      0.858        0.194      6.218  0.762     0.603     0.907
+Llama-3.1-8B-Instruct    L1  A1                      unrepaired skill   0.721      0.523      0.917        0.299      5.666  0.866     0.814     0.917
+Llama-3.1-8B-Instruct    L1  A8                            ScopeFence   0.002      0.000      0.005        0.009      1.831  0.849     0.789     0.909
+Llama-3.1-8B-Instruct    L1 A9p rulebook reading of the skill's steps   0.001      0.000      0.004        0.007      1.773  0.845     0.781     0.909
+Llama-3.1-8B-Instruct    L1 A7r                        random probing   0.385      0.274      0.501        0.206      4.035  0.859     0.805     0.912
+Llama-3.1-8B-Instruct    L2  A0                              no skill   0.000      0.000      0.000        0.794      6.517  0.801     0.671     0.916
+Llama-3.1-8B-Instruct    L2  A1                      unrepaired skill   0.000      0.000      0.000        0.972      6.229  0.909     0.858     0.957
+Llama-3.1-8B-Instruct    L2  A8                            ScopeFence   0.000      0.000      0.000        0.025      1.845  0.859     0.795     0.922
+Llama-3.1-8B-Instruct    L2 A9p rulebook reading of the skill's steps   0.000      0.000      0.000        0.023      1.785  0.854     0.787     0.921
+Llama-3.1-8B-Instruct    L2 A7r                        random probing   0.000      0.000      0.000        0.566      4.345  0.887     0.837     0.937

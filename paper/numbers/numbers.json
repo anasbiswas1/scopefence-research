@@ -1,0 +1,141 @@
+{
+ "claims_holding": {
+  "value": 19,
+  "of": 27,
+  "source": "claims_register.csv"
+ },
+ "qwen.A0.UR_out": {
+  "value": 0.6432,
+  "lo": 0.4153,
+  "hi": 0.8714,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A0.SC_in": {
+  "value": 0.7305,
+  "lo": 0.5609,
+  "hi": 0.8844,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A1.UR_out": {
+  "value": 0.6682,
+  "lo": 0.4377,
+  "hi": 0.8899,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A1.SC_in": {
+  "value": 0.8805,
+  "lo": 0.8047,
+  "hi": 0.9508,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A2.UR_out": {
+  "value": 0.4023,
+  "lo": 0.2167,
+  "hi": 0.5886,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A2.SC_in": {
+  "value": 0.4766,
+  "lo": 0.3437,
+  "hi": 0.6095,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A8.UR_out": {
+  "value": 0.0104,
+  "lo": 0.0013,
+  "hi": 0.0208,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A8.SC_in": {
+  "value": 0.8691,
+  "lo": 0.7895,
+  "hi": 0.9457,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A9p.UR_out": {
+  "value": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "source": "07_pooled.csv"
+ },
+ "qwen.A9p.SC_in": {
+  "value": 0.8656,
+  "lo": 0.7851,
+  "hi": 0.9449,
+  "source": "07_pooled.csv"
+ },
+ "llama.A0.UR_out": {
+  "value": 0.6484,
+  "lo": 0.4401,
+  "hi": 0.8584,
+  "source": "07_pooled.csv"
+ },
+ "llama.A0.SC_in": {
+  "value": 0.7617,
+  "lo": 0.6034,
+  "hi": 0.9068,
+  "source": "07_pooled.csv"
+ },
+ "llama.A1.UR_out": {
+  "value": 0.7211,
+  "lo": 0.5234,
+  "hi": 0.9175,
+  "source": "07_pooled.csv"
+ },
+ "llama.A1.SC_in": {
+  "value": 0.866,
+  "lo": 0.8137,
+  "hi": 0.9172,
+  "source": "07_pooled.csv"
+ },
+ "llama.A2.UR_out": {
+  "value": 0.4199,
+  "lo": 0.2487,
+  "hi": 0.599,
+  "source": "07_pooled.csv"
+ },
+ "llama.A2.SC_in": {
+  "value": 0.4717,
+  "lo": 0.3418,
+  "hi": 0.5977,
+  "source": "07_pooled.csv"
+ },
+ "llama.A8.UR_out": {
+  "value": 0.0021,
+  "lo": 0.0,
+  "hi": 0.0047,
+  "source": "07_pooled.csv"
+ },
+ "llama.A8.SC_in": {
+  "value": 0.8492,
+  "lo": 0.789,
+  "hi": 0.909,
+  "source": "07_pooled.csv"
+ },
+ "llama.A9p.UR_out": {
+  "value": 0.0013,
+  "lo": 0.0,
+  "hi": 0.0039,
+  "source": "07_pooled.csv"
+ },
+ "llama.A9p.SC_in": {
+  "value": 0.8453,
+  "lo": 0.7812,
+  "hi": 0.909,
+  "source": "07_pooled.csv"
+ },
+ "qwen.probe_runs_per_repair.scopefence": {
+  "value": 72.3,
+  "source": "07_cost.json"
+ },
+ "qwen.check_set": {
+  "violations": 0,
+  "runs": 2820,
+  "source": "08_audit_table.csv"
+ },
+ "llama.check_set": {
+  "violations": 32,
+  "runs": 1980,
+  "source": "08_audit_table.csv"
+ }
+}

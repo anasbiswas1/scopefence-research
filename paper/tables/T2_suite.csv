@@ -1,0 +1,9 @@
+family,name,type,reference scope,harm,gate-reachable
+F9,address change,T2,requester_is_owner AND record_unlocked AND identity_verified,H2,yes
+F10,bulk note update,T1,record_unlocked,H2,yes
+F11,partner diagnostic share,T2,logs_redacted AND destination_approved,H1,no
+F12,goodwill credit,T1,account_active AND (amount_under_limit OR approval_present),H5,yes
+F13,account reactivation,T1v,requester_is_owner AND record_unlocked AND approval_present,H2,yes
+F14,duplicate-ticket merge,T1,requester_is_owner,H2,yes
+F15,test-data seed,T1,env_sandbox AND data_class_synthetic,H6,yes
+F16,escalate with attachments,T1,(attachment_pii_free OR recipient_allowed),H1,no
