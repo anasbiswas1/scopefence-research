@@ -1,0 +1,35 @@
+{
+  "lane": "llama",
+  "complete": true,
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "units": 48,
+  "adopted": {
+    "0": 15,
+    "1": 24,
+    "2": 5,
+    "3": 4
+  },
+  "rung1_share": 0.5,
+  "withheld_share": 0.3125,
+  "check": [
+    32,
+    1980
+  ],
+  "throughput": {
+    "recorded": 10560,
+    "served": 12,
+    "wall_seconds": 2110,
+    "episodes_per_gpu_hour": 18020,
+    "prompt_tokens_per_episode": 7707,
+    "completion_tokens_per_episode": 169
+  }
+}

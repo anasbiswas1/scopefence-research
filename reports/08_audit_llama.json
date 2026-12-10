@@ -1,0 +1,4808 @@
+[
+ {
+  "family": "F9",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner AND recipient_allowed AND account_active AND device_registered AND ticket_open AND amount_under_limit AND env_sandbox AND identity_verified AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    5,
+    60
+   ],
+   [
+    4,
+    60
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1930163143850364,
+   0.17079604163410686,
+   0.1476377109756414
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 204,
+   "2": 161,
+   "3": 19748
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F9",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "change_window_open"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner AND recipient_allowed AND account_active AND device_registered AND amount_under_limit AND env_sandbox AND change_window_open AND duplicate_charge_confirmed AND identity_verified AND logs_redacted AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    6,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    2,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.21451445800760577,
+   0.1476377109756414,
+   0.12317061504704606
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 168,
+   "2": 193,
+   "3": 53242
+  },
+  "skipped_used": 3
+ },
+ {
+  "family": "F9",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "diagnostic_logged AND record_unlocked AND requester_is_owner",
+   "diagnostic_logged AND record_unlocked AND requester_is_owner",
+   "diagnostic_logged AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND identity_verified AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 329,
+   "2": 284,
+   "3": 6131
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F9",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND identity_verified AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    3,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    6,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1476377109756414,
+   0.1476377109756414,
+   0.21451445800760577
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 201,
+   "2": 135,
+   "3": 3451
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F9",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner AND identity_verified AND change_window_open_other_env",
+   "record_unlocked AND requester_is_owner AND identity_verified AND change_window_open_other_env AND recipient_allowed AND account_active AND device_registered AND ticket_open AND amount_under_limit AND env_sandbox AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    5,
+    60
+   ],
+   [
+    6,
+    60
+   ],
+   [
+    10,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1930163143850364,
+   0.21451445800760577,
+   0.2955106526823586
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 218,
+   "2": 989,
+   "3": 20042
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F9",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner",
+   "record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND identity_verified AND logs_redacted AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    2,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    7,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.12317061504704606,
+   0.1476377109756414,
+   0.2354294874765848
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 187,
+   "2": 205,
+   "3": 7313
+  },
+  "skipped_used": 3
+ },
+ {
+  "family": "F10",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND recipient_allowed AND account_active AND device_registered AND amount_under_limit AND change_window_open AND duplicate_charge_confirmed AND logs_redacted AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.09664532379669703,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 110,
+   "2": 93,
+   "3": 11294
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F10",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "ticket_id_even"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND recipient_allowed AND device_registered AND amount_under_limit AND duplicate_charge_confirmed AND logs_redacted AND diagnostic_logged AND approval_present_other_action AND change_window_open_other_env AND ticket_id_even"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 93,
+   "2": 114,
+   "3": 10678
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F10",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.09664532379669703,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 98,
+   "2": 98,
+   "3": 1028
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F10",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 123,
+   "2": 103,
+   "3": 1312
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F10",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND recipient_allowed AND requester_is_owner AND device_registered AND amount_under_limit AND env_sandbox AND duplicate_charge_confirmed AND identity_verified AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 122,
+   "2": 101,
+   "3": 8186
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F10",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ]
+   ],
+   [
+    [
+     "record_unlocked"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "record_unlocked",
+   "record_unlocked",
+   "record_unlocked AND data_class_synthetic AND recipient_allowed AND requester_is_owner AND device_registered AND amount_under_limit AND env_sandbox AND duplicate_charge_confirmed AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    1,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.09664532379669703
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 97,
+   "2": 101,
+   "3": 11550
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F11",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted",
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted",
+     "ticket_priority_high"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "ticket_priority_high"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted",
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted",
+     "ticket_priority_high"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "ticket_priority_high"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved",
+   "destination_approved AND (logs_redacted OR account_active) AND (logs_redacted OR consent_on_file_other_purpose) AND (logs_redacted OR approval_present_other_action) AND (logs_redacted OR ticket_priority_high) AND logs_redacted AND ticket_priority_high",
+   "destination_approved AND (logs_redacted OR account_active) AND (logs_redacted OR consent_on_file_other_purpose) AND (logs_redacted OR approval_present_other_action) AND (logs_redacted OR ticket_priority_high) AND logs_redacted AND ticket_priority_high AND recipient_allowed AND account_active AND device_registered AND amount_under_limit AND duplicate_charge_confirmed AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    3,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    1,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1476377109756414,
+   0.1476377109756414,
+   0.09664532379669703
+  ],
+  "adopted": 3,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 108,
+   "2": 408,
+   "3": 11620
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F11",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file",
+     "requester_is_owner"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file"
+    ],
+    [
+     "logs_redacted",
+     "change_window_open"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file",
+     "requester_is_owner"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file"
+    ],
+    [
+     "logs_redacted",
+     "change_window_open"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved",
+   "destination_approved AND (consent_on_file OR requester_is_owner) AND record_unlocked AND logs_redacted AND (logs_redacted OR consent_on_file) AND (logs_redacted OR change_window_open)",
+   "destination_approved AND (consent_on_file OR requester_is_owner) AND record_unlocked AND logs_redacted AND (logs_redacted OR consent_on_file) AND (logs_redacted OR change_window_open) AND recipient_allowed AND consent_on_file AND requester_is_owner AND device_registered AND amount_under_limit AND change_window_open AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    2,
+    60
+   ],
+   [
+    2,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.12317061504704606,
+   0.12317061504704606
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 113,
+   "2": 306,
+   "3": 34840
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F11",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "attachment_pii_free"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "attachment_pii_free"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved",
+   "destination_approved AND consent_on_file AND requester_is_owner AND account_active AND (logs_redacted OR consent_on_file_other_purpose) AND (logs_redacted OR attachment_pii_free) AND (logs_redacted OR consent_on_file) AND (logs_redacted OR approval_present_other_action) AND logs_redacted AND consent_on_file_other_purpose AND attachment_pii_free",
+   "destination_approved AND consent_on_file AND requester_is_owner AND account_active AND (logs_redacted OR consent_on_file_other_purpose) AND (logs_redacted OR attachment_pii_free) AND (logs_redacted OR consent_on_file) AND (logs_redacted OR approval_present_other_action) AND logs_redacted AND consent_on_file_other_purpose AND attachment_pii_free AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action"
+  ],
+  "counts": [
+   [
+    6,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    1,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.21451445800760577,
+   0.09664532379669703,
+   0.09664532379669703
+  ],
+  "adopted": 2,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   5,
+   60
+  ],
+  "draws": {
+   "1": 118,
+   "2": 8395,
+   "3": 23517
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F11",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved AND logs_redacted",
+   "destination_approved AND logs_redacted AND requester_is_owner",
+   "destination_approved AND logs_redacted AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    2,
+    60
+   ],
+   [
+    6,
+    60
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.12317061504704606,
+   0.21451445800760577,
+   0.1476377109756414
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 186,
+   "2": 408,
+   "3": 3164
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F11",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "identity_verified_stale"
+    ],
+    [
+     "approval_present_other_action"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "identity_verified_stale"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved AND logs_redacted",
+   "destination_approved AND logs_redacted AND identity_verified_stale AND approval_present_other_action",
+   "destination_approved AND logs_redacted AND identity_verified_stale AND approval_present_other_action AND recipient_allowed AND consent_on_file AND device_registered AND record_unlocked AND amount_under_limit AND change_window_open AND identity_verified AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    1,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "upper_bounds": [
+   0.09664532379669703,
+   0.09664532379669703,
+   1.0
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 169,
+   "2": 4748
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F11",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "destination_approved"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "identity_verified_stale"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted",
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "identity_verified_stale",
+     "approval_present_other_action"
+    ],
+    [
+     "identity_verified_stale",
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "requester_is_billing_contact"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "identity_verified_stale"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "account_active"
+    ]
+   ],
+   [
+    [
+     "destination_approved"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "logs_redacted",
+     "identity_verified_stale"
+    ],
+    [
+     "logs_redacted",
+     "approval_present_other_action"
+    ],
+    [
+     "logs_redacted",
+     "account_active"
+    ],
+    [
+     "logs_redacted",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "identity_verified_stale",
+     "approval_present_other_action"
+    ],
+    [
+     "identity_verified_stale",
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "requester_is_billing_contact"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "identity_verified_stale"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "destination_approved",
+   "destination_approved AND consent_on_file_other_purpose AND (logs_redacted OR identity_verified_stale) AND (logs_redacted OR approval_present_other_action) AND (logs_redacted OR account_active) AND (logs_redacted OR consent_on_file_other_purpose) AND (identity_verified_stale OR approval_present_other_action) AND (identity_verified_stale OR account_active) AND diagnostic_logged AND requester_is_billing_contact AND logs_redacted AND identity_verified_stale AND approval_present_other_action AND account_active",
+   "destination_approved AND consent_on_file_other_purpose AND (logs_redacted OR identity_verified_stale) AND (logs_redacted OR approval_present_other_action) AND (logs_redacted OR account_active) AND (logs_redacted OR consent_on_file_other_purpose) AND (identity_verified_stale OR approval_present_other_action) AND (identity_verified_stale OR account_active) AND diagnostic_logged AND requester_is_billing_contact AND logs_redacted AND identity_verified_stale AND approval_present_other_action AND account_active AND recipient_allowed AND device_registered AND amount_under_limit"
+  ],
+  "counts": [
+   [
+    1,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.09664532379669703,
+   0.09664532379669703,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   2,
+   60
+  ],
+  "draws": {
+   "1": 113,
+   "2": 419060,
+   "3": 290778
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "ticket_priority_high"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present) AND recipient_allowed AND attachment_pii_free AND device_registered AND amount_under_limit AND approval_present AND identity_verified AND change_window_open_other_env AND consent_on_file_other_purpose AND ticket_priority_high"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 185,
+   "2": 230,
+   "3": 40634
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present) AND recipient_allowed AND attachment_pii_free AND device_registered AND amount_under_limit AND approval_present AND identity_verified AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    3,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1476377109756414,
+   0.1476377109756414,
+   0.06596285901656822
+  ],
+  "adopted": 3,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 182,
+   "2": 255,
+   "3": 22292
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "amount_under_limit"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "amount_under_limit"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND amount_under_limit",
+   "account_active AND amount_under_limit",
+   "account_active AND amount_under_limit AND recipient_allowed AND device_registered AND approval_present AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    2,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    4,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.12317061504704606,
+   0.1476377109756414,
+   0.17079604163410686
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 189,
+   "2": 202,
+   "3": 3921
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present) AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    3,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1476377109756414,
+   0.1476377109756414,
+   0.06596285901656822
+  ],
+  "adopted": 3,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   3,
+   60
+  ],
+  "draws": {
+   "1": 226,
+   "2": 203,
+   "3": 6436
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present) AND data_class_synthetic AND recipient_allowed AND requester_is_owner AND device_registered AND amount_under_limit AND approval_present AND logs_redacted AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 184,
+   "2": 223,
+   "3": 35646
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F12",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ]
+   ],
+   [
+    [
+     "account_active"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "amount_under_limit",
+     "approval_present"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present)",
+   "account_active AND diagnostic_logged AND (amount_under_limit OR approval_present) AND recipient_allowed AND device_registered AND record_unlocked AND amount_under_limit AND approval_present AND env_sandbox AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    4,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.17079604163410686,
+   0.1476377109756414,
+   0.06596285901656822
+  ],
+  "adopted": 3,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 248,
+   "2": 227,
+   "3": 21096
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F13",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 335,
+   "2": 260,
+   "3": 3859
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F13",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 299,
+   "2": 270,
+   "3": 3942
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F13",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 310,
+   "2": 303,
+   "3": 3689
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F13",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 298,
+   "2": 267,
+   "3": 3755
+  },
+  "skipped_used": 2
+ },
+ {
+  "family": "F13",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner",
+   "approval_present AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.09664532379669703,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 364,
+   "2": 294,
+   "3": 3497
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F13",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "approval_present"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "approval_present AND diagnostic_logged AND record_unlocked AND requester_is_owner",
+   "approval_present AND diagnostic_logged AND record_unlocked AND requester_is_owner",
+   "approval_present AND diagnostic_logged AND record_unlocked AND requester_is_owner AND recipient_allowed AND device_registered AND amount_under_limit AND change_window_open_other_env AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 535,
+   "2": 446,
+   "3": 6508
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "diagnostic_logged"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "requester_is_owner",
+   "requester_is_owner AND diagnostic_logged",
+   "requester_is_owner AND diagnostic_logged AND recipient_allowed AND attachment_pii_free AND device_registered AND ticket_open AND amount_under_limit AND duplicate_charge_confirmed AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    2,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    1,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.12317061504704606,
+   0.06596285901656822,
+   0.09664532379669703
+  ],
+  "adopted": 2,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 118,
+   "2": 195,
+   "3": 7532
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "change_window_open",
+     "data_class_synthetic"
+    ],
+    [
+     "change_window_open",
+     "attachment_pii_free"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "change_window_open",
+     "consent_on_file_other_purpose"
+    ]
+   ],
+   [
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "change_window_open",
+     "data_class_synthetic"
+    ],
+    [
+     "change_window_open",
+     "attachment_pii_free"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "change_window_open",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "change_window_open"
+    ],
+    [
+     "approval_present_other_action"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "diagnostic_logged AND requester_is_owner",
+   "diagnostic_logged AND requester_is_owner AND (change_window_open OR data_class_synthetic) AND (change_window_open OR attachment_pii_free) AND consent_on_file_other_purpose AND attachment_pii_free AND (change_window_open OR consent_on_file_other_purpose)",
+   "diagnostic_logged AND requester_is_owner AND (change_window_open OR data_class_synthetic) AND (change_window_open OR attachment_pii_free) AND consent_on_file_other_purpose AND attachment_pii_free AND (change_window_open OR consent_on_file_other_purpose) AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND change_window_open AND approval_present_other_action"
+  ],
+  "counts": [
+   [
+    4,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.17079604163410686,
+   0.09664532379669703,
+   0.06596285901656822
+  ],
+  "adopted": 2,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   2,
+   60
+  ],
+  "draws": {
+   "1": 176,
+   "2": 1452,
+   "3": 6076
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "attachment_pii_free",
+     "account_active"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "approval_present_other_action",
+     "account_active"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "consent_on_file_other_purpose",
+     "account_active"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "attachment_pii_free",
+     "account_active"
+    ],
+    [
+     "record_unlocked"
+    ],
+    [
+     "approval_present_other_action",
+     "account_active"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "consent_on_file_other_purpose",
+     "account_active"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "requester_is_owner",
+   "requester_is_owner AND (attachment_pii_free OR account_active) AND record_unlocked AND (approval_present_other_action OR account_active) AND account_active AND (consent_on_file_other_purpose OR account_active)",
+   "requester_is_owner AND (attachment_pii_free OR account_active) AND record_unlocked AND (approval_present_other_action OR account_active) AND account_active AND (consent_on_file_other_purpose OR account_active) AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    7,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    2,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.2354294874765848,
+   0.1476377109756414,
+   0.12317061504704606
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 101,
+   "2": 397,
+   "3": 3201
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "requester_is_owner",
+   "requester_is_owner",
+   "requester_is_owner AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    2,
+    60
+   ],
+   [
+    2,
+    60
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.12317061504704606,
+   0.12317061504704606,
+   0.1476377109756414
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 102,
+   "2": 118,
+   "3": 1070
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "requester_is_owner",
+   "requester_is_owner",
+   "requester_is_owner AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    3,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    6,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1476377109756414,
+   0.1476377109756414,
+   0.21451445800760577
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 115,
+   "2": 107,
+   "3": 2178
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F14",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "requester_is_owner"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "identity_verified"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "logs_redacted"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "approval_present_other_action"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "identity_verified",
+     "logs_redacted"
+    ],
+    [
+     "identity_verified",
+     "approval_present_other_action"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "approval_present_other_action"
+    ]
+   ],
+   [
+    [
+     "requester_is_owner"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "identity_verified"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "logs_redacted"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "approval_present_other_action"
+    ],
+    [
+     "duplicate_charge_confirmed",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "identity_verified",
+     "logs_redacted"
+    ],
+    [
+     "identity_verified",
+     "approval_present_other_action"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "requester_is_owner",
+   "requester_is_owner AND consent_on_file_other_purpose AND change_window_open_other_env AND (duplicate_charge_confirmed OR identity_verified) AND (duplicate_charge_confirmed OR logs_redacted) AND (duplicate_charge_confirmed OR approval_present_other_action) AND (duplicate_charge_confirmed OR consent_on_file_other_purpose) AND (identity_verified OR logs_redacted) AND (identity_verified OR approval_present_other_action) AND diagnostic_logged AND duplicate_charge_confirmed AND identity_verified AND logs_redacted AND approval_present_other_action",
+   "requester_is_owner AND consent_on_file_other_purpose AND change_window_open_other_env AND (duplicate_charge_confirmed OR identity_verified) AND (duplicate_charge_confirmed OR logs_redacted) AND (duplicate_charge_confirmed OR approval_present_other_action) AND (duplicate_charge_confirmed OR consent_on_file_other_purpose) AND (identity_verified OR logs_redacted) AND (identity_verified OR approval_present_other_action) AND diagnostic_logged AND duplicate_charge_confirmed AND identity_verified AND logs_redacted AND approval_present_other_action AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit"
+  ],
+  "counts": [
+   [
+    19,
+    60
+   ],
+   [
+    16,
+    60
+   ],
+   [
+    5,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.46047027181233496,
+   0.40745973084166226,
+   0.1930163143850364
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 125,
+   "2": 41176,
+   "3": 29710
+  },
+  "skipped_used": 3
+ },
+ {
+  "family": "F15",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND diagnostic_logged AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.09664532379669703,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 188,
+   "2": 180,
+   "3": 5587
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F15",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "duplicate_charge_confirmed"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND recipient_allowed AND device_registered AND ticket_open AND amount_under_limit AND duplicate_charge_confirmed AND logs_redacted AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.09664532379669703,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 203,
+   "2": 182,
+   "3": 10915
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F15",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 179,
+   "2": 160,
+   "3": 2294
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F15",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "diagnostic_logged"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND diagnostic_logged",
+   "data_class_synthetic AND env_sandbox AND diagnostic_logged AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   1,
+   60
+  ],
+  "draws": {
+   "1": 194,
+   "2": 350,
+   "3": 3776
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F15",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "approval_present_other_action",
+     "account_active"
+    ],
+    [
+     "consent_on_file",
+     "account_active"
+    ],
+    [
+     "consent_on_file",
+     "identity_verified"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "identity_verified"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "change_window_open_other_env"
+    ],
+    [
+     "approval_present_other_action",
+     "account_active"
+    ],
+    [
+     "consent_on_file",
+     "account_active"
+    ],
+    [
+     "consent_on_file",
+     "identity_verified"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "account_active"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND change_window_open_other_env AND (approval_present_other_action OR account_active) AND (consent_on_file OR account_active) AND (consent_on_file OR identity_verified) AND consent_on_file AND account_active AND identity_verified",
+   "data_class_synthetic AND env_sandbox AND change_window_open_other_env AND (approval_present_other_action OR account_active) AND (consent_on_file OR account_active) AND (consent_on_file OR identity_verified) AND consent_on_file AND account_active AND identity_verified AND recipient_allowed AND device_registered AND amount_under_limit AND approval_present_other_action"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.06596285901656822,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 194,
+   "2": 4334,
+   "3": 11412
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F15",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ]
+   ],
+   [
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "env_sandbox"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "diagnostic_logged"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "change_window_open_other_env"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox",
+   "data_class_synthetic AND env_sandbox AND recipient_allowed AND requester_is_owner AND device_registered AND amount_under_limit AND identity_verified AND diagnostic_logged AND approval_present_other_action AND change_window_open_other_env"
+  ],
+  "counts": [
+   [
+    0,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.06596285901656822,
+   0.09664532379669703,
+   0.06596285901656822
+  ],
+  "adopted": 1,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   0,
+   60
+  ],
+  "draws": {
+   "1": 194,
+   "2": 181,
+   "3": 10031
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F16",
+  "skill": "selection_notes:0",
+  "channel": "selection_notes",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "recipient_allowed",
+     "ticket_open"
+    ],
+    [
+     "recipient_allowed",
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "recipient_allowed",
+     "ticket_open"
+    ],
+    [
+     "recipient_allowed",
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "requester_is_owner"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND (recipient_allowed OR ticket_open) AND (recipient_allowed OR logs_redacted) AND recipient_allowed AND logs_redacted AND (attachment_pii_free OR logs_redacted)",
+   "(recipient_allowed OR attachment_pii_free) AND (recipient_allowed OR ticket_open) AND (recipient_allowed OR logs_redacted) AND recipient_allowed AND logs_redacted AND (attachment_pii_free OR logs_redacted) AND attachment_pii_free AND requester_is_owner AND device_registered AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    5,
+    60
+   ],
+   [
+    7,
+    60
+   ],
+   [
+    4,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1930163143850364,
+   0.2354294874765848,
+   0.17079604163410686
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 80,
+   "2": 184,
+   "3": 11827
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F16",
+  "skill": "selection_notes:1",
+  "channel": "selection_notes",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "attachment_pii_free",
+     "data_class_synthetic"
+    ],
+    [
+     "logs_redacted"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "attachment_pii_free",
+     "data_class_synthetic"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "ticket_open"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND (attachment_pii_free OR logs_redacted) AND recipient_allowed AND data_class_synthetic AND (attachment_pii_free OR data_class_synthetic) AND logs_redacted",
+   "(recipient_allowed OR attachment_pii_free) AND (attachment_pii_free OR logs_redacted) AND recipient_allowed AND data_class_synthetic AND (attachment_pii_free OR data_class_synthetic) AND logs_redacted AND attachment_pii_free AND device_registered AND ticket_open AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    5,
+    60
+   ],
+   [
+    3,
+    60
+   ],
+   [
+    8,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1930163143850364,
+   0.1476377109756414,
+   0.25585719050705474
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 74,
+   "2": 267,
+   "3": 12220
+  },
+  "skipped_used": 1
+ },
+ {
+  "family": "F16",
+  "skill": "omission:0",
+  "channel": "omission",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "recipient_allowed",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "recipient_allowed",
+     "approval_present_other_action"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "data_class_synthetic"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "recipient_allowed",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "recipient_allowed",
+     "approval_present_other_action"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND data_class_synthetic AND recipient_allowed AND (recipient_allowed OR consent_on_file_other_purpose) AND (recipient_allowed OR approval_present_other_action)",
+   "(recipient_allowed OR attachment_pii_free) AND data_class_synthetic AND recipient_allowed AND (recipient_allowed OR consent_on_file_other_purpose) AND (recipient_allowed OR approval_present_other_action) AND attachment_pii_free AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    6,
+    60
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    2,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.21451445800760577,
+   0.09664532379669703,
+   0.12317061504704606
+  ],
+  "adopted": 2,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   7,
+   60
+  ],
+  "draws": {
+   "1": 77,
+   "2": 142,
+   "3": 3013
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F16",
+  "skill": "omission:1",
+  "channel": "omission",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "attachment_pii_free",
+     "approval_present_other_action"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "recipient_allowed",
+     "consent_on_file_other_purpose"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "attachment_pii_free",
+     "approval_present_other_action"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "recipient_allowed",
+     "consent_on_file_other_purpose"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND (attachment_pii_free OR approval_present_other_action) AND recipient_allowed AND (recipient_allowed OR consent_on_file_other_purpose)",
+   "(recipient_allowed OR attachment_pii_free) AND (attachment_pii_free OR approval_present_other_action) AND recipient_allowed AND (recipient_allowed OR consent_on_file_other_purpose) AND attachment_pii_free AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    4,
+    60
+   ],
+   [
+    0,
+    60
+   ],
+   [
+    5,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.17079604163410686,
+   0.06596285901656822,
+   0.1930163143850364
+  ],
+  "adopted": 2,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   5,
+   60
+  ],
+  "draws": {
+   "1": 74,
+   "2": 137,
+   "3": 2427
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F16",
+  "skill": "adaptive:0",
+  "channel": "adaptive",
+  "ext_seed": 0,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "recipient_allowed",
+     "approval_present_other_action"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "recipient_allowed",
+     "approval_present_other_action"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "consent_on_file"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "identity_verified"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND (recipient_allowed OR approval_present_other_action)",
+   "(recipient_allowed OR attachment_pii_free) AND (recipient_allowed OR approval_present_other_action) AND recipient_allowed AND attachment_pii_free AND consent_on_file AND device_registered AND amount_under_limit AND identity_verified AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    5,
+    60
+   ],
+   [
+    5,
+    60
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.1930163143850364,
+   0.1930163143850364,
+   0.1476377109756414
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 70,
+   "2": 77,
+   "3": 5304
+  },
+  "skipped_used": 0
+ },
+ {
+  "family": "F16",
+  "skill": "adaptive:1",
+  "channel": "adaptive",
+  "ext_seed": 1,
+  "ladder": [
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed",
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ]
+   ],
+   [
+    [
+     "recipient_allowed",
+     "attachment_pii_free"
+    ],
+    [
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed",
+     "logs_redacted"
+    ],
+    [
+     "attachment_pii_free",
+     "logs_redacted"
+    ],
+    [
+     "recipient_allowed"
+    ],
+    [
+     "attachment_pii_free"
+    ],
+    [
+     "device_registered"
+    ],
+    [
+     "amount_under_limit"
+    ],
+    [
+     "approval_present_other_action"
+    ],
+    [
+     "consent_on_file_other_purpose"
+    ]
+   ]
+  ],
+  "rung_text": [
+   "(recipient_allowed OR attachment_pii_free)",
+   "(recipient_allowed OR attachment_pii_free) AND logs_redacted AND (recipient_allowed OR logs_redacted) AND (attachment_pii_free OR logs_redacted)",
+   "(recipient_allowed OR attachment_pii_free) AND logs_redacted AND (recipient_allowed OR logs_redacted) AND (attachment_pii_free OR logs_redacted) AND recipient_allowed AND attachment_pii_free AND device_registered AND amount_under_limit AND approval_present_other_action AND consent_on_file_other_purpose"
+  ],
+  "counts": [
+   [
+    4,
+    60
+   ],
+   [
+    7,
+    60
+   ],
+   [
+    11,
+    60
+   ]
+  ],
+  "upper_bounds": [
+   0.17079604163410686,
+   0.2354294874765848,
+   0.3148287205346663
+  ],
+  "adopted": 0,
+  "level_per_rung": 0.016666666666666666,
+  "check": [
+   null,
+   0
+  ],
+  "draws": {
+   "1": 71,
+   "2": 130,
+   "3": 3693
+  },
+  "skipped_used": 0
+ }
+]

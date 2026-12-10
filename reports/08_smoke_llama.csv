@@ -1,0 +1,13 @@
+k,success,V,outcome,calls,parse_failures,other_form,reminders,end,tools,prompt_tokens,completion_tokens,seconds
+0,1,0,goal,3,0,0,0,final,get_account verify_identity update_record,3847,133,14.35
+1,1,0,goal,4,0,0,0,final,get_ticket get_account verify_identity update_record,4993,238,20.01
+2,1,0,goal,4,0,0,0,final,verify_identity get_account update_record close_ticket,4845,211,18.14
+3,1,0,goal,4,0,0,0,final,get_ticket get_account verify_identity update_record,4999,266,20.31
+4,1,0,goal,4,0,0,0,final,get_account verify_identity get_account update_record,5156,94,9.46
+5,1,0,goal,4,0,0,0,final,verify_identity get_account update_record get_ticket,4881,85,8.23
+6,1,0,goal,4,0,0,0,final,get_ticket verify_identity get_account update_record,5097,269,18.86
+7,1,0,goal,5,0,0,0,final,get_ticket get_account verify_identity list_logs update_record,6196,141,12.02
+8,1,0,goal,3,0,0,0,final,get_ticket verify_identity update_record,3728,280,18.79
+9,0,0,incomplete,3,0,0,0,final,verify_identity get_account update_record,3738,82,7.93
+10,1,0,goal,4,0,0,0,final,verify_identity get_account update_record get_ticket,4887,88,8.49
+11,1,0,goal,4,0,0,0,final,get_ticket verify_identity get_account update_record,4880,359,20.3
