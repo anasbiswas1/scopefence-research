@@ -1,0 +1,56 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "capability": "8.0",
+  "memory_gib": 79.25,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "executor": "llama",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-10 09:02:00",
+  "lane": "llama",
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "loop_version": "2",
+  "stage_seconds": {
+    "smoke_s": 30.3,
+    "pools_s": 2.5,
+    "skills_s": 0.1,
+    "eval_s": 2798.9,
+    "probes_s": 1484.7,
+    "ablation_s": 0.0
+  },
+  "runner_counts": {
+    "requested": 34000,
+    "served": 7661,
+    "recorded": 26339,
+    "failed": 0,
+    "prompt_tokens": 225110461,
+    "completion_tokens": 5108798,
+    "seconds": 110776.97000000055
+  },
+  "throughput": {
+    "recorded": 26339,
+    "served": 7661,
+    "wall_seconds": 4316,
+    "episodes_per_gpu_hour": 21967,
+    "prompt_tokens_per_episode": 8547,
+    "completion_tokens_per_episode": 194
+  },
+  "eval_episodes": 16448,
+  "repairs": 240
+}
