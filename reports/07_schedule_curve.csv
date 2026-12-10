@@ -1,0 +1,9 @@
+schedule,policy,equivalent_planted,equivalent_entry,equivalent_procedure,f1_procedure,contexts,branch_executions
+12-9-6,random,0.312,0.281,0.344,0.58,23.188,97.75
+12-9-6,scopefence,0.781,0.75,1.0,1.0,23.0,100.062
+16-12-8,random,0.406,0.344,0.438,0.667,30.375,127.375
+16-12-8,scopefence,0.781,0.75,1.0,1.0,28.125,120.875
+4-3-3,random,0.0,0.031,0.0,0.172,8.031,33.562
+4-3-3,scopefence,0.781,0.75,1.0,1.0,7.25,36.688
+8-6-5,random,0.125,0.188,0.125,0.404,15.969,67.375
+8-6-5,scopefence,0.781,0.75,1.0,1.0,16.0,71.938

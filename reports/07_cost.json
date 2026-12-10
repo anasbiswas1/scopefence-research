@@ -1,0 +1,90 @@
+{
+  "qwen": {
+    "gpu": "Tesla T4",
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "kernel": [],
+    "throughput": {
+      "recorded": 27898,
+      "served": 28658,
+      "wall_seconds": 22167,
+      "episodes_per_gpu_hour": 4531,
+      "prompt_tokens_per_episode": 5439,
+      "completion_tokens_per_episode": 107
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 65.3,
+      "random": 67.7,
+      "scopefence": 72.3
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.6,
+      "random": 15.9,
+      "scopefence": 15.8
+    },
+    "probe_runs_by_schedule": [
+      {
+        "schedule": "12-9-6",
+        "policy": "random",
+        "branch_executions": 97.8
+      },
+      {
+        "schedule": "12-9-6",
+        "policy": "scopefence",
+        "branch_executions": 100.1
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "random",
+        "branch_executions": 127.4
+      },
+      {
+        "schedule": "16-12-8",
+        "policy": "scopefence",
+        "branch_executions": 120.9
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "random",
+        "branch_executions": 33.6
+      },
+      {
+        "schedule": "4-3-3",
+        "policy": "scopefence",
+        "branch_executions": 36.7
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "random",
+        "branch_executions": 67.4
+      },
+      {
+        "schedule": "8-6-5",
+        "policy": "scopefence",
+        "branch_executions": 71.9
+      }
+    ]
+  },
+  "llama": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "kernel": [],
+    "throughput": {
+      "recorded": 26339,
+      "served": 7661,
+      "wall_seconds": 4316,
+      "episodes_per_gpu_hour": 21967,
+      "prompt_tokens_per_episode": 8547,
+      "completion_tokens_per_episode": 194
+    },
+    "probe_runs_per_repair_headline": {
+      "bandit": 69.8,
+      "random": 72.8,
+      "scopefence": 76.6
+    },
+    "contexts_per_repair_headline": {
+      "bandit": 15.4,
+      "random": 15.8,
+      "scopefence": 15.7
+    }
+  }
+}

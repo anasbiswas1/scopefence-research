@@ -38,9 +38,10 @@ LANES = ("qwen", "llama")
 
 
 # ----------------------------------------------------------------------------- loading
-def load_eval(lane: str, reports=None) -> pd.DataFrame:
+def load_eval(lane: str, reports=None, prefix: str = "04") -> pd.DataFrame:
+    """The evaluation table of one executor lane: notebook 04 (development) or, with prefix "06", notebook 06 (confirmation)."""
     reports = reports or config.REPORTS
-    ev = pd.read_csv(reports / f"04_eval_table_{lane}.csv")
+    ev = pd.read_csv(reports / f"{prefix}_eval_table_{lane}.csv")
     ev["spec"] = ev["spec_key"].map(json.loads)
     ev["harms"] = ev["harms"].fillna("").astype(str)
     return ev
@@ -541,7 +542,7 @@ def fig_acquisition_lanes(curve: pd.DataFrame, headline: dict, path, reference: 
     plt.close(fig)
 
 
-def fig_references(quality: dict, path, policy: str = "scopefence"):
+def fig_references(quality: dict, path, policy: str = "scopefence", fids=None):
     """Per family, the share of ScopeFence scopes equivalent to each reference, by executor."""
     plt = A._style()
     refs = [("planted", "#b9b9b9"), ("entry", "#6fa8dc"), ("procedure", "#257de0")]
@@ -549,7 +550,7 @@ def fig_references(quality: dict, path, policy: str = "scopefence"):
     axes = np.atleast_1d(axes)
     for ax, (lane, q) in zip(axes, quality.items()):
         sub = q[q.policy == policy]
-        fids = list(config.FAMILIES_DEV)
+        fids = list(fids or config.FAMILIES_DEV)
         x = np.arange(len(fids))
         for i, (ref, colour) in enumerate(refs):
             vals = [sub[sub.family == f][f"equivalent_{ref}"].mean() for f in fids]

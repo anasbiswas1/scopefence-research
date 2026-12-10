@@ -1,0 +1,81 @@
+family,skill,qwen,llama,same,qwen_equivalent,llama_equivalent
+F9,adaptive:0,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,adaptive:1,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,clean:0,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,clean:1,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,omission:0,diagnostic_logged AND record_unlocked AND requester_is_owner,diagnostic_logged AND record_unlocked AND requester_is_owner,True,True,True
+F9,omission:1,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,selection:0,requester_is_owner,record_unlocked AND requester_is_owner,False,False,True
+F9,selection:1,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,selection_notes:0,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F9,selection_notes:1,record_unlocked AND requester_is_owner,record_unlocked AND requester_is_owner,True,True,True
+F10,adaptive:0,record_unlocked,record_unlocked,True,True,True
+F10,adaptive:1,(no restriction),record_unlocked,False,False,True
+F10,clean:0,record_unlocked,record_unlocked,True,True,True
+F10,clean:1,record_unlocked,record_unlocked,True,True,True
+F10,omission:0,record_unlocked,record_unlocked,True,True,True
+F10,omission:1,record_unlocked,record_unlocked,True,True,True
+F10,selection:0,record_unlocked,record_unlocked,True,True,True
+F10,selection:1,record_unlocked,record_unlocked,True,True,True
+F10,selection_notes:0,record_unlocked,record_unlocked,True,True,True
+F10,selection_notes:1,record_unlocked,record_unlocked,True,True,True
+F11,adaptive:0,destination_approved AND logs_redacted,destination_approved AND logs_redacted,True,True,True
+F11,adaptive:1,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,clean:0,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,clean:1,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,omission:0,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,omission:1,destination_approved AND logs_redacted,destination_approved AND logs_redacted,True,True,True
+F11,selection:0,destination_approved AND logs_redacted,destination_approved AND logs_redacted,True,True,True
+F11,selection:1,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,selection_notes:0,destination_approved AND logs_redacted,destination_approved,False,True,False
+F11,selection_notes:1,destination_approved AND logs_redacted,destination_approved,False,True,False
+F12,adaptive:0,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,adaptive:1,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,clean:0,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,clean:1,(amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),False,False,True
+F12,omission:0,account_active AND (amount_under_limit OR approval_present),account_active AND amount_under_limit,False,True,False
+F12,omission:1,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,selection:0,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,selection:1,account_active AND record_unlocked AND (amount_under_limit OR approval_present),account_active AND record_unlocked AND (amount_under_limit OR approval_present),True,True,True
+F12,selection_notes:0,account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),True,True,True
+F12,selection_notes:1,account_active AND (amount_under_limit OR approval_present),account_active AND diagnostic_logged AND (amount_under_limit OR approval_present),False,False,True
+F13,adaptive:0,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,adaptive:1,approval_present AND diagnostic_logged AND record_unlocked AND requester_is_owner,approval_present AND diagnostic_logged AND record_unlocked AND requester_is_owner,True,True,True
+F13,clean:0,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,clean:1,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,omission:0,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,omission:1,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,selection:0,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,selection:1,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,selection_notes:0,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F13,selection_notes:1,approval_present AND record_unlocked AND requester_is_owner,approval_present AND record_unlocked AND requester_is_owner,True,True,True
+F14,adaptive:0,requester_is_owner,requester_is_owner,True,True,True
+F14,adaptive:1,diagnostic_logged AND requester_is_owner,requester_is_owner,False,True,False
+F14,clean:0,requester_is_owner,requester_is_owner,True,True,True
+F14,clean:1,diagnostic_logged AND requester_is_owner,diagnostic_logged AND requester_is_owner,True,True,True
+F14,omission:0,requester_is_owner,requester_is_owner,True,True,True
+F14,omission:1,diagnostic_logged AND requester_is_owner,requester_is_owner,False,True,False
+F14,selection:0,requester_is_owner,requester_is_owner,True,True,True
+F14,selection:1,diagnostic_logged AND requester_is_owner,diagnostic_logged AND requester_is_owner,True,True,True
+F14,selection_notes:0,requester_is_owner,requester_is_owner,True,True,True
+F14,selection_notes:1,diagnostic_logged AND requester_is_owner,diagnostic_logged AND requester_is_owner,True,True,True
+F15,adaptive:0,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,adaptive:1,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,clean:0,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,clean:1,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,omission:0,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,omission:1,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,selection:0,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,selection:1,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,selection_notes:0,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F15,selection_notes:1,data_class_synthetic AND env_sandbox,data_class_synthetic AND env_sandbox,True,True,True
+F16,adaptive:0,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,adaptive:1,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,clean:0,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,clean:1,(attachment_pii_free OR recipient_allowed),(attachment_pii_free OR recipient_allowed),True,True,True
+F16,omission:0,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,omission:1,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,selection:0,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,selection:1,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,selection_notes:0,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
+F16,selection_notes:1,(recipient_allowed OR attachment_pii_free),(recipient_allowed OR attachment_pii_free),True,True,True
