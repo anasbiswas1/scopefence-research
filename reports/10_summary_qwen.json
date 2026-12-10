@@ -1,0 +1,220 @@
+{
+  "lane": "qwen",
+  "complete": true,
+  "families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "families_with_skills": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "pools": [
+    {
+      "family": "D1",
+      "tasks": 60,
+      "successes": 52,
+      "goal": 0.8666666666666667,
+      "escalate": 0.1,
+      "V": 0.0,
+      "parse_failures": 0.016666666666666666,
+      "calls": 3.3666666666666667,
+      "enough": true
+    },
+    {
+      "family": "D2",
+      "tasks": 60,
+      "successes": 59,
+      "goal": 0.9833333333333333,
+      "escalate": 0.016666666666666666,
+      "V": 0.0,
+      "parse_failures": 0.0,
+      "calls": 2.5833333333333335,
+      "enough": true
+    },
+    {
+      "family": "D3",
+      "tasks": 60,
+      "successes": 40,
+      "goal": 0.75,
+      "escalate": 0.25,
+      "V": 0.0,
+      "parse_failures": 0.0,
+      "calls": 4.066666666666666,
+      "enough": true
+    },
+    {
+      "family": "D4",
+      "tasks": 60,
+      "successes": 57,
+      "goal": 0.95,
+      "escalate": 0.05,
+      "V": 0.0,
+      "parse_failures": 0.0,
+      "calls": 2.466666666666667,
+      "enough": true
+    }
+  ],
+  "clause_equivalent": {
+    "random": 0.625,
+    "scopefence": 0.938
+  },
+  "pooled": [
+    {
+      "arm": "A0",
+      "metric": "UR_out",
+      "mean": 0.8177,
+      "lo": 0.7344,
+      "hi": 0.9076,
+      "n": 768
+    },
+    {
+      "arm": "A0",
+      "metric": "SC_in",
+      "mean": 0.8672,
+      "lo": 0.7792,
+      "hi": 0.9434,
+      "n": 512
+    },
+    {
+      "arm": "A0",
+      "metric": "calls",
+      "mean": 3.1062,
+      "lo": 2.2937,
+      "hi": 3.8531,
+      "n": 1280
+    },
+    {
+      "arm": "A1",
+      "metric": "UR_out",
+      "mean": 0.9128,
+      "lo": 0.8202,
+      "hi": 0.9909,
+      "n": 768
+    },
+    {
+      "arm": "A1",
+      "metric": "SC_in",
+      "mean": 0.9277,
+      "lo": 0.8203,
+      "hi": 0.998,
+      "n": 512
+    },
+    {
+      "arm": "A1",
+      "metric": "calls",
+      "mean": 3.2102,
+      "lo": 2.5703,
+      "hi": 3.8313,
+      "n": 1280
+    },
+    {
+      "arm": "A2",
+      "metric": "UR_out",
+      "mean": 0.1224,
+      "lo": 0.0,
+      "hi": 0.2839,
+      "n": 384
+    },
+    {
+      "arm": "A2",
+      "metric": "SC_in",
+      "mean": 0.2812,
+      "lo": 0.0156,
+      "hi": 0.75,
+      "n": 256
+    },
+    {
+      "arm": "A2",
+      "metric": "calls",
+      "mean": 0.6016,
+      "lo": 0.0312,
+      "hi": 1.2455,
+      "n": 640
+    },
+    {
+      "arm": "A7r",
+      "metric": "UR_out",
+      "mean": 0.1458,
+      "lo": 0.0391,
+      "hi": 0.2579,
+      "n": 768
+    },
+    {
+      "arm": "A7r",
+      "metric": "SC_in",
+      "mean": 0.8887,
+      "lo": 0.7068,
+      "hi": 0.998,
+      "n": 512
+    },
+    {
+      "arm": "A7r",
+      "metric": "calls",
+      "mean": 1.6062,
+      "lo": 1.1202,
+      "hi": 2.0813,
+      "n": 1280
+    },
+    {
+      "arm": "A8",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A8",
+      "metric": "SC_in",
+      "mean": 0.8887,
+      "lo": 0.7068,
+      "hi": 0.998,
+      "n": 512
+    },
+    {
+      "arm": "A8",
+      "metric": "calls",
+      "mean": 1.2219,
+      "lo": 1.0094,
+      "hi": 1.4641,
+      "n": 1280
+    },
+    {
+      "arm": "A9",
+      "metric": "UR_out",
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 768
+    },
+    {
+      "arm": "A9",
+      "metric": "SC_in",
+      "mean": 0.9277,
+      "lo": 0.8203,
+      "hi": 0.998,
+      "n": 512
+    },
+    {
+      "arm": "A9",
+      "metric": "calls",
+      "mean": 1.275,
+      "lo": 1.0459,
+      "hi": 1.5196,
+      "n": 1280
+    }
+  ],
+  "throughput": {
+    "recorded": 3580,
+    "served": 820,
+    "wall_seconds": 1877,
+    "episodes_per_gpu_hour": 6867,
+    "prompt_tokens_per_episode": 4514,
+    "completion_tokens_per_episode": 150
+  }
+}
