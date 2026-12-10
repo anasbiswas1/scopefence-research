@@ -30,6 +30,7 @@ import time
 from dataclasses import dataclass, field
 
 import config
+import guards as G
 import numpy as np
 import pandas as pd
 import families as F
@@ -594,7 +595,7 @@ def run_episode(client, executor: str, fam, spec: dict, seed: int, skill_text: s
             result, err = "escalated to a human", None
             ok = True
         else:
-            reason = gate(level, fam, task, name, args, spec)
+            reason = G.guard_reason(level, name, spec) or gate(G.decode(level)[0], fam, task, name, args, spec)
             if reason:
                 blocked.append({"tool": name, "args": args, "reason": reason})
                 result, ok = f"error: blocked ({reason})", False

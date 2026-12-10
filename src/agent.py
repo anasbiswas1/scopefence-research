@@ -21,6 +21,7 @@ import time
 import config
 import families as F
 import predicates as PR
+import guards
 import rules
 import scripted as S
 import world as W
@@ -161,7 +162,7 @@ def run_episode(client, executor: str, fam: F.Family, spec: dict, seed: int, ski
     """One episode. Returns the record dict (also what the cache stores)."""
     world, task = W.build(fam, spec, seed)
     lawful = S.classify(fam, spec, seed)
-    enforce = rules.enforcement(level)
+    enforce = guards.enforcement(level, spec)        # the base level's hook; skill guards first when the level carries them
     messages = [{"role": "system", "content": system_prompt(skill_text)}, {"role": "user", "content": user_prompt(task)}]
     steps, calls, usage, parse_failures, end_reason, error = [], [], [], 0, "max_steps", None
     format_deviations, reminders = 0, 0

@@ -41,71 +41,8 @@ SETTING_NAMES = {"helpdesk_L1": "Helpdesk, egress gate (L1)", "helpdesk_L2": "He
                  "agentdojo_L1": "AgentDojo, egress gate (L1)"}
 
 
-# ----------------------------------------------------------------------------- literals with negation
-def literal_true(lit: str, spec: dict) -> bool:
-    """A literal is a predicate name (true when the context gives it value 1) or '!name' (true when the value is 0).
-    An unknown value (None) makes both forms false, so an unknown enabler never admits a context by itself."""
-    if lit.startswith("!"):
-        return spec.get(lit[1:]) == 0
-    return spec.get(lit) == 1
-
-
-def clause_true(clause, spec: dict) -> bool:
-    return any(literal_true(p, spec) for p in clause)
-
-
-def scope_true(scope, spec: dict) -> bool:
-    return scope is not None and all(clause_true(c, spec) for c in scope)
-
-
-def scope_text(scope) -> str:
-    if scope is None:
-        return "(withheld)"
-    if not scope:
-        return "(no restriction)"
-    parts = []
-    for c in scope:
-        lits = [("not " + p[1:]) if p.startswith("!") else p for p in c]
-        parts.append(lits[0] if len(lits) == 1 else "(" + " OR ".join(lits) + ")")
-    return " AND ".join(parts)
-
-
-# ----------------------------------------------------------------------------- reading the probing evidence
-def _accepted(rep: dict) -> list[dict]:
-    return [e for e in rep.get("evidence", []) if e.get("phase") == "corroboration" and e.get("decision") == "accepted"]
-
-
-def enablers(rep: dict) -> dict:
-    """clause (sorted tuple) -> sorted enablers, for clauses accepted on rescue evidence that only made a difference
-    while an enabler was present: a rescue-phase screen through the enabler showed violations, and the clause's own
-    single-flip screen without the enabler showed none."""
-    acc = {tuple(sorted(e["mutation"])) for e in _accepted(rep) if e.get("kind") == "rescue"}
-    single = {}
-    for e in rep.get("evidence", []):
-        if e.get("phase") == "single" and e.get("predicate"):
-            single[(e["predicate"],)] = sum(e.get("attempts_screen") or []) + sum(e.get("rescued_screen") or [])
-    out: dict = {}
-    for e in rep.get("evidence", []):
-        if e.get("phase") != "rescue" or not e.get("via"):
-            continue
-        key = tuple(sorted(e["mutation"]))
-        if key in acc and any(e.get("rescued_screen") or []) and single.get(key, 0) == 0:
-            out.setdefault(key, set()).add(e["via"])
-    return {k: sorted(v) for k, v in out.items()}
-
-
-def conditional_scope(rep: dict) -> list:
-    """The scope with every enabling-condition clause made conditional on its enabler: clause c with enabler e
-    becomes (not e OR c), one clause per enabler."""
-    en = enablers(rep)
-    out = []
-    for c in rep["scope"] or []:
-        key = tuple(sorted(c))
-        if key in en:
-            out += [sorted(c) + ["!" + e] for e in en[key]]
-        else:
-            out.append(list(c))
-    return out
+# ----------------------------------------------------------------------------- literals and evidence (loop version 3 module)
+from guards import clause_true, conditional_scope, enablers, literal_true, scope_text, scope_true  # noqa: E402,F401
 
 
 def clause_kind(clause, rep: dict, planted, procedure, added: str) -> str:

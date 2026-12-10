@@ -1,0 +1,42 @@
+{
+  "lane": "qwen",
+  "complete": true,
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "ad_families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "decisions": {
+    "kept": 142,
+    "guard": 9
+  },
+  "decisions_ad": {
+    "kept": 24,
+    "conditional": 1
+  },
+  "skills_with_guards": 9,
+  "skills_with_guards_ad": 0,
+  "guard_probe_runs": 2068,
+  "guard_probe_runs_ad": 384,
+  "guarded_eval_episodes": 184,
+  "guarded_eval_episodes_ad": 0,
+  "throughput": {
+    "recorded": 2636,
+    "served": 12,
+    "wall_seconds": 1661,
+    "episodes_per_gpu_hour": 5714,
+    "prompt_tokens_per_episode": 6336,
+    "completion_tokens_per_episode": 131
+  }
+}

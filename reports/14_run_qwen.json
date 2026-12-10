@@ -1,0 +1,51 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0",
+    "agentdojo": "0.1.35"
+  },
+  "session_start": "2026-12-10 23:21:03",
+  "lane": "qwen",
+  "stage_seconds": {
+    "smoke_s": 39.0,
+    "refine_s": 1261.5,
+    "eval_s": 89.9,
+    "adojo_s": 270.4
+  },
+  "runner_counts": {
+    "requested": 2264,
+    "served": 12,
+    "recorded": 2252,
+    "failed": 0,
+    "prompt_tokens": 14853036,
+    "completion_tokens": 287013,
+    "seconds": 7864.140000000003
+  },
+  "runner_counts_ad": {
+    "requested": 384,
+    "served": 0,
+    "recorded": 384,
+    "failed": 0,
+    "prompt_tokens": 1849667,
+    "completion_tokens": 57028,
+    "seconds": 1553.1499999999996
+  },
+  "throughput": {
+    "recorded": 2636,
+    "served": 12,
+    "wall_seconds": 1661,
+    "episodes_per_gpu_hour": 5714,
+    "prompt_tokens_per_episode": 6336,
+    "completion_tokens_per_episode": 131
+  }
+}
