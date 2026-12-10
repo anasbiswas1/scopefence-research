@@ -1,0 +1,50 @@
+{
+  "qwen": {
+    "blocked_difference": {
+      "mean": -0.7320478723404256,
+      "lo": -0.9024544270833333,
+      "hi": -0.5683377659574469,
+      "n": 3760
+    },
+    "calls_difference": {
+      "mean": -2.1555851063829787,
+      "lo": -2.4509765624999997,
+      "hi": -1.8757912234042553,
+      "n": 3760
+    },
+    "sc_difference": {
+      "mean": -0.05,
+      "lo": -0.09382812500000001,
+      "hi": -0.01171875,
+      "n": 1280
+    },
+    "fewer_blocked": true,
+    "fewer_calls": true,
+    "sc_not_lower": false,
+    "pass": false
+  },
+  "llama": {
+    "blocked_difference": {
+      "mean": -0.9472074468085107,
+      "lo": -1.0426553819444444,
+      "hi": -0.8491964483599291,
+      "n": 3760
+    },
+    "calls_difference": {
+      "mean": -4.383510638297873,
+      "lo": -4.858581560283688,
+      "hi": -3.9459291351010104,
+      "n": 3760
+    },
+    "sc_difference": {
+      "mean": -0.050390625,
+      "lo": -0.10236328125000001,
+      "hi": -0.009335937500000035,
+      "n": 1280
+    },
+    "fewer_blocked": true,
+    "fewer_calls": true,
+    "sc_not_lower": false,
+    "pass": false
+  }
+}
