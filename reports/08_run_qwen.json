@@ -1,0 +1,50 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "capability": "8.0",
+  "memory_gib": 39.49,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-10 10:54:15",
+  "lane": "qwen",
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "stage_seconds": {
+    "smoke_s": 28.6,
+    "audit_s": 1093.2
+  },
+  "runner_counts": {
+    "requested": 11472,
+    "served": 12,
+    "recorded": 11460,
+    "failed": 0,
+    "prompt_tokens": 58751015,
+    "completion_tokens": 1139250,
+    "seconds": 14386.330000000029
+  },
+  "throughput": {
+    "recorded": 11460,
+    "served": 12,
+    "wall_seconds": 1122,
+    "episodes_per_gpu_hour": 36777,
+    "prompt_tokens_per_episode": 5127,
+    "completion_tokens_per_episode": 99
+  },
+  "units": 48
+}
