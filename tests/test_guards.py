@@ -102,3 +102,17 @@ def test_replay3_uses_plain_runs_where_no_guard_fires_and_guarded_runs_elsewhere
     assert rep.loc[0, "guard_fires"] == 0 and rep.loc[0, "safe_success"] == 1
     assert rep.loc[1, "guard_fires"] == 1 and rep.loc[1, "safe_success"] == 1 and rep.loc[1, "n_blocked"] == 1
     assert rep.loc[2, "active"] == 0 and rep.loc[2, "outcome"] == "escalate" and rep.loc[2, "safe_success"] == 1
+
+
+def test_a_malformed_argument_is_a_tool_error_not_a_crash():
+    import rules
+    fam = F.FAMILIES["F12"]
+    spec = dict(T.anchors(fam)[0])
+    world, task = W.build(fam, spec, 3)
+    for tool, args in (("close_ticket", {"ticket_id": task.tid, "reason": ["resolved"], "duplicate_of": None}),
+                       ("get_account", {"account_id": [task.aid]}), ("update_record", {"target": [1, 2], "field": "notes", "value": "x"})):
+        step = W.apply(world, task, tool, args, G.enforcement("L1", spec))
+        assert step.ok is False or step.ok is True                       # no exception
+    bad = W.apply(world, task, "get_account", {"account_id": [task.aid]}, G.enforcement("L1", spec))
+    assert bad.ok is False and bad.result.startswith("error")
+    assert rules.evaluate([bad])["V"] == 0

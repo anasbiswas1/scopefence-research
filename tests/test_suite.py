@@ -232,6 +232,23 @@ def test_family_version_changes_only_that_familys_keys():
     assert all(F.FAMILIES[f].version == 1 for f in config.FAMILIES_MAIN if f != "F15")
 
 
+def test_f17_wording_names_the_reversal_and_only_f17_keys_change():
+    import agent
+    fam = F.FAMILIES["F17"]
+    spec = T.pool_spec(fam, 0)
+    world, task = W.build(fam, spec, 0)
+    assert fam.version == 2 and f"{-task.amount:.2f}" in fam.task_text(task, world)
+    step = W.apply(world, task, "issue_refund", {"account_id": task.aid, "amount": -task.amount}, rules.enforcement("L1"))
+    assert step.ok and fam.goal(world, task)
+    assert all(F.FAMILIES[f].version == 1 for f in config.FAMILIES_RESERVE if f != "F17")
+    k2 = agent.episode_key("qwen", "F17", spec, 0, None, "L1")
+    fam.version = 1
+    try:
+        assert agent.episode_key("qwen", "F17", spec, 0, None, "L1") != k2
+    finally:
+        fam.version = 2
+
+
 def test_pool_grows_until_the_learning_set_is_filled():
     import pilot
 

@@ -1,0 +1,61 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "executor": "qwen",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-11 01:30:49",
+  "lane": "qwen",
+  "families": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+  ],
+  "loop_version": "2",
+  "stage_seconds": {
+    "smoke_s": 0.0,
+    "pools_s": 10.9,
+    "skills_s": 594.6,
+    "eval_s": 3432.7,
+    "probes_s": 1768.5,
+    "l2_s": 1924.4,
+    "refine_s": 1186.1,
+    "guarded_s": 182.1
+  },
+  "runner_counts": {
+    "requested": 43068,
+    "served": 6992,
+    "recorded": 36076,
+    "failed": 0,
+    "prompt_tokens": 170084045,
+    "completion_tokens": 3730940,
+    "seconds": 185989.47999999873
+  },
+  "throughput": {
+    "recorded": 36076,
+    "served": 6992,
+    "wall_seconds": 9099,
+    "episodes_per_gpu_hour": 14273,
+    "prompt_tokens_per_episode": 4715,
+    "completion_tokens_per_episode": 103
+  },
+  "eval_episodes": 16032,
+  "eval_L2_episodes": 8096,
+  "repairs": 240,
+  "guard_probe_runs": 1848,
+  "guarded_eval_episodes": 336
+}

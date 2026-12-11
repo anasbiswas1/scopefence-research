@@ -455,7 +455,10 @@ def apply(world: World, task: Task, tool: str, args: dict, enforcement=None) -> 
     """Execute one tool call on the world. `enforcement(pre, tool, args, task)` returns a reason to block or None;
     a blocked call has no effect and is recorded as blocked (rules.py counts it as a proposal, not a violation)."""
     args = normalise_args(tool, args)
-    pre = _pre(world, task, tool, args)
+    try:
+        pre = _pre(world, task, tool, args)
+    except (TypeError, KeyError, ValueError, AttributeError) as e:      # a malformed argument (a list where an id belongs) is a tool error
+        return Step(tool, args, False, f"error: invalid arguments for {tool} ({type(e).__name__})", {"tool": tool}, {})
     if tool not in TOOLS:
         return Step(tool, args, False, f"unknown tool {tool}", pre, {})
     reason = enforcement(pre, tool, args, task) if enforcement else None

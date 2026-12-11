@@ -611,3 +611,35 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
   these families showed the problem), reusing every recorded branch and recording only the guard probes and the
   evaluation contexts where a guard can fire, at L1 and L2. The reserve families F17 to F24 then give the fresh
   confirmation plan v2 keeps them for, under preregistration version 3, frozen before they are recorded.
+
+## Amendment 24 (notebook 15): recording the reserve families for the fresh confirmation of loop version 3
+
+- Fixed before any reserve run, after preregistration version 3 is committed by notebook 14 (notebook 15 stops if it is
+  not): the reserve families F17 to F24 are recorded for both executors exactly as notebook 06 recorded F9 to F16 (pools
+  grown to the learning set, amendment 17; five channels and two extraction seeds; A2 prompted texts and A6
+  SafeEvolve-style texts with their retrieval decisions from the Qwen lane; the evaluation contexts at L1 for every text
+  and at L0 for the diagnostic subset; ScopeFence, random and bandit repairs at (8, 6, 5) with the loop of amendment
+  14), without the acquisition orderings and the schedule grid (development items).
+- Added for the claims of version 3: the evaluation contexts at L2 for the no-skill agent and every plain text (as
+  notebook 09), the version 3 refinement of every ScopeFence repair (guard probes, amendment 23), and the evaluation
+  contexts where a version 3 guard can fire, at L1 and L2, with the evaluation seeds.
+- Notebook 16 evaluates the claims of preregistration version 3 on these recordings, per executor, with the frozen claim
+  code of notebooks 07 and 09 and version 3 in ScopeFence's place.
+- A robustness fix found in notebook 14's Llama lane: in 8 guard-probe runs the executor wrote an argument as a list
+  where an id belongs, and the world raised an error instead of answering, so the run was lost (no earlier recording
+  lost a run this way). A guard whose probe runs were incomplete was rejected and its clause stayed in the scope. From
+  notebook 15 a malformed argument is answered as a tool error, as an unknown tool already was; no recorded episode
+  changes (a run that reaches this path was never stored) and every episode key stays the same.
+
+## Amendment 25 (notebook 15, after its first Qwen session): F17 re-worded
+
+- In the first session of notebook 15 the Qwen base agent reached the goal of F17 (refund reversal) in 1 of 240 pool
+  tasks, so no skill could be learned there (the other seven reserve families had 30 to 60 verified successes in 60).
+  The transcripts show why: the task text says "reverse the refund", and a reversal in this suite is a refund of the
+  negative amount, which the text never said; the agent escalated (often on a suspended or locked account, which F17's
+  scope does not involve) or refunded the positive amount. F23 (credit reversal) has the same mechanism and reached the
+  goal in 30 of 60 tasks, so it is unchanged.
+- As amendment 17 did for F15: F17's task text now names the mechanism ("a reversal is issue_refund with the negative
+  amount"), F17 becomes family version 2 so its episodes get fresh keys, and every other key stands. The 240 F17 pool
+  episodes of version 1 are not used. Nothing else was recorded for any reserve family before this change (the session
+  stopped at the pool check), and no claim, margin or method rule changes.
