@@ -216,3 +216,30 @@ def preregistration_v3(claims: pd.DataFrame, cmp: pd.DataFrame, dec: pd.DataFram
         parts = ", ".join(f"{s} {d} {int(n)}" for (s, l, d), n in counts.items() if l == lane)
         L.append(f"  Decisions on the version 2 clauses: {parts}.")
     return "\n".join(L) + "\n"
+
+
+def arm_rows_v3(frames: dict, skills: dict, lane: str) -> pd.DataFrame:
+    """Rows of the arm table (devanalysis.metrics against the procedure reference) for the version 3 arm A8g."""
+    import devanalysis as D
+    import families as F
+    rows = []
+    for (fid, lab, arm), rep in frames.items():
+        if arm != "A8g":
+            continue
+        fam = F.FAMILIES[fid]
+        rec = next(s for s in D.plain_skills(skills, fid) if D.skill_label(s) == lab)
+        m = D.metrics(rep, D.reference_of(fam, rec, "procedure"))
+        rows.append({"lane": lane, "family": fid, "skill": lab, "channel": rec["channel"], "arm": "A8g", "withheld": 0, **m})
+    return pd.DataFrame(rows)
+
+
+def prereg_before_recording(repo_dir, prereg: str = "docs/preregistration_v3.md", first_report: str = "reports/15_pools.csv") -> dict:
+    """Whether the commit that first wrote the preregistration is an ancestor of the commit that first wrote the
+    reserve recordings (the order the claims rely on)."""
+    import subprocess
+    def first(path):
+        out = subprocess.run(["git", "log", "--reverse", "--format=%H", "--", path], capture_output=True, text=True, cwd=repo_dir).stdout.split()
+        return out[0] if out else None
+    a, b = first(prereg), first(first_report)
+    ok = bool(a and b) and subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=repo_dir).returncode == 0 and a != b
+    return {"preregistration_commit": (a or "")[:7], "first_reserve_commit": (b or "")[:7], "preregistration_first": bool(ok)}
