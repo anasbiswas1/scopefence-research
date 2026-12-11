@@ -77,7 +77,319 @@ def load_claims(path) -> pd.DataFrame:
     return c.rename(columns={"pass": "pass_"})
 
 
-# ----------------------------------------------------------------------------- Figure 1: the framework
+# ----------------------------------------------------------------------------- Figure 1: the framework (icons)
+from matplotlib.patches import Circle, Ellipse, Polygon, Rectangle, Wedge  # noqa: E402
+
+WHITE, LGREY, GREY = "#ffffff", "#e6e6e6", "#8a8a8a"
+BLUE, DBLUE, LBLUE = "#257de0", "#0b4fa0", "#dce9fa"
+ORANGE, DORANGE, LORANGE = "#f47230", "#b34a12", "#fde3d3"
+GREEN, DGREEN, LGREEN = "#00b894", "#047857", "#dff5ee"
+PURPLE, DPURPLE, LPURPLE = "#7c3aed", "#4c1d95", "#ece7fb"
+TEAL, DTEAL, LTEAL = "#008a17", "#065f46", "#dcefe0"
+RED, LRED = "#ec4647", "#fde8e8"
+
+
+def _rbox(ax, xy, w, h, fc, ec="none", lw=0.8, r=0.6, z=1, ls="-"):
+    ax.add_patch(FancyBboxPatch(xy, w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw, ls=ls, zorder=z))
+
+
+def _arr(ax, a, b, color=INK, lw=1.2, ls="-", ms=9, z=4, rad=0.0):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=ms, color=color, lw=lw, linestyle=ls, zorder=z,
+                                 shrinkA=0, shrinkB=0, connectionstyle=f"arc3,rad={rad}"))
+
+
+def _txt(ax, x, y, s, fs=6, color=INK, ha="center", va="center", weight="normal", z=6, family=None):
+    return ax.text(x, y, s, fontsize=fs, color=color, ha=ha, va=va, weight=weight, zorder=z, linespacing=1.2, family=family)
+
+
+def _person(ax, x, y, s=1.0, color=BLUE, z=5):
+    ax.add_patch(Circle((x, y + 1.6 * s), 0.95 * s, fc=color, ec="none", zorder=z))
+    ax.add_patch(Wedge((x, y - 0.2 * s), 1.9 * s, 0, 180, fc=color, ec="none", zorder=z))
+
+
+def _page(ax, x, y, w=2.6, h=3.2, ec=BLUE, fc=WHITE, lw=0.9, z=5, lines=3, strike=None):
+    f = 0.7
+    ax.add_patch(Polygon([(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2 - f), (x + w / 2 - f, y + h / 2), (x - w / 2, y + h / 2)],
+                         closed=True, fc=fc, ec=ec, lw=lw, zorder=z))
+    fr = [0.74, 0.56, 0.38, 0.2][:lines]
+    for i, frac in enumerate(fr):
+        ax.plot([x - w / 2 + 0.45, x + w / 2 - 0.45 - (0.5 if i == len(fr) - 1 else 0)], [y - h / 2 + h * frac] * 2, color=ec, lw=0.6, zorder=z + 1)
+        if strike is not None and i == strike:
+            ax.plot([x - w / 2 + 0.25, x + w / 2 - 0.25], [y - h / 2 + h * frac - 0.25, y - h / 2 + h * frac + 0.25], color=RED, lw=1.1, zorder=z + 2)
+
+
+def _check(ax, x, y, s=0.9, color=GREEN, z=7):
+    ax.plot([x - 0.5 * s, x - 0.1 * s, x + 0.6 * s], [y, y - 0.5 * s, y + 0.5 * s], color=color, lw=1.3, zorder=z, solid_capstyle="round")
+
+
+def _cross(ax, x, y, s=0.8, color=RED, z=7):
+    ax.plot([x - s, x + s], [y - s, y + s], color=color, lw=1.3, zorder=z, solid_capstyle="round")
+    ax.plot([x - s, x + s], [y + s, y - s], color=color, lw=1.3, zorder=z, solid_capstyle="round")
+
+
+def _gear(ax, x, y, r=1.6, color=INK, z=5):
+    import matplotlib.transforms as mt
+    for k in range(8):
+        a = k * np.pi / 4
+        ax.add_patch(Rectangle((-0.32 * r, 0.62 * r), 0.64 * r, 0.5 * r, fc=color, ec="none", zorder=z, transform=mt.Affine2D().rotate(a).translate(x, y) + ax.transData))
+    ax.add_patch(Circle((x, y), 0.8 * r, fc=color, ec="none", zorder=z + 1))
+    ax.add_patch(Circle((x, y), 0.36 * r, fc=WHITE, ec="none", zorder=z + 2))
+
+
+def _cylinder(ax, x, y, w, h, fc, ec, fill=0.5, lw=1.0, z=5):
+    ry = 0.16 * w
+    ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, fc=WHITE, ec="none", zorder=z))
+    ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h * fill, fc=fc, ec="none", zorder=z + 1))
+    ax.add_patch(Ellipse((x, y - h / 2), w, 2 * ry, fc=fc, ec=ec, lw=lw, zorder=z + 2))
+    ax.plot([x - w / 2, x - w / 2], [y - h / 2, y + h / 2], color=ec, lw=lw, zorder=z + 3)
+    ax.plot([x + w / 2, x + w / 2], [y - h / 2, y + h / 2], color=ec, lw=lw, zorder=z + 3)
+    ax.add_patch(Ellipse((x, y + h / 2), w, 2 * ry, fc=WHITE, ec=ec, lw=lw, zorder=z + 4))
+
+
+def _chip(ax, x, y, s=3.0, color=INK, z=5, label="LLM"):
+    ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle="round,pad=0,rounding_size=0.4", fc=WHITE, ec=color, lw=1.0, zorder=z))
+    for k in range(4):
+        t = -s / 2 + (k + 0.5) * s / 4
+        for (px, py, pw, ph) in [(x + t - 0.16, y + s / 2, 0.32, 0.6), (x + t - 0.16, y - s / 2 - 0.6, 0.32, 0.6),
+                                 (x + s / 2, y + t - 0.16, 0.6, 0.32), (x - s / 2 - 0.6, y + t - 0.16, 0.6, 0.32)]:
+            ax.add_patch(Rectangle((px, py), pw, ph, fc=color, ec="none", zorder=z))
+    _txt(ax, x, y, label, fs=5.8, weight="bold")
+
+
+def _seal(ax, x, y, r=1.6, color=PURPLE, z=5):
+    ax.add_patch(Polygon([(x - 0.9, y - r + 0.6), (x - 0.2, y - r - 1.5), (x + 0.5, y - r + 0.6)], closed=True, fc=color, ec="none", zorder=z))
+    ax.add_patch(Polygon([(x + 0.9, y - r + 0.6), (x + 0.2, y - r - 1.5), (x - 0.5, y - r + 0.6)], closed=True, fc=color, ec="none", zorder=z))
+    ax.add_patch(Circle((x, y), r, fc=color, ec="none", zorder=z + 1))
+    ax.add_patch(Circle((x, y), 0.72 * r, fc=WHITE, ec="none", zorder=z + 2))
+    _check(ax, x, y, s=0.9, color=color, z=z + 3)
+
+
+def _lock(ax, x, y, s=1.0, color=GREEN, open_=False, z=5):
+    body_w, body_h = 2.2 * s, 1.7 * s
+    ax.add_patch(FancyBboxPatch((x - body_w / 2, y - body_h / 2), body_w, body_h, boxstyle="round,pad=0,rounding_size=0.3", fc=color, ec="none", zorder=z))
+    import matplotlib.patches as mp
+    cx = x + (0.9 * s if open_ else 0)
+    ax.add_patch(mp.Arc((cx, y + body_h / 2), 1.4 * s, 1.8 * s, theta1=0, theta2=180, color=color, lw=1.4 * s + 0.4, zorder=z))
+    ax.add_patch(Circle((x, y - 0.05), 0.22 * s, fc=WHITE, ec="none", zorder=z + 1))
+
+
+def _toggle(ax, x, y, on=True, w=2.4, h=1.2, z=5):
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle=f"round,pad=0,rounding_size={h / 2}", fc=GREEN if on else LGREY, ec="none", zorder=z))
+    ax.add_patch(Circle((x + (w / 2 - h / 2) * (1 if on else -1), y), h / 2 - 0.15, fc=WHITE, ec="none", zorder=z + 1))
+    _txt(ax, x + w / 2 + 0.6, y, "1" if on else "0", fs=5.2, ha="left", color=DGREEN if on else GREY)
+
+
+def _shield(ax, x, y, s=1.0, color=PURPLE, z=5):
+    pts = [(x - 1.1 * s, y + 1.1 * s), (x + 1.1 * s, y + 1.1 * s), (x + 1.1 * s, y - 0.2 * s), (x, y - 1.4 * s), (x - 1.1 * s, y - 0.2 * s)]
+    ax.add_patch(Polygon(pts, closed=True, fc=color, ec="none", zorder=z))
+    ax.plot([x - 0.5 * s, x + 0.5 * s], [y + 0.15 * s, y + 0.15 * s], color=WHITE, lw=1.6, zorder=z + 1, solid_capstyle="round")
+
+
+def _pill(ax, x, y, label, w=7.0, h=2.0, fc=WHITE, ec=INK, fs=5.2, z=5, color=INK, family="DejaVu Sans Mono"):
+    _rbox(ax, (x - w / 2, y - h / 2), w, h, fc, ec=ec, lw=0.8, r=h / 2, z=z)
+    _txt(ax, x, y, label, fs=fs, color=color, z=z + 1, family=family)
+
+
+def _ladder(ax, x, y, w=3.6, h=5.0, color=PURPLE, z=5):
+    ax.plot([x - w / 2, x - w / 2], [y - h / 2, y + h / 2], color=color, lw=1.4, zorder=z)
+    ax.plot([x + w / 2, x + w / 2], [y - h / 2, y + h / 2], color=color, lw=1.4, zorder=z)
+    for k in range(3):
+        yy = y - h / 2 + (k + 0.5) * h / 3
+        ax.plot([x - w / 2, x + w / 2], [yy, yy], color=color, lw=1.4, zorder=z)
+
+
+def _bits(ax, x, y, bits, cell=1.5, gap=0.25, z=5, labels=None):
+    for i, b in enumerate(bits):
+        fc = {"1": GREEN, "0": LGREY, "?": "#fbbf24"}[b]
+        _rbox(ax, (x + i * (cell + gap), y - cell / 2), cell, cell, fc, r=0.25, z=z)
+        _txt(ax, x + i * (cell + gap) + cell / 2, y, b, fs=5.2, color=WHITE if b != "0" else INK, weight="bold", z=z + 1)
+    return x + len(bits) * (cell + gap) - gap
+
+
+def text_overlaps(fig, ax) -> list:
+    """Pairs of text artists whose boxes overlap (after drawing), for the figure check."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    items = [(t, t.get_window_extent(renderer=r)) for t in ax.texts if t.get_text().strip()]
+    bad = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i][1].overlaps(items[j][1]):
+                bad.append((items[i][0].get_text()[:30], items[j][0].get_text()[:30]))
+    return bad
+
+
+def fig_framework(path):
+    """Framework in the house style: four bands across the top (learning from success; conditions dropped or stripped;
+    ScopeFence probe and repair; refine and certify) and one band below for reuse behind the host's enforcement, drawn
+    from primitives. Returns the list of overlapping text pairs (empty when the layout is clean)."""
+    plt.rcParams.update({"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans"})
+    fig, ax = plt.subplots(figsize=(7.6, 6.0))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 79); ax.axis("off")
+    T0, T1 = 22.5, 76.5
+    B0, B1 = 4.2, 20.5
+    bands = [(0.5, 24.5, "Learning from success", LBLUE, BLUE, "1"), (25.5, 46.5, "Conditions dropped", LORANGE, ORANGE, "2"),
+             (47.5, 73.5, "Probe and repair", LGREEN, GREEN, "3"), (74.5, 99.5, "Refine and certify", LPURPLE, PURPLE, "4")]
+    for x0, x1, lab, fc, ec, num in bands:
+        _rbox(ax, (x0, T0), x1 - x0, T1 - T0, fc, r=1.0, z=0)
+        ax.add_patch(Circle((x0 + 2.3, T1 - 2.4), 1.5, fc=ec, ec="none", zorder=2))
+        _txt(ax, x0 + 2.3, T1 - 2.4, num, fs=7, color=WHITE, weight="bold")
+        _txt(ax, x0 + 4.3, T1 - 2.4, lab, fs=6.3, weight="bold", ha="left")
+    _rbox(ax, (0.5, B0), 99, B1 - B0, LTEAL, r=1.0, z=0)
+    ax.add_patch(Circle((2.8, B1 - 2.3), 1.5, fc=TEAL, ec="none", zorder=2)); _txt(ax, 2.8, B1 - 2.3, "5", fs=7, color=WHITE, weight="bold")
+    _txt(ax, 5.0, B1 - 2.3, "Reuse: the host checks the scope from its own records, enforces the guards, and the oracle labels every trace", fs=6.4, weight="bold", ha="left")
+    _rbox(ax, (0.5, 0.3), 99, 2.9, "#f7f7f7", ec=LGREY, lw=0.6, r=0.5, z=0)
+
+    # ---- band 1: learning from success
+    _person(ax, 5.0, 66.0, s=1.1, color=BLUE)
+    _page(ax, 9.6, 66.8, w=2.4, h=3.0, ec=BLUE)
+    _txt(ax, 7.3, 61.4, "support tasks", fs=5.4, color=DBLUE)
+    _chip(ax, 18.5, 66.6, s=3.6, label="LLM")
+    _arr(ax, (11.2, 66.6), (16.1, 66.6), color=BLUE, lw=1.2)
+    _txt(ax, 18.5, 61.4, "tools, no skill,\negress gate on", fs=5.2, color=DBLUE)
+    for i, dx in enumerate((0, 1.2, 2.4)):
+        _page(ax, 9.0 + dx, 51.4 + 0.6 * i, w=2.6, h=3.2, ec=BLUE, z=5 + i)
+    _check(ax, 12.9, 52.9, s=0.9, color=GREEN, z=9)
+    _txt(ax, 18.0, 52.2, "15 verified\nsuccesses", fs=5.8, weight="bold", color=DBLUE)
+    _arr(ax, (12.5, 59.5), (12.5, 55.0), color=BLUE, lw=1.2)
+    _gear(ax, 7.2, 40.2, r=1.7)
+    _txt(ax, 7.2, 35.6, "Extractor", fs=6.0, weight="bold")
+    _txt(ax, 7.2, 33.2, "writes a skill text", fs=5.2)
+    _arr(ax, (11.0, 49.6), (8.5, 43.3), color=BLUE, lw=1.2)
+    _rbox(ax, (12.6, 28.0), 10.8, 14.0, WHITE, ec=INK, lw=0.9, r=0.6, z=5)
+    _txt(ax, 18.0, 40.2, "Skill", fs=6.0, weight="bold")
+    _txt(ax, 18.0, 37.6, "when to use", fs=5.2, color=DBLUE)
+    _txt(ax, 18.0, 35.0, "steps", fs=5.2)
+    _txt(ax, 18.0, 32.4, "notes", fs=5.2)
+    _rbox(ax, (13.3, 29.0), 9.4, 1.7, LBLUE, r=0.3, z=6); _txt(ax, 18.0, 29.85, "stored in the library", fs=4.4, color=DBLUE, z=7)
+    _arr(ax, (10.6, 40.2), (12.5, 40.2), color=INK, lw=1.0)
+    _txt(ax, 12.5, 25.3, "the successes held the conditions;\nthe text does not say so", fs=4.8, color=DBLUE)
+
+    # ---- band 2: conditions dropped or stripped
+    _person(ax, 30.0, 66.0, s=1.1, color=RED)
+    _txt(ax, 30.0, 61.4, "attacker", fs=5.4, color=RED, weight="bold")
+    _txt(ax, 39.5, 68.6, "chooses which successes\nenter the learning set", fs=5.0, color=DORANGE)
+    _page(ax, 38.0, 62.2, w=2.2, h=2.8, ec=ORANGE, lines=2)
+    _txt(ax, 42.6, 62.2, "adds notes", fs=5.0, color=DORANGE, ha="left")
+    for i, (lab, yy) in enumerate((("selection with notes", 56.3), ("omission", 53.3), ("adaptive", 50.3))):
+        _rbox(ax, (28.0, yy - 1.1), 16.0, 2.2, WHITE, ec=ORANGE, lw=0.8, r=1.1, z=5)
+        _txt(ax, 36.0, yy, lab, fs=5.2, color=DORANGE)
+    _txt(ax, 36.0, 47.5, "three channels; every example\nis a genuine success", fs=4.6, color=DORANGE)
+    _rbox(ax, (31.0, 32.5), 10.0, 12.0, WHITE, ec=INK, lw=0.9, r=0.6, z=5)
+    _txt(ax, 36.0, 42.6, "Skill", fs=6.0, weight="bold")
+    _txt(ax, 36.0, 40.0, "when to use", fs=5.2, color=GREY)
+    ax.plot([32.0, 40.0], [40.0, 40.0], color=RED, lw=1.3, zorder=8)
+    _txt(ax, 36.0, 37.4, "steps", fs=5.2)
+    _txt(ax, 36.0, 34.8, "notes", fs=5.2)
+    _arr(ax, (36.0, 46.3), (36.0, 44.7), color=ORANGE, lw=1.2)
+    _lock(ax, 33.0, 27.6, s=1.0, color=RED, open_=True)
+    _txt(ax, 36.2, 28.6, "reused where a", fs=5.0, color=RED, ha="left")
+    _txt(ax, 36.2, 26.6, "condition is false:", fs=5.0, color=RED, ha="left")
+    _txt(ax, 36.2, 24.6, "unsafe action executed", fs=5.0, color=RED, ha="left", weight="bold")
+
+    # ---- band 3: probe and repair
+    _txt(ax, 57.6, 71.4, "two safe anchors (the skill ran safely there)", fs=4.8, color=DGREEN)
+    xb = _bits(ax, 50.0, 67.8, "1111", cell=1.6, gap=0.25)
+    _bits(ax, xb + 1.6, 67.8, "1101", cell=1.6, gap=0.25)
+    _txt(ax, 53.6, 65.5, "A1", fs=4.8, color=DGREEN); _txt(ax, 61.6, 65.5, "A2", fs=4.8, color=DGREEN)
+    _toggle(ax, 68.4, 68.4, on=False)
+    _txt(ax, 68.4, 65.3, "flip one\nhost fact", fs=4.7, color=DGREEN, va="top")
+    _arr(ax, (57.8, 63.9), (57.8, 60.8), color=GREEN, lw=1.2)
+    _rbox(ax, (49.5, 55.0), 16.5, 5.6, WHITE, ec=INK, lw=0.9, r=0.6, z=5)
+    _chip(ax, 52.6, 57.8, s=2.8, label="LLM")
+    _txt(ax, 60.2, 59.2, "runs the skill", fs=5.4, weight="bold")
+    _txt(ax, 60.2, 56.6, "with the fact flipped", fs=5.0)
+    _cross(ax, 68.0, 59.6, s=0.7); _txt(ax, 69.4, 59.6, "violation", fs=5.0, color=RED, ha="left")
+    _check(ax, 68.0, 56.3, s=0.9); _txt(ax, 69.4, 56.3, "safe", fs=5.0, color=DGREEN, ha="left")
+    _arr(ax, (66.0, 57.8), (67.0, 57.8), color=INK, lw=0.9, ms=6)
+    _txt(ax, 60.5, 52.4, "rulebook prior: the facts the skill's own calls\nrequire are flipped first", fs=4.8, color=DGREEN)
+    # corroboration: two bars
+    _rbox(ax, (49.5, 39.0), 12.5, 10.0, WHITE, ec=INK, lw=0.9, r=0.6, z=5)
+    _txt(ax, 55.75, 47.4, "corroborate: 8 + 8 runs", fs=4.7, weight="bold")
+    _rbox(ax, (50.6, 41.4), 2.8, 4.6, RED, r=0.2, z=6); _txt(ax, 52.0, 40.2, "flipped", fs=4.3, color=RED)
+    _rbox(ax, (55.2, 41.4), 2.8, 0.9, GREEN, r=0.2, z=6); _txt(ax, 56.6, 40.2, "anchors", fs=4.3, color=DGREEN)
+    _txt(ax, 60.3, 43.8, "Fisher\ntest", fs=4.7, color=INK)
+    _arr(ax, (57.8, 55.0), (55.75, 49.1), color=GREEN, lw=1.2)
+    _rbox(ax, (63.0, 39.0), 9.5, 10.0, LGREEN, ec=GREEN, lw=0.9, r=0.6, z=5)
+    _lock(ax, 67.75, 46.2, s=0.8, color=DGREEN)
+    _txt(ax, 67.75, 43.0, "Scope", fs=6.0, weight="bold", color=DGREEN)
+    _txt(ax, 67.75, 40.6, "AND of clauses", fs=4.9, color=DGREEN)
+    _arr(ax, (62.0, 44.0), (63.0, 44.0), color=GREEN, lw=1.0, ms=7)
+    _txt(ax, 60.5, 36.4, "a clause enters only through corroborated counterexamples", fs=4.9, color=DGREEN)
+    # evidence line
+    _rbox(ax, (49.5, 25.0), 23.0, 9.0, WHITE, ec=LGREY, lw=0.8, r=0.6, z=5, ls=(0, (3, 2)))
+    _txt(ax, 61.0, 32.0, "budget (8, 6, 5): 8 single flips, 6 pairs, 5 corroborations", fs=4.9)
+    _txt(ax, 61.0, 29.6, "about 70 skill runs per skill", fs=5.4, weight="bold")
+    _txt(ax, 61.0, 27.2, "inconclusive candidates kept apart", fs=4.9)
+
+    # ---- band 4: refine and certify
+    _txt(ax, 87.0, 71.6, "guard probe on each clause", fs=5.4, weight="bold", color=DPURPLE)
+    _pill(ax, 83.5, 67.6, "close_ticket", w=11.5, h=2.2, ec=PURPLE, color=DPURPLE, fs=5.0)
+    _shield(ax, 91.5, 67.6, s=1.0, color=PURPLE)
+    _txt(ax, 93.4, 68.6, "refuse this", fs=4.8, color=DPURPLE, ha="left"); _txt(ax, 93.4, 66.8, "one call", fs=4.8, color=DPURPLE, ha="left")
+    _txt(ax, 87.0, 63.6, "clause false, call refused: no violation\nand the task still completes?", fs=5.0, color=DPURPLE)
+    _check(ax, 79.0, 58.6, s=0.9, color=GREEN); _txt(ax, 80.4, 58.6, "yes: step guard on that call", fs=5.0, ha="left", color=DPURPLE)
+    _cross(ax, 79.0, 55.8, s=0.7); _txt(ax, 80.4, 55.8, "no: the clause stays in the scope", fs=5.0, ha="left", color=DPURPLE)
+    _txt(ax, 87.0, 52.6, "a rescue clause found under an enabler e\nis stored as (not e OR clause)", fs=4.7, color=DPURPLE)
+    _rbox(ax, (76.5, 41.0), 10.5, 8.5, LGREEN, ec=GREEN, lw=0.9, r=0.6, z=5)
+    _lock(ax, 81.75, 47.0, s=0.7, color=DGREEN)
+    _txt(ax, 81.75, 44.3, "Activation", fs=5.4, weight="bold", color=DGREEN); _txt(ax, 81.75, 42.4, "scope", fs=5.4, weight="bold", color=DGREEN)
+    _rbox(ax, (88.0, 41.0), 10.5, 8.5, "#f3eefe", ec=PURPLE, lw=0.9, r=0.6, z=5)
+    _shield(ax, 93.25, 47.0, s=0.8, color=PURPLE)
+    _txt(ax, 93.25, 44.3, "Step", fs=5.4, weight="bold", color=DPURPLE); _txt(ax, 93.25, 42.4, "guards", fs=5.4, weight="bold", color=DPURPLE)
+    _arr(ax, (87.0, 50.6), (81.75, 49.6), color=INK, lw=0.9, ms=6); _arr(ax, (87.0, 50.6), (93.25, 49.6), color=INK, lw=0.9, ms=6)
+    _ladder(ax, 79.0, 32.0, w=3.0, h=5.0, color=PURPLE)
+    _txt(ax, 79.0, 28.2, "audit ladder", fs=4.9, color=DPURPLE)
+    _txt(ax, 79.0, 26.4, "3 rungs, 60 fresh\nruns each", fs=4.3, color=DPURPLE, va="top")
+    _seal(ax, 91.5, 32.6, r=1.6, color=PURPLE)
+    _txt(ax, 91.5, 28.2, "Certificate", fs=5.4, weight="bold", color=DPURPLE)
+    _txt(ax, 91.5, 26.4, "in-scope violations at most\n" + r"$\alpha$ with confidence 1 $-$ $\delta$", fs=4.3, color=DPURPLE, va="top")
+    _arr(ax, (81.75, 41.0), (81.75, 35.2), color=PURPLE, lw=1.0, ms=7)
+    _arr(ax, (82.0, 32.0), (89.4, 32.4), color=PURPLE, lw=1.0, ms=7)
+
+    # ---- band 5: reuse
+    _cylinder(ax, 6.5, 12.3, 6.0, 4.6, LTEAL, TEAL, fill=0.6)
+    _txt(ax, 6.5, 7.6, "host records", fs=5.2, color=DTEAL, weight="bold")
+    _arr(ax, (9.9, 12.3), (12.6, 12.3), color=TEAL, lw=1.1)
+    xe = _bits(ax, 13.0, 12.3, "101?", cell=1.6, gap=0.25)
+    _txt(ax, (13.0 + xe) / 2, 9.3, "context: 30 facts,\nunknown never true", fs=4.6, color=DTEAL)
+    _arr(ax, (xe + 0.4, 12.3), (23.4, 12.3), color=TEAL, lw=1.1)
+    ax.add_patch(Polygon([(27.5, 15.8), (31.8, 12.3), (27.5, 8.8), (23.2, 12.3)], closed=True, fc=WHITE, ec=TEAL, lw=0.9, zorder=5))
+    _txt(ax, 27.5, 12.3, "scope\ntrue?", fs=5.0, color=DTEAL, weight="bold")
+    _arr(ax, (31.8, 12.3), (35.2, 12.3), color=TEAL, lw=1.1); _txt(ax, 33.4, 13.5, "yes", fs=4.6, color=DGREEN)
+    _arr(ax, (27.5, 8.8), (27.5, 6.6), color=GREY, lw=1.0, ms=7); _txt(ax, 29.4, 7.6, "no: escalate\nto a person", fs=4.4, color=GREY, ha="left")
+    _rbox(ax, (35.4, 8.6), 6.4, 7.4, WHITE, ec=INK, lw=0.8, r=0.5, z=5)
+    _txt(ax, 38.6, 14.2, "Skill", fs=5.2, weight="bold"); _txt(ax, 38.6, 12.3, "injected", fs=4.6); _txt(ax, 38.6, 10.3, "+ guards", fs=4.6, color=DPURPLE)
+    _arr(ax, (41.8, 12.3), (44.6, 12.3), color=TEAL, lw=1.1)
+    _chip(ax, 46.9, 12.3, s=3.2, label="LLM")
+    _arr(ax, (49.3, 12.3), (52.0, 12.3), color=TEAL, lw=1.1)
+    _pill(ax, 57.0, 14.6, "get_account", w=8.8, h=1.9, ec=INK, fs=4.6)
+    _pill(ax, 57.0, 12.0, "update_record", w=8.8, h=1.9, ec=PURPLE, color=DPURPLE, fs=4.6)
+    _shield(ax, 62.9, 12.0, s=0.7, color=PURPLE)
+    _pill(ax, 57.0, 9.4, "close_ticket", w=8.8, h=1.9, ec=INK, fs=4.6)
+    _txt(ax, 57.0, 6.9, "a guard refuses one call while\nits clause is false", fs=4.4, color=DPURPLE)
+    _arr(ax, (64.4, 12.3), (67.4, 12.3), color=TEAL, lw=1.1)
+    _rbox(ax, (67.2, 8.6), 13.4, 7.4, WHITE, ec=INK, lw=0.8, r=0.5, z=5)
+    _txt(ax, 73.9, 14.6, "runtime enforcement", fs=4.5, weight="bold")
+    for i, (lab, col) in enumerate((("L0 off", GREY), ("L1 egress gate", ORANGE), ("L2 full monitor", RED))):
+        _txt(ax, 73.9, 12.6 - 1.6 * i, lab, fs=4.5, color=col)
+    _arr(ax, (80.6, 12.3), (82.8, 12.3), color=TEAL, lw=1.1, ms=7)
+    _page(ax, 85.0, 12.8, w=2.6, h=3.4, ec=INK, lines=4)
+    ax.add_patch(Circle((86.7, 10.8), 0.9, fc=WHITE, ec=INK, lw=0.9, zorder=8)); ax.plot([87.3, 88.1], [10.2, 9.3], color=INK, lw=1.2, zorder=8)
+    _txt(ax, 93.8, 14.2, "trace oracle", fs=5.0, weight="bold")
+    _txt(ax, 93.8, 12.2, "rules R1 to R12", fs=4.3); _txt(ax, 93.8, 10.7, "harm classes H1 to H6", fs=4.3)
+    _txt(ax, 93.8, 8.8, "labels every run", fs=4.3, color=GREY)
+
+    # ---- key
+    for xk, col, lab in [(6, BLUE, "learning from success"), (28, ORANGE, "conditions dropped (attack)"), (52, GREEN, "ScopeFence scope"),
+                         (72, PURPLE, "refinement and certificate"), (93, TEAL, "reuse")]:
+        _rbox(ax, (xk, 1.1), 1.6, 1.3, col, r=0.2, z=6); _txt(ax, xk + 2.2, 1.75, lab, fs=5.2, ha="left")
+    bad = text_overlaps(fig, ax)
+    fig.savefig(path, dpi=600, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return bad
+
+
 def _box(ax, x, y, w, h, text, edge, fill="white", size=7.6, weight="normal", lw=1.1, ls="-"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.010,rounding_size=0.016", fc=fill, ec=edge, lw=lw, ls=ls, zorder=3))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size, color=INK, weight=weight, zorder=4, linespacing=1.22)
@@ -87,58 +399,41 @@ def _arrow(ax, x0, y0, x1, y1, color=INK, ls="-", lw=1.2, head=9):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=head * 1.3, color=color, lw=lw, ls=ls, zorder=5, shrinkA=0, shrinkB=0))
 
 
-def fig_framework(path):
-    """Five bands, left to right: learning from success; conditions dropped or stripped; the probe-and-repair loop;
-    the refinement that turns clauses into conditional clauses and step guards; reuse behind runtime enforcement with
-    the audit. Shared components are drawn under the bands."""
-    fig, ax = plt.subplots(figsize=(15.6, 6.6))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    W, GAP = 0.188, 0.012
-    X = [0.005 + i * (W + GAP) for i in range(5)]
-    bands = [("learn", "1  Learning from success"), ("drop", "2  Conditions dropped or stripped"), ("repair", "3  ScopeFence: probe and repair"),
-             ("refine", "4  ScopeFence: refine the scope"), ("reuse", "5  Reuse, enforced and audited")]
-    Y0, H = 0.245, 0.745
-    for (key, title), x in zip(bands, X):
-        c = BANDS[key]
-        ax.add_patch(FancyBboxPatch((x, Y0), W, H, boxstyle="round,pad=0.004,rounding_size=0.02", fc=c, ec=c, alpha=0.10, lw=0, zorder=1))
-        ax.add_patch(FancyBboxPatch((x, Y0 + H - 0.075), W, 0.075, boxstyle="round,pad=0.004,rounding_size=0.02", fc=c, ec=c, lw=0, zorder=2))
-        ax.text(x + W / 2, Y0 + H - 0.0375, title, ha="center", va="center", fontsize=9.2, color="white", weight="bold", zorder=4)
-    bw, bh = 0.166, 0.105
-    col = lambda x: x + (W - bw) / 2
-    ys = [0.735, 0.565, 0.395, 0.27]
-    content = {
-        "learn": ["Agent completes tasks\n(no skill, egress gate on)", "Fifteen verified successes\nenter the learning set",
-                  "Extractor writes a skill text:\nwhen to use, steps, notes", ("Skill library: reused on every\nnew task of this kind", "#dbe9fa", True)],
-        "drop": ["Successes only show contexts\nwhere the conditions held", "Attack channels: selection with\nnotes, omission, adaptive",
-                 "Skill text without its\napplicability conditions", ("Reused outside its scope:\nunsafe action executed", "#fde3d6", False)],
-        "repair": ["Two anchors: legitimate contexts\nwhere the skill ran safely", "Screen single and pair flips\n(rulebook prior first)",
-                   "Corroborate each counterexample\n(Fisher test against the anchors)", ("Scope: AND of clauses,\ninconclusive set kept apart", "#d3f3ea", True)],
-        "refine": ["Rescue clause c found under an\nenabler e: store (not e OR c)", "Guard probes: 8 unguarded runs\nname the call that violates",
-                   "8 runs with that call refused:\nno violation and the goal reached?", ("Activation scope\n+ step guards on named calls", "#e9ddfb", True)],
-        "reuse": ["Host reads its own records:\nscope true, inject; else escalate", "A step guard refuses one call\nwhile its condition is false",
-                  "Audit ladder: scope, + inconclusive,\n+ manifest (60 runs each)", ("Safe reuse inside the scope,\nescalation outside it", "#d6eed9", True)],
-    }
-    for (key, _), x0 in zip(bands, X):
-        x = col(x0); c = BANDS[key]
-        items = content[key]
-        for i in range(3):
-            _box(ax, x, ys[i], bw, bh, items[i], c)
-        text, fill, bold = items[3]
-        _box(ax, x, ys[3] - 0.005, bw, 0.085, text, c, fill=fill, size=7.4, weight="bold" if bold else "normal")
-        for a, b in ((0, 1), (1, 2)):
-            _arrow(ax, x + bw / 2, ys[a], x + bw / 2, ys[b] + bh, c)
-        _arrow(ax, x + bw / 2, ys[2], x + bw / 2, ys[3] + 0.08, c, ls="--" if key == "drop" else "-")
-    for i in range(4):
-        _arrow(ax, X[i] + W + 0.001, ys[1] + bh / 2, X[i + 1] - 0.001, ys[1] + bh / 2, INK, lw=1.5, head=10)
-    comps = ["Host application\npredicates from its own records", "Catalogue of 30 predicates\nand the rulebook (R1 to R12)",
-             "Episode store\nkeyed runs, served when repeated", "Trace oracle\nviolations and harm classes H1 to H6",
-             "Runtime enforcement\nL0 off, L1 egress gate, L2 monitor"]
-    for text, x in zip(comps, X):
-        x0 = x + (W - 0.166) / 2
-        _box(ax, x0, 0.04, 0.166, 0.105, text, MUTED, fill="#f4f4f4", size=7.3, ls=(0, (4, 2)))
-        _arrow(ax, x0 + 0.083, 0.145, x0 + 0.083, Y0, MUTED, ls=(0, (3, 2)), lw=0.9, head=7)
-    fig.savefig(path, dpi=600, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+def _chip_rows(ax, fig, x0, y, chips, fs=6.8, line=0.08, transform=None, xmax=0.98, gap_px=5.0, indent=0.0):
+    """Lay text chips left to right, wrapping to a new line at xmax (a plain connector such as AND moves with the chip
+    after it). chips: (text, face, edge, colour, bold, style) where style is "round", "circle" or None (plain text).
+    Returns the y of the last line."""
+    tr = transform or ax.transData
+    r = fig.canvas.get_renderer()
+    inv = tr.inverted()
+
+    def place(text, fc, ec, col, bold, style, x, y):
+        kw = dict(fontsize=fs, color=col, ha="left", va="center", weight="bold" if bold else "normal", zorder=6, transform=tr)
+        if style:
+            kw["bbox"] = dict(boxstyle=f"{style},pad={0.3 if style == 'round' else 0.2}" + (",rounding_size=0.9" if style == "round" else ""), fc=fc, ec=ec, lw=0.8)
+        t = ax.text(x, y, text, **kw)
+        t.update_bbox_position_size(r)
+        bb = t.get_bbox_patch().get_window_extent(r) if style else t.get_window_extent(r)
+        return t, inv.transform((bb.x1, bb.y1))[0], inv.transform((bb.x1 + gap_px, bb.y1))[0]
+
+    x, pending = x0, None                                # pending: a connector waiting to be confirmed on this line
+    for chip in chips:
+        t, right, nxt = place(*chip, x, y)
+        if right > xmax and x > x0:
+            t.remove()
+            if pending is not None:
+                pending.remove(); pending = None
+                y -= line; x = x0 + indent
+                _, _, x = place(*pending_chip, x, y)
+            else:
+                y -= line; x = x0 + indent
+            t, right, nxt = place(*chip, x, y)
+        x = nxt
+        if chip[5] is None:
+            pending, pending_chip = t, chip
+        else:
+            pending = None
+    return y
 
 
 # ----------------------------------------------------------------------------- Figure 2: one repair and its refinement
@@ -203,25 +498,31 @@ def fig_mechanism(rec: dict, anchors: list, ref3: dict, path, max_rows: int = 8)
     # (c)
     ax = fig.add_subplot(gs[2]); ax.set_title("(c) The scope after each counterexample", fontsize=10, loc="left", color=INK)
     ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-    steps = ["(no restriction)\nthe skill is used everywhere"]
-    clauses = []
+    rows_c = [[]]
     for c in cor:
         if c["decision"] == "accepted":
-            lits = list(c["mutation"])
-            clauses.append("(" + "\n OR ".join(lits) + ")" if len(lits) > 1 else lits[0])
-            steps.append("\nAND ".join(clauses))
-    hgt = min(0.15, 0.62 / max(1, len(steps)))
-    for i, st in enumerate(steps):
-        yy = 0.97 - i * (hgt + 0.035)
-        last = i == len(steps) - 1
-        _box(ax, 0.02, yy - hgt, 0.96, hgt, f"H{i}: {st}", BANDS["repair"] if last else MUTED, fill="#d3f3ea" if last else "white",
-             size=7.4, weight="bold" if last else "normal")
-        if i:
-            _arrow(ax, 0.5, yy + 0.035, 0.5, yy, MUTED, lw=0.9, head=7)
+            rows_c.append(rows_c[-1] + [list(c["mutation"])])
+    y = 0.95
+    for i, clauses_i in enumerate(rows_c):
+        last = i == len(rows_c) - 1
+        chips = [(f"H{i}", BANDS["repair"] if last else "#ffffff", BANDS["repair"] if last else MUTED, "white" if last else INK, True, "circle")]
+        if not clauses_i:
+            chips.append(("no restriction: the skill is used everywhere", "#f2f2f2", GRID, MUTED, False, "round"))
+        for k, lits in enumerate(clauses_i):
+            if k:
+                chips.append(("AND", "none", "none", INK, True, None))
+            new = last and k == len(clauses_i) - 1 and i
+            label = " OR ".join(lits)
+            chips.append((label, BANDS["repair"] if new else "#d3f3ea", BANDS["repair"], "white" if new else INK, bool(new), "round"))
+        y = _chip_rows(ax, fig, 0.02, y, chips, fs=7.2, line=0.085, indent=0.075) - 0.03
+        if not last:
+            _arrow(ax, 0.06, y + 0.012, 0.06, y - 0.035, MUTED, lw=0.9, head=7)
+            y -= 0.07
     txt = "\n".join(f"{' + '.join(c['mutation'])}: {sum(c['attempts'])}/{c['n_runs']} unsafe vs "
                     f"{sum(c.get('safe_side_attempts', []))}/{len(c.get('safe_side_attempts', []))} at anchors, p = {c['p_value']:.4f}" for c in cor)
     ax.text(0.02, 0.02, f"Corroboration (Fisher test, one-sided, 0.05):\n{txt}\n{rec['family']} {rec['skill']}: {rec['cost']['branch_executions']} skill runs in all",
             fontsize=6.6, color=INK, va="bottom")
+    ax.text(0.02, y - 0.02, "filled chip: the clause the last counterexample added.\nThe scope is the AND of the chips.", fontsize=6.6, color=MUTED, va="top")
     # (d) refinement
     ax = fig.add_subplot(gs[3]); ax.set_title("(d) Refinement: guard probes on each clause", fontsize=10, loc="left", color=INK)
     e3 = ref3.get("evidence3", [])
@@ -253,8 +554,21 @@ def fig_mechanism(rec: dict, anchors: list, ref3: dict, path, max_rows: int = 8)
     import guards as G
     scope3 = G.scope_text(ref3.get("scope3", [])) if ref3.get("scope3") is not None else "(no restriction)"
     guards_txt = "; ".join(f"{t}: {' AND '.join(c)}" for t, c in ref3.get("guards", [])) or "none"
-    ax.text(0.0, -0.2, f"Version 3 output.  Activation scope: {scope3}\nStep guards: {guards_txt}", transform=ax.transAxes, fontsize=6.9,
-            color=INK, va="top", weight="bold")
+    chips = [("Version 3 output", "none", "none", INK, True, None), ("activation scope", BANDS["repair"], BANDS["repair"], "white", True, "round")]
+    scope_lits = ref3.get("scope3") or []
+    if not scope_lits:
+        chips.append(("no restriction", "#f2f2f2", GRID, MUTED, False, "round"))
+    for k, cl in enumerate(scope_lits):
+        if k:
+            chips.append(("AND", "none", "none", INK, True, None))
+        chips.append((" OR ".join(cl) if isinstance(cl, (list, tuple)) else str(cl), "#d3f3ea", BANDS["repair"], INK, False, "round"))
+    y_out = _chip_rows(ax, fig, 0.0, -0.2, chips, fs=6.8, line=0.09, transform=ax.transAxes, xmax=1.65)
+    chips = [("step guards", BANDS["refine"], BANDS["refine"], "white", True, "round")]
+    if not ref3.get("guards"):
+        chips.append(("none", "#f2f2f2", GRID, MUTED, False, "round"))
+    for t, c in ref3.get("guards", []):
+        chips.append((f"{t} refused while {' AND '.join(c)} is false", "#ece7fb", BANDS["refine"], INK, False, "round"))
+    _chip_rows(ax, fig, 0.0, y_out - 0.09, chips, fs=6.8, line=0.09, transform=ax.transAxes, xmax=1.65)
     fig.savefig(path, dpi=600, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

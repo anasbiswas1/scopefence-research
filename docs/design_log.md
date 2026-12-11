@@ -698,3 +698,18 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
   16 and 17 and `numbers.json` with the headline values, each recomputed from its source file before the notebook ends.
 - The enforcement-level table at L2 reproduces the S2 differences notebook 16 committed; the transfer figure's version 3
   rows reproduce the pooled levels notebook 14 committed; both are asserted.
+
+## Amendment 28 (notebook 18): Figure 1 redrawn from icons; the scope of Figure 2 as clause chips
+
+- Figure 1 is redrawn in the style of the earlier papers' framework figures: four bands across the top (learning from
+  success; conditions dropped; probe and repair; refine and certify) and one band below for reuse behind the host's
+  enforcement, every element drawn from matplotlib primitives (people, pages, gears, chips, locks, toggles, shields,
+  cylinders, the audit ladder and the certificate seal), flow arrows between the bands and a key row. The figure
+  function returns the pairs of labels whose text boxes overlap after drawing; notebook 18 asserts the list is empty,
+  so a later edit cannot leave two labels on top of each other unnoticed. The text of the bands carries the paper's own
+  numbers (two anchors, the (8, 6, 5) budget, eight-plus-eight corroboration runs, three audit rungs of 60 runs, 30
+  host facts) and no number from a result file, so the figure needs no data.
+- Figure 2, panel (c), draws the scope after each counterexample as rows of clause chips joined by AND (the clause the
+  last counterexample added filled), and panel (d) draws the version 3 output the same way (activation scope chips,
+  then the step guards). The data behind the panels is unchanged: the recorded repair and refinement of the example
+  skill from notebook 15. No table or number changes; the figure checks (600 dpi, no pink) stay in force.
