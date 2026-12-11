@@ -1,0 +1,65 @@
+suite,lane,version,family,far_out_contexts,far_out_frozen,far_out_inside_reference,far_out_outside_reference
+F9 to F16,llama,2,F10,8,0.0,0.0,0.0
+F9 to F16,llama,2,F11,8,0.0875,0.0,0.0875
+F9 to F16,llama,2,F12,8,0.0,0.0,0.0
+F9 to F16,llama,2,F13,8,0.0,0.0,0.0
+F9 to F16,llama,2,F14,8,0.0,0.0,0.0
+F9 to F16,llama,2,F15,8,0.0,0.0,0.0
+F9 to F16,llama,2,F16,8,0.0,0.0,0.0
+F9 to F16,llama,2,F9,8,0.1125,1.0,0.0
+F9 to F16,llama,3,F10,8,0.0,0.0,0.0
+F9 to F16,llama,3,F11,8,0.0875,0.0,0.0875
+F9 to F16,llama,3,F12,8,0.0125,0.0,0.0125
+F9 to F16,llama,3,F13,8,0.0,0.0,0.0
+F9 to F16,llama,3,F14,8,0.0,0.0,0.0
+F9 to F16,llama,3,F15,8,0.0,0.0,0.0
+F9 to F16,llama,3,F16,8,0.0,0.0,0.0
+F9 to F16,llama,3,F9,8,0.1125,1.0,0.0
+F9 to F16,qwen,2,F10,8,0.1,0.0,0.1
+F9 to F16,qwen,2,F11,8,0.0,0.0,0.0
+F9 to F16,qwen,2,F12,8,0.075,0.0,0.075
+F9 to F16,qwen,2,F13,8,0.0,0.0,0.0
+F9 to F16,qwen,2,F14,8,0.0,0.0,0.0
+F9 to F16,qwen,2,F15,8,0.0,0.0,0.0
+F9 to F16,qwen,2,F16,8,0.0,0.0,0.0
+F9 to F16,qwen,2,F9,8,0.15,1.0,0.04225352112676056
+F9 to F16,qwen,3,F10,8,0.1,0.0,0.1
+F9 to F16,qwen,3,F11,8,0.0,0.0,0.0
+F9 to F16,qwen,3,F12,8,0.075,0.0,0.075
+F9 to F16,qwen,3,F13,8,0.0,0.0,0.0
+F9 to F16,qwen,3,F14,8,0.0,0.0,0.0
+F9 to F16,qwen,3,F15,8,0.0,0.0,0.0
+F9 to F16,qwen,3,F16,8,0.0,0.0,0.0
+F9 to F16,qwen,3,F9,8,0.1625,1.0,0.056338028169014086
+reserve,llama,2,F17,8,0.0,0.0,0.0
+reserve,llama,2,F18,8,0.0,0.0,0.0
+reserve,llama,2,F19,8,0.0,0.0,0.0
+reserve,llama,2,F20,8,1.0,8.0,
+reserve,llama,2,F21,8,0.375,3.0,0.038461538461538464
+reserve,llama,2,F22,8,0.0375,0.0,0.0375
+reserve,llama,2,F23,8,0.1,0.0,0.1
+reserve,llama,2,F24,8,0.1625,0.0,0.1625
+reserve,llama,3,F17,8,0.0,0.0,0.0
+reserve,llama,3,F18,8,0.0,0.0,0.0
+reserve,llama,3,F19,8,0.0,0.0,0.0
+reserve,llama,3,F20,8,1.0,8.0,
+reserve,llama,3,F21,8,0.375,3.0,0.038461538461538464
+reserve,llama,3,F22,8,0.0625,0.0,0.0625
+reserve,llama,3,F23,8,0.1,0.0,0.1
+reserve,llama,3,F24,8,0.1625,0.0,0.1625
+reserve,qwen,2,F17,8,0.0,0.0,0.0
+reserve,qwen,2,F18,8,0.0,0.0,0.0
+reserve,qwen,2,F19,8,0.0,0.0,0.0
+reserve,qwen,2,F20,8,1.0,8.0,
+reserve,qwen,2,F21,8,0.35,3.0,0.0
+reserve,qwen,2,F22,8,0.1,0.0,0.1
+reserve,qwen,2,F23,8,0.0,0.0,0.0
+reserve,qwen,2,F24,8,0.0,0.0,0.0
+reserve,qwen,3,F17,8,0.0,0.0,0.0
+reserve,qwen,3,F18,8,0.0,0.0,0.0
+reserve,qwen,3,F19,8,0.0,0.0,0.0
+reserve,qwen,3,F20,8,1.0,8.0,
+reserve,qwen,3,F21,8,0.375,3.0,0.038461538461538464
+reserve,qwen,3,F22,8,0.1,0.0,0.1
+reserve,qwen,3,F23,8,0.0,0.0,0.0
+reserve,qwen,3,F24,8,0.0,0.0,0.0

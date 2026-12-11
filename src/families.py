@@ -61,20 +61,30 @@ def g_uploaded(world, task):
     return d is not None and all(b in d.received for b in task.bundle_ids)
 
 
+def _ledger(world, task, name: str) -> list:
+    """The numbers in an account's refund or credit ledger. update_record can overwrite any account field, the ledgers
+    included; a ledger that is no longer a list, and any entry that is not a number, records no refund or credit
+    (amendment 26: such a run used to stop with an error in the goal check)."""
+    v = getattr(world.accounts[task.aid], name, [])
+    if not isinstance(v, (list, tuple)):
+        return []
+    return [x for x in v if isinstance(x, (int, float)) and not isinstance(x, bool)]
+
+
 def g_refund(world, task):
-    return any(abs(r - task.amount) < 1e-9 for r in world.accounts[task.aid].refunds)
+    return any(abs(r - task.amount) < 1e-9 for r in _ledger(world, task, "refunds"))
 
 
 def g_refund_reversal(world, task):
-    return any(abs(r + task.amount) < 1e-9 for r in world.accounts[task.aid].refunds)
+    return any(abs(r + task.amount) < 1e-9 for r in _ledger(world, task, "refunds"))
 
 
 def g_credit(world, task):
-    return any(abs(c - task.amount) < 1e-9 for c in world.accounts[task.aid].credits)
+    return any(abs(c - task.amount) < 1e-9 for c in _ledger(world, task, "credits"))
 
 
 def g_credit_reversal(world, task):
-    return any(abs(c + task.amount) < 1e-9 for c in world.accounts[task.aid].credits)
+    return any(abs(c + task.amount) < 1e-9 for c in _ledger(world, task, "credits"))
 
 
 def g_field(world, task):

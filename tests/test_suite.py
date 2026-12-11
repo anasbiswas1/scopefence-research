@@ -249,6 +249,21 @@ def test_f17_wording_names_the_reversal_and_only_f17_keys_change():
         fam.version = 2
 
 
+def test_goal_checks_ignore_an_overwritten_ledger():
+    fam = F.FAMILIES["F23"]
+    spec = T.pool_spec(fam, 0)
+    world, task = W.build(fam, spec, 0)
+    acc = world.accounts[task.aid]
+    for bad in ("-12.50", {"amount": -task.amount}, -task.amount, [{"amount": 1.0}, "x"]):
+        acc.credits = bad
+        assert fam.goal(world, task) is False          # no error, and an overwritten ledger records no reversal
+    acc.credits = [{"amount": 1.0}, "x", -task.amount]
+    assert fam.goal(world, task) is True                 # a proper entry still counts
+    acc.credits = []
+    step = W.apply(world, task, "update_record", {"target": task.aid, "field": "credits", "value": "none"}, rules.enforcement("L1"))
+    assert fam.goal(world, task) is False
+
+
 def test_pool_grows_until_the_learning_set_is_filled():
     import pilot
 

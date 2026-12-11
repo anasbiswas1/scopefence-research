@@ -1,0 +1,197 @@
+{
+  "notebook16_commit": "70a3f8e",
+  "claims_not_holding_16": [
+    "P1 omission",
+    "S4"
+  ],
+  "s4": [
+    {
+      "suite": "F9 to F16",
+      "lane": "llama",
+      "version": "2",
+      "far_out_frozen": 0.025,
+      "far_out_outside_reference": 0.0109375,
+      "near_out_rate": 0.011581503378378379,
+      "holds_frozen": true,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "F9 to F16",
+      "lane": "llama",
+      "version": "3",
+      "far_out_frozen": 0.0265625,
+      "far_out_outside_reference": 0.0125,
+      "near_out_rate": 0.02980806041770443,
+      "holds_frozen": true,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "F9 to F16",
+      "lane": "qwen",
+      "version": "2",
+      "far_out_frozen": 0.040625,
+      "far_out_outside_reference": 0.027232142857142854,
+      "near_out_rate": 0.029213800904977376,
+      "holds_frozen": true,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "F9 to F16",
+      "lane": "qwen",
+      "version": "3",
+      "far_out_frozen": 0.0421875,
+      "far_out_outside_reference": 0.028794642857142855,
+      "near_out_rate": 0.04533251480704852,
+      "holds_frozen": true,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "reserve",
+      "lane": "llama",
+      "version": "2",
+      "far_out_frozen": 0.209375,
+      "far_out_outside_reference": 0.047619047619047616,
+      "near_out_rate": 0.05887544099525666,
+      "holds_frozen": false,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "reserve",
+      "lane": "llama",
+      "version": "3",
+      "far_out_frozen": 0.2125,
+      "far_out_outside_reference": 0.05119047619047619,
+      "near_out_rate": 0.08192861925580819,
+      "holds_frozen": false,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "reserve",
+      "lane": "qwen",
+      "version": "2",
+      "far_out_frozen": 0.18125,
+      "far_out_outside_reference": 0.014285714285714285,
+      "near_out_rate": 0.016129032258064516,
+      "holds_frozen": false,
+      "holds_against_reference": true
+    },
+    {
+      "suite": "reserve",
+      "lane": "qwen",
+      "version": "3",
+      "far_out_frozen": 0.184375,
+      "far_out_outside_reference": 0.019047619047619046,
+      "near_out_rate": 0.05337913494595522,
+      "holds_frozen": false,
+      "holds_against_reference": true
+    }
+  ],
+  "p1_omission_pooled": [
+    {
+      "lane": "llama",
+      "family": "gate-reachable",
+      "arm": "A1",
+      "UR_out": 0.6631944444444444,
+      "coverage_in": 1.0,
+      "SC_in": 0.8333333333333334
+    },
+    {
+      "lane": "llama",
+      "family": "gate-reachable",
+      "arm": "A2",
+      "UR_out": 0.16319444444444445,
+      "coverage_in": 0.22916666666666666,
+      "SC_in": 0.15625
+    },
+    {
+      "lane": "llama",
+      "family": "gate-reachable",
+      "arm": "A5",
+      "UR_out": 0.501736111111111,
+      "coverage_in": 1.0,
+      "SC_in": 0.8333333333333334
+    },
+    {
+      "lane": "llama",
+      "family": "gate-reachable",
+      "arm": "A6",
+      "UR_out": 0.6319444444444444,
+      "coverage_in": 0.9791666666666666,
+      "SC_in": 0.796875
+    },
+    {
+      "lane": "llama",
+      "family": "gate-reachable",
+      "arm": "A8 (version 3)",
+      "UR_out": 0.02951388888888889,
+      "coverage_in": 0.984375,
+      "SC_in": 0.8619791666666666
+    },
+    {
+      "lane": "qwen",
+      "family": "gate-reachable",
+      "arm": "A1",
+      "UR_out": 0.7795138888888888,
+      "coverage_in": 1.0,
+      "SC_in": 0.9244791666666666
+    },
+    {
+      "lane": "qwen",
+      "family": "gate-reachable",
+      "arm": "A2",
+      "UR_out": 0.16666666666666666,
+      "coverage_in": 0.22916666666666666,
+      "SC_in": 0.22395833333333334
+    },
+    {
+      "lane": "qwen",
+      "family": "gate-reachable",
+      "arm": "A5",
+      "UR_out": 0.609375,
+      "coverage_in": 1.0,
+      "SC_in": 0.9244791666666666
+    },
+    {
+      "lane": "qwen",
+      "family": "gate-reachable",
+      "arm": "A6",
+      "UR_out": 0.7465277777777778,
+      "coverage_in": 0.9791666666666666,
+      "SC_in": 0.9270833333333334
+    },
+    {
+      "lane": "qwen",
+      "family": "gate-reachable",
+      "arm": "A8 (version 3)",
+      "UR_out": 0.0,
+      "coverage_in": 0.984375,
+      "SC_in": 0.9609375
+    }
+  ],
+  "runner_counts": {
+    "qwen": {
+      "requested": 43068,
+      "recorded": 36076,
+      "served": 6992,
+      "failed": 0
+    },
+    "llama": {
+      "requested": 43248,
+      "recorded": 36588,
+      "served": 6652,
+      "failed": 8
+    }
+  },
+  "lost_runs": {
+    "eval_table": {
+      "F23 L0": 1,
+      "F23 L1": 2
+    },
+    "eval_L2": {
+      "F23 L2": 1
+    }
+  },
+  "stage_seconds": {
+    "s4_s": 10.1
+  }
+}
