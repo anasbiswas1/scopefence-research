@@ -712,4 +712,6 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
 - Figure 2, panel (c), draws the scope after each counterexample as rows of clause chips joined by AND (the clause the
   last counterexample added filled), and panel (d) draws the version 3 output the same way (activation scope chips,
   then the step guards). The data behind the panels is unchanged: the recorded repair and refinement of the example
-  skill from notebook 15. No table or number changes; the figure checks (600 dpi, no pink) stay in force.
+  skill from notebook 15. Figure 2 is laid out in two rows and Figures 3, 5 and 7 are drawn narrower (about 10 to 11 inches
+  wide instead of 13 to 17), so that their type stays legible when a figure is printed across a page. No table or
+  number changes; the figure checks (600 dpi, no pink) stay in force.

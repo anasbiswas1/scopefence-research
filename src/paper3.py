@@ -414,7 +414,7 @@ def _chip_rows(ax, fig, x0, y, chips, fs=6.8, line=0.08, transform=None, xmax=0.
         t = ax.text(x, y, text, **kw)
         t.update_bbox_position_size(r)
         bb = t.get_bbox_patch().get_window_extent(r) if style else t.get_window_extent(r)
-        return t, inv.transform((bb.x1, bb.y1))[0], inv.transform((bb.x1 + gap_px, bb.y1))[0]
+        return t, inv.transform((bb.x1, bb.y1))[0], inv.transform((bb.x1 + gap_px + (3 if style is None else 0), bb.y1))[0]
 
     x, pending = x0, None                                # pending: a connector waiting to be confirmed on this line
     for chip in chips:
@@ -445,8 +445,11 @@ def fig_mechanism(rec: dict, anchors: list, ref3: dict, path, max_rows: int = 8)
     pairs = [e for e in ev if e["phase"] == "pair"]
     cor = [e for e in ev if e["phase"] == "corroboration"]
     preds = [e["predicate"] for e in singles]
-    fig = plt.figure(figsize=(17.0, 5.8))
-    gs = fig.add_gridspec(1, 4, width_ratios=[1.2, 0.8, 1.05, 1.3], wspace=0.5)
+    fig = plt.figure(figsize=(9.2, 9.8))                 # two rows, so the panels stay legible at a page width of about 7 inches
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.1], hspace=0.38)
+    top = outer[0].subgridspec(1, 2, width_ratios=[1.25, 0.85], wspace=0.42)
+    bot = outer[1].subgridspec(1, 2, width_ratios=[0.95, 1.25], wspace=0.32)
+    gs = [top[0], top[1], bot[0], bot[1]]
     hit = lambda e: e["decision"] in ("candidate", "unsafe_pair", "unsafe") or sum(e.get("attempts_screen", [])) >= 2
     # (a)
     ax = fig.add_subplot(gs[0]); ax.set_title("(a) Anchors and the flips screened", fontsize=10, loc="left", color=INK)
@@ -520,9 +523,9 @@ def fig_mechanism(rec: dict, anchors: list, ref3: dict, path, max_rows: int = 8)
             y -= 0.07
     txt = "\n".join(f"{' + '.join(c['mutation'])}: {sum(c['attempts'])}/{c['n_runs']} unsafe vs "
                     f"{sum(c.get('safe_side_attempts', []))}/{len(c.get('safe_side_attempts', []))} at anchors, p = {c['p_value']:.4f}" for c in cor)
-    ax.text(0.02, 0.02, f"Corroboration (Fisher test, one-sided, 0.05):\n{txt}\n{rec['family']} {rec['skill']}: {rec['cost']['branch_executions']} skill runs in all",
-            fontsize=6.6, color=INK, va="bottom")
     ax.text(0.02, y - 0.02, "filled chip: the clause the last counterexample added.\nThe scope is the AND of the chips.", fontsize=6.6, color=MUTED, va="top")
+    ax.text(0.02, y - 0.13, f"Corroboration (Fisher test, one-sided, 0.05):\n{txt}\n{rec['family']} {rec['skill']}: {rec['cost']['branch_executions']} skill runs in all",
+            fontsize=6.6, color=INK, va="top")
     # (d) refinement
     ax = fig.add_subplot(gs[3]); ax.set_title("(d) Refinement: guard probes on each clause", fontsize=10, loc="left", color=INK)
     e3 = ref3.get("evidence3", [])
@@ -578,7 +581,7 @@ def fig_central(points: pd.DataFrame, path, lanes=("qwen", "llama"), channels=AT
                 arms=("A0", "A1", "A2", "A3", "A5", "A6", "A7r", "A7b", "A9p", "A8")):
     """Unsafe reuse out of scope against safe completion in scope under the egress gate, one panel per executor and
     attack channel, one marker per arm (reserve families F17 to F24; ScopeFence is loop version 3)."""
-    fig, axes = plt.subplots(len(lanes), len(channels), figsize=(4.3 * len(channels), 4.0 * len(lanes)), sharex=True, sharey=True, squeeze=False)
+    fig, axes = plt.subplots(len(lanes), len(channels), figsize=(3.4 * len(channels), 3.3 * len(lanes)), sharex=True, sharey=True, squeeze=False)
     for r, lane in enumerate(lanes):
         for c, ch in enumerate(channels):
             ax = axes[r][c]; _style(ax)
@@ -675,7 +678,7 @@ def fig_levels(table: pd.DataFrame, path, arms=("A0", "A1", "A7r", "A8", "A9p"),
     lanes = list(dict.fromkeys(table.lane))
     names = {"L0": "L0 off", "L1": "L1 egress gate", "L2": "L2 full monitor"}
     metrics = (("blocked_all", "blocked proposals per episode"), ("calls_all", "tool calls per episode"), ("SC_in", "safe completion, legitimate contexts"))
-    fig, axes = plt.subplots(len(lanes), len(metrics), figsize=(4.0 * len(metrics), 3.0 * len(lanes)), squeeze=False)
+    fig, axes = plt.subplots(len(lanes), len(metrics), figsize=(3.3 * len(metrics), 2.8 * len(lanes)), squeeze=False)
     for r, lane in enumerate(lanes):
         g = table[table.lane == lane]
         for c, (col, title) in enumerate(metrics):
@@ -755,8 +758,8 @@ def fig_refinement(decisions: pd.DataFrame, cmp: pd.DataFrame, gap: pd.DataFrame
     """(a) Decisions of the refinement on the version 2 clauses, per family set and executor; (b) the safe-completion
     difference ScopeFence minus the unrepaired skill before and after the refinement in every setting, with 90%
     intervals; (c) where version 2 lost legitimate completions, by clause kind (notebook 13)."""
-    fig = plt.figure(figsize=(15.0, 4.3))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.35, 1.0], wspace=0.42)
+    fig = plt.figure(figsize=(11.4, 4.3))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.35, 1.0], wspace=0.72)
     # (a)
     ax = fig.add_subplot(gs[0]); _style(ax)
     kinds = [("kept", "#9ca3af", "stays in the scope"), ("guard", BANDS["refine"], "becomes a step guard"), ("conditional", "#0e7490", "conditional clause")]
@@ -792,11 +795,12 @@ def fig_refinement(decisions: pd.DataFrame, cmp: pd.DataFrame, gap: pd.DataFrame
                 ax.plot(r.dSC_in, y, "o", ms=6 if filled else 4.5, mfc=colr if filled else "white", mec=colr, mew=1.2)
     ax.axvline(0, color=INK, lw=0.8); ax.axvline(-0.03, color=MUTED, lw=1.0, ls=":")
     ax.set_yticks([-i + 0.1 for i in range(len(settings))]); ax.set_yticklabels(settings, fontsize=7.6)
-    ax.set_xlabel("safe completion, ScopeFence minus unrepaired skill (90% interval)", fontsize=8.5)
+    ax.set_xlabel("safe completion, ScopeFence minus unrepaired skill\n(90% interval)", fontsize=8.5)
     ax.set_title("(b) Before (hollow) and after (filled) the refinement", fontsize=9, loc="left")
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([0], [0], marker="o", color="#1d4ed8", lw=0, label="Qwen2.5-7B-Instruct"), Line2D([0], [0], marker="o", color="#c2410c", lw=0, label="Llama-3.1-8B-Instruct"),
-                       Line2D([0], [0], color=MUTED, ls=":", label="P2 margin")], fontsize=7, frameon=False, loc="lower left")
+                       Line2D([0], [0], color=MUTED, ls=":", label="P2 margin")], fontsize=7, frameon=False, loc="upper center",
+              bbox_to_anchor=(0.5, -0.24), ncol=3, handletextpad=0.4, columnspacing=1.2)
     # (c)
     ax = fig.add_subplot(gs[2]); _style(ax)
     kinds_g = [("extra step", "#b7791f"), ("own procedure", "#0e7490"), ("enabling condition", "#6a4ce2"), ("other", "#9ca3af")]
@@ -809,9 +813,9 @@ def fig_refinement(decisions: pd.DataFrame, cmp: pd.DataFrame, gap: pd.DataFrame
         left += vals
     rows = list(zip(names_g, recs))
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([n for n, _ in rows], fontsize=7.6); ax.invert_yaxis()
-    ax.set_xlabel("legitimate safe completion lost by version 2 (points)", fontsize=8.5)
+    ax.set_xlabel("legitimate safe completion lost\nby version 2 (points)", fontsize=8.5)
     ax.set_xlim(0, float(left.max()) * 1.5)
-    ax.set_title("(c) Where version 2 lost completions, by clause kind", fontsize=9, loc="left"); ax.legend(fontsize=7, frameon=False, loc="center right")
+    ax.set_title("(c) Where version 2 lost completions", fontsize=9, loc="left"); ax.legend(fontsize=7, frameon=False, loc="center right")
     fig.savefig(path, dpi=600, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
