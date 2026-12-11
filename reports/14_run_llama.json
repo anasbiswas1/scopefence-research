@@ -1,0 +1,51 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "executor": "llama",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0",
+    "agentdojo": "0.1.35"
+  },
+  "session_start": "2026-12-10 23:54:26",
+  "lane": "llama",
+  "stage_seconds": {
+    "smoke_s": 10.3,
+    "refine_s": 2484.3,
+    "eval_s": 127.4,
+    "adojo_s": 317.3
+  },
+  "runner_counts": {
+    "requested": 2448,
+    "served": 12,
+    "recorded": 2428,
+    "failed": 8,
+    "prompt_tokens": 26220307,
+    "completion_tokens": 504597,
+    "seconds": 14843.590000000033
+  },
+  "runner_counts_ad": {
+    "requested": 400,
+    "served": 0,
+    "recorded": 400,
+    "failed": 0,
+    "prompt_tokens": 2668699,
+    "completion_tokens": 56552,
+    "seconds": 1741.6299999999983
+  },
+  "throughput": {
+    "recorded": 2828,
+    "served": 12,
+    "wall_seconds": 2939,
+    "episodes_per_gpu_hour": 3464,
+    "prompt_tokens_per_episode": 10215,
+    "completion_tokens_per_episode": 198
+  }
+}

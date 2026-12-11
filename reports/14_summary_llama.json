@@ -1,0 +1,42 @@
+{
+  "lane": "llama",
+  "complete": true,
+  "families": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "ad_families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "decisions": {
+    "kept": 136,
+    "guard": 11
+  },
+  "decisions_ad": {
+    "kept": 25,
+    "conditional": 1
+  },
+  "skills_with_guards": 11,
+  "skills_with_guards_ad": 0,
+  "guard_probe_runs": 2216,
+  "guard_probe_runs_ad": 400,
+  "guarded_eval_episodes": 216,
+  "guarded_eval_episodes_ad": 0,
+  "throughput": {
+    "recorded": 2828,
+    "served": 12,
+    "wall_seconds": 2939,
+    "episodes_per_gpu_hour": 3464,
+    "prompt_tokens_per_episode": 10215,
+    "completion_tokens_per_episode": 198
+  }
+}
