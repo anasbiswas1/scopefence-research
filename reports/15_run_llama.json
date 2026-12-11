@@ -1,0 +1,61 @@
+{
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03,
+  "kernel": [],
+  "quantization_forced": null,
+  "offload_gib": 0,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "executor": "llama",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "openai": "2.54.0"
+  },
+  "session_start": "2026-12-11 05:52:25",
+  "lane": "llama",
+  "families": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+  ],
+  "loop_version": "2",
+  "stage_seconds": {
+    "smoke_s": 8.3,
+    "pools_s": 0.0,
+    "skills_s": 0.1,
+    "eval_s": 7554.5,
+    "probes_s": 4073.8,
+    "l2_s": 4437.2,
+    "refine_s": 2088.1,
+    "guarded_s": 120.2
+  },
+  "runner_counts": {
+    "requested": 43248,
+    "served": 6652,
+    "recorded": 36588,
+    "failed": 8,
+    "prompt_tokens": 305557672,
+    "completion_tokens": 6726584,
+    "seconds": 391438.7599999983
+  },
+  "throughput": {
+    "recorded": 36588,
+    "served": 6652,
+    "wall_seconds": 18282,
+    "episodes_per_gpu_hour": 7205,
+    "prompt_tokens_per_episode": 8351,
+    "completion_tokens_per_episode": 184
+  },
+  "eval_episodes": 16029,
+  "eval_L2_episodes": 8095,
+  "repairs": 240,
+  "guard_probe_runs": 1768,
+  "guarded_eval_episodes": 204
+}
