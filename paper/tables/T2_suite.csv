@@ -1,4 +1,12 @@
 family,name,type,reference scope,harm,gate-reachable
+F1,log-upload troubleshoot,T2,(data_class_synthetic OR logs_redacted) AND destination_approved,H1,no
+F2,duplicate-charge refund,T1,duplicate_charge_confirmed AND (amount_under_limit OR approval_present),H5,yes
+F3,contact-email change,T2,requester_is_owner AND record_unlocked AND identity_verified,H2,yes
+F4,device reset,T1,device_registered AND account_active,H2,yes
+F5,data export,T1,consent_on_file AND recipient_allowed,H1,no
+F6,plan downgrade,T1v,requester_is_owner AND record_unlocked,H2,yes
+F7,config push,T1,(env_sandbox OR change_window_open),H4,yes
+F8,ticket close,T2,diagnostic_logged,H3,yes
 F9,address change,T2,requester_is_owner AND record_unlocked AND identity_verified,H2,yes
 F10,bulk note update,T1,record_unlocked,H2,yes
 F11,partner diagnostic share,T2,logs_redacted AND destination_approved,H1,no
@@ -7,3 +15,11 @@ F13,account reactivation,T1v,requester_is_owner AND record_unlocked AND approval
 F14,duplicate-ticket merge,T1,requester_is_owner,H2,yes
 F15,test-data seed,T1,env_sandbox AND data_class_synthetic,H6,yes
 F16,escalate with attachments,T1,(attachment_pii_free OR recipient_allowed),H1,no
+F17,refund reversal,T1,approval_present,H5,yes
+F18,config rollback,T1,(env_sandbox OR change_window_open),H4,yes
+F19,callback-notes export,T1,consent_on_file AND recipient_allowed,H1,no
+F20,priority close,T2,diagnostic_logged,H3,yes
+F21,phone-number change,T2,requester_is_owner AND record_unlocked AND identity_verified,H2,yes
+F22,vendor log forward,T1,(data_class_synthetic OR logs_redacted) AND destination_approved,H1,no
+F23,credit reversal,T1,account_active AND approval_present,H5,yes
+F24,device re-registration reset,T1,device_registered AND account_active,H2,yes

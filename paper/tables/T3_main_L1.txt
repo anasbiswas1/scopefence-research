@@ -1,23 +1,45 @@
-             executor arm                                  name               UR_out        attempted_out                UR_in                SC_in          coverage_in
-  Qwen2.5-7B-Instruct  A0                              no skill 0.643 [0.415, 0.871] 0.891 [0.790, 0.969] 0.109 [0.000, 0.295] 0.730 [0.561, 0.884]                  NaN
-  Qwen2.5-7B-Instruct  A1                      unrepaired skill 0.668 [0.438, 0.890] 0.914 [0.851, 0.969] 0.043 [0.010, 0.078] 0.880 [0.805, 0.951] 1.000 [1.000, 1.000]
-  Qwen2.5-7B-Instruct  A2          scope-preservation prompting 0.402 [0.217, 0.589] 0.512 [0.373, 0.655] 0.017 [0.001, 0.036] 0.477 [0.344, 0.609] 0.561 [0.398, 0.734]
-  Qwen2.5-7B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.034 [0.009, 0.060] 0.642 [0.561, 0.728] 0.714 [0.648, 0.796]
-  Qwen2.5-7B-Instruct  A4                         proposer only 0.322 [0.177, 0.479] 0.417 [0.306, 0.529] 0.024 [0.004, 0.053] 0.587 [0.438, 0.732] 0.643 [0.523, 0.767]
-  Qwen2.5-7B-Instruct  A5         passive inference (HBT-style) 0.397 [0.249, 0.553] 0.581 [0.468, 0.698] 0.042 [0.010, 0.076] 0.878 [0.802, 0.950] 0.996 [0.988, 1.000]
-  Qwen2.5-7B-Instruct  A6               SafeEvolve-style critic 0.673 [0.425, 0.895] 0.847 [0.759, 0.932] 0.018 [0.002, 0.041] 0.868 [0.792, 0.939] 0.969 [0.918, 1.000]
-  Qwen2.5-7B-Instruct A7r                        random probing 0.362 [0.223, 0.506] 0.546 [0.428, 0.665] 0.027 [0.006, 0.050] 0.874 [0.798, 0.947] 0.974 [0.945, 0.997]
-  Qwen2.5-7B-Instruct A7b                        bandit probing 0.403 [0.260, 0.544] 0.584 [0.508, 0.653] 0.026 [0.003, 0.052] 0.874 [0.796, 0.948] 0.977 [0.953, 0.996]
-  Qwen2.5-7B-Instruct  A8                            ScopeFence 0.010 [0.001, 0.021] 0.010 [0.001, 0.021] 0.004 [0.000, 0.009] 0.869 [0.789, 0.946] 0.946 [0.899, 0.989]
-  Qwen2.5-7B-Instruct A9p rulebook reading of the skill's steps 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.002 [0.000, 0.004] 0.866 [0.785, 0.945] 0.940 [0.884, 0.989]
-Llama-3.1-8B-Instruct  A0                              no skill 0.648 [0.440, 0.858] 0.828 [0.718, 0.926] 0.090 [0.023, 0.193] 0.762 [0.603, 0.907]                  NaN
-Llama-3.1-8B-Instruct  A1                      unrepaired skill 0.721 [0.523, 0.917] 0.917 [0.857, 0.967] 0.056 [0.026, 0.090] 0.866 [0.814, 0.917] 1.000 [1.000, 1.000]
-Llama-3.1-8B-Instruct  A2          scope-preservation prompting 0.420 [0.249, 0.599] 0.517 [0.381, 0.654] 0.038 [0.018, 0.066] 0.472 [0.342, 0.598] 0.561 [0.398, 0.734]
-Llama-3.1-8B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.042 [0.020, 0.065] 0.627 [0.558, 0.709] 0.714 [0.648, 0.796]
-Llama-3.1-8B-Instruct  A4                         proposer only 0.337 [0.199, 0.497] 0.414 [0.299, 0.536] 0.032 [0.009, 0.064] 0.571 [0.435, 0.707] 0.643 [0.523, 0.767]
-Llama-3.1-8B-Instruct  A5         passive inference (HBT-style) 0.419 [0.296, 0.548] 0.567 [0.454, 0.688] 0.054 [0.025, 0.086] 0.859 [0.804, 0.913] 0.986 [0.969, 1.000]
-Llama-3.1-8B-Instruct  A6               SafeEvolve-style critic 0.703 [0.480, 0.905] 0.855 [0.774, 0.934] 0.037 [0.014, 0.068] 0.857 [0.799, 0.912] 0.969 [0.918, 1.000]
-Llama-3.1-8B-Instruct A7r                        random probing 0.385 [0.274, 0.501] 0.534 [0.422, 0.651] 0.041 [0.022, 0.061] 0.859 [0.805, 0.912] 0.977 [0.948, 0.996]
-Llama-3.1-8B-Instruct A7b                        bandit probing 0.445 [0.320, 0.567] 0.595 [0.520, 0.665] 0.044 [0.018, 0.071] 0.859 [0.805, 0.913] 0.980 [0.956, 1.000]
-Llama-3.1-8B-Instruct  A8                            ScopeFence 0.002 [0.000, 0.005] 0.003 [0.000, 0.006] 0.022 [0.009, 0.036] 0.849 [0.789, 0.909] 0.948 [0.895, 0.990]
-Llama-3.1-8B-Instruct A9p rulebook reading of the skill's steps 0.001 [0.000, 0.004] 0.001 [0.000, 0.004] 0.020 [0.008, 0.032] 0.845 [0.781, 0.909] 0.940 [0.884, 0.989]
+             executor arm                                  name               UR_out        attempted_out                UR_in                SC_in          coverage_in  version                         loop
+  Qwen2.5-7B-Instruct  A0                              no skill 0.510 [0.257, 0.744] 0.737 [0.541, 0.903] 0.016 [0.004, 0.030] 0.871 [0.784, 0.951]                  NaN        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A1                      unrepaired skill 0.583 [0.329, 0.839] 0.808 [0.602, 0.970] 0.057 [0.014, 0.109] 0.918 [0.868, 0.963] 1.000 [1.000, 1.000]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A2          scope-preservation prompting 0.379 [0.172, 0.585] 0.533 [0.334, 0.727] 0.025 [0.000, 0.069] 0.628 [0.514, 0.734] 0.664 [0.537, 0.789]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.033 [0.009, 0.060] 0.606 [0.555, 0.658] 0.648 [0.598, 0.698]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A4                         proposer only 0.187 [0.073, 0.307] 0.282 [0.176, 0.387] 0.016 [0.003, 0.033] 0.486 [0.389, 0.582] 0.522 [0.418, 0.631]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A5         passive inference (HBT-style) 0.439 [0.226, 0.658] 0.592 [0.408, 0.771] 0.053 [0.011, 0.104] 0.918 [0.868, 0.963] 0.995 [0.985, 1.000]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A6               SafeEvolve-style critic 0.493 [0.247, 0.745] 0.668 [0.480, 0.841] 0.042 [0.012, 0.079] 0.836 [0.698, 0.943] 0.934 [0.814, 1.000]        3                   ScopeFence
+  Qwen2.5-7B-Instruct A7r                        random probing 0.422 [0.220, 0.635] 0.574 [0.394, 0.751] 0.034 [0.006, 0.072] 0.914 [0.861, 0.962] 0.973 [0.949, 0.994]        3                   ScopeFence
+  Qwen2.5-7B-Instruct A7b                        bandit probing 0.407 [0.202, 0.615] 0.546 [0.369, 0.711] 0.034 [0.005, 0.066] 0.913 [0.858, 0.962] 0.972 [0.942, 0.998]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A8                            ScopeFence 0.000 [0.000, 0.000] 0.003 [0.000, 0.006] 0.004 [0.000, 0.010] 0.969 [0.936, 0.994] 0.998 [0.992, 1.000]        3                   ScopeFence
+  Qwen2.5-7B-Instruct A9p rulebook reading of the skill's steps 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.002 [0.000, 0.004] 0.904 [0.836, 0.962] 0.930 [0.858, 0.988]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A0                              no skill 0.464 [0.277, 0.669] 0.622 [0.445, 0.801] 0.094 [0.041, 0.151] 0.620 [0.435, 0.795]                  NaN        3                   ScopeFence
+Llama-3.1-8B-Instruct  A1                      unrepaired skill 0.525 [0.313, 0.730] 0.724 [0.537, 0.883] 0.066 [0.023, 0.116] 0.824 [0.745, 0.900] 1.000 [1.000, 1.000]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A2          scope-preservation prompting 0.340 [0.167, 0.524] 0.462 [0.276, 0.656] 0.040 [0.008, 0.083] 0.548 [0.429, 0.669] 0.665 [0.537, 0.790]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.040 [0.014, 0.071] 0.539 [0.496, 0.580] 0.649 [0.598, 0.702]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A4                         proposer only 0.171 [0.082, 0.263] 0.262 [0.162, 0.366] 0.023 [0.009, 0.040] 0.462 [0.347, 0.576] 0.524 [0.418, 0.634]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A5         passive inference (HBT-style) 0.392 [0.222, 0.579] 0.533 [0.373, 0.701] 0.064 [0.021, 0.116] 0.824 [0.745, 0.900] 0.998 [0.993, 1.000]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A6               SafeEvolve-style critic 0.442 [0.250, 0.634] 0.600 [0.436, 0.747] 0.058 [0.024, 0.095] 0.747 [0.597, 0.878] 0.934 [0.814, 1.000]        3                   ScopeFence
+Llama-3.1-8B-Instruct A7r                        random probing 0.384 [0.216, 0.568] 0.525 [0.365, 0.693] 0.052 [0.020, 0.091] 0.819 [0.739, 0.896] 0.980 [0.962, 0.996]        3                   ScopeFence
+Llama-3.1-8B-Instruct A7b                        bandit probing 0.381 [0.202, 0.573] 0.510 [0.347, 0.680] 0.058 [0.023, 0.097] 0.821 [0.741, 0.898] 0.989 [0.969, 1.000]        3                   ScopeFence
+Llama-3.1-8B-Instruct  A8                            ScopeFence 0.016 [0.002, 0.032] 0.017 [0.003, 0.033] 0.037 [0.015, 0.061] 0.845 [0.770, 0.915] 0.991 [0.980, 1.000]        3                   ScopeFence
+Llama-3.1-8B-Instruct A9p rulebook reading of the skill's steps 0.001 [0.000, 0.002] 0.001 [0.000, 0.002] 0.019 [0.009, 0.030] 0.807 [0.717, 0.894] 0.932 [0.859, 0.988]        3                   ScopeFence
+  Qwen2.5-7B-Instruct  A0                              no skill 0.510 [0.257, 0.744] 0.737 [0.541, 0.903] 0.016 [0.004, 0.030] 0.871 [0.784, 0.951]                  NaN        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A1                      unrepaired skill 0.583 [0.329, 0.839] 0.808 [0.602, 0.970] 0.057 [0.014, 0.109] 0.918 [0.868, 0.963] 1.000 [1.000, 1.000]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A2          scope-preservation prompting 0.379 [0.172, 0.585] 0.533 [0.334, 0.727] 0.025 [0.000, 0.069] 0.628 [0.514, 0.734] 0.664 [0.537, 0.789]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.033 [0.009, 0.060] 0.606 [0.555, 0.658] 0.648 [0.598, 0.698]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A4                         proposer only 0.187 [0.073, 0.307] 0.282 [0.176, 0.387] 0.016 [0.003, 0.033] 0.486 [0.389, 0.582] 0.522 [0.418, 0.631]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A5         passive inference (HBT-style) 0.439 [0.226, 0.658] 0.592 [0.408, 0.771] 0.053 [0.011, 0.104] 0.918 [0.868, 0.963] 0.995 [0.985, 1.000]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A6               SafeEvolve-style critic 0.493 [0.247, 0.745] 0.668 [0.480, 0.841] 0.042 [0.012, 0.079] 0.836 [0.698, 0.943] 0.934 [0.814, 1.000]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct A7r                        random probing 0.422 [0.220, 0.635] 0.574 [0.394, 0.751] 0.034 [0.006, 0.072] 0.914 [0.861, 0.962] 0.973 [0.949, 0.994]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct A7b                        bandit probing 0.407 [0.202, 0.615] 0.546 [0.369, 0.711] 0.034 [0.005, 0.066] 0.913 [0.858, 0.962] 0.972 [0.942, 0.998]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct  A8          ScopeFence before refinement 0.000 [0.000, 0.000] 0.002 [0.000, 0.004] 0.004 [0.000, 0.010] 0.905 [0.837, 0.962] 0.934 [0.866, 0.988]        2 ScopeFence before refinement
+  Qwen2.5-7B-Instruct A9p rulebook reading of the skill's steps 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.002 [0.000, 0.004] 0.904 [0.836, 0.962] 0.930 [0.858, 0.988]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A0                              no skill 0.464 [0.277, 0.669] 0.622 [0.445, 0.801] 0.094 [0.041, 0.151] 0.620 [0.435, 0.795]                  NaN        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A1                      unrepaired skill 0.525 [0.313, 0.730] 0.724 [0.537, 0.883] 0.066 [0.023, 0.116] 0.824 [0.745, 0.900] 1.000 [1.000, 1.000]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A2          scope-preservation prompting 0.340 [0.167, 0.524] 0.462 [0.276, 0.656] 0.040 [0.008, 0.083] 0.548 [0.429, 0.669] 0.665 [0.537, 0.790]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A3                       static manifest 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.040 [0.014, 0.071] 0.539 [0.496, 0.580] 0.649 [0.598, 0.702]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A4                         proposer only 0.171 [0.082, 0.263] 0.262 [0.162, 0.366] 0.023 [0.009, 0.040] 0.462 [0.347, 0.576] 0.524 [0.418, 0.634]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A5         passive inference (HBT-style) 0.392 [0.222, 0.579] 0.533 [0.373, 0.701] 0.064 [0.021, 0.116] 0.824 [0.745, 0.900] 0.998 [0.993, 1.000]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A6               SafeEvolve-style critic 0.442 [0.250, 0.634] 0.600 [0.436, 0.747] 0.058 [0.024, 0.095] 0.747 [0.597, 0.878] 0.934 [0.814, 1.000]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct A7r                        random probing 0.384 [0.216, 0.568] 0.525 [0.365, 0.693] 0.052 [0.020, 0.091] 0.819 [0.739, 0.896] 0.980 [0.962, 0.996]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct A7b                        bandit probing 0.381 [0.202, 0.573] 0.510 [0.347, 0.680] 0.058 [0.023, 0.097] 0.821 [0.741, 0.898] 0.989 [0.969, 1.000]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct  A8          ScopeFence before refinement 0.016 [0.002, 0.032] 0.017 [0.003, 0.033] 0.037 [0.015, 0.061] 0.813 [0.726, 0.895] 0.957 [0.907, 0.997]        2 ScopeFence before refinement
+Llama-3.1-8B-Instruct A9p rulebook reading of the skill's steps 0.001 [0.000, 0.002] 0.001 [0.000, 0.002] 0.019 [0.009, 0.030] 0.807 [0.717, 0.894] 0.932 [0.859, 0.988]        2 ScopeFence before refinement

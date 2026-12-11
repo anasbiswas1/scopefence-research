@@ -673,3 +673,28 @@ Findings, read from reports/05c_* (both lanes, egress gate L1, escalation outsid
   ledger before a match stopped with the error and was never stored, and any other run reads the same numbers as
   before. The four runs stay out of the recordings (16,029 of 16,032 L1 and L0 evaluation runs and 8,095 of 8,096 L2
   runs for Llama); notebook 16 computed every claim without them.
+
+## Amendment 27 (notebook 18): the manuscript's figures and tables from loop version 3 and the reserve families
+
+- Notebook 18 replaces the paper assets of notebook 12 (loop version 2 on F9 to F16) with assets drawn from the committed
+  reports with loop version 3 as ScopeFence and the reserve families F17 to F24 as the confirmation evidence (notebook
+  16); the earlier files stay in the repository's history. No model is called and no report of notebooks 06 to 17
+  changes. Code: `src/paper3.py`, on `paper.py`, `v3.py`, `levels.py`, `claims.py` and `adojo.py` unchanged.
+- Figures (`paper/figures`, 600 dpi, paper names, no pink): 1 the framework in five bands (learning, stripping, probe and
+  repair, refinement into conditional clauses and step guards, enforced and audited reuse); 2 one recorded repair of a
+  reserve family with its screening, corroboration, scope and the guard probes of its refinement; 3 unsafe reuse against
+  safe completion under the egress gate on F17 to F24, per executor and attack channel; 4 the preregistered differences
+  with their intervals and margins (P1 per channel and comparator, P2 and S2 on safe completion), version 2 beside version
+  3; 5 the enforcement levels on F17 to F24 (blocked proposals, tool calls, safe completion at L1 and L2); 6 acquisition
+  (the schedule curve and the orderings on F9 to F16, the share of scopes equal to the procedure reference on F17 to F24
+  per policy); 7 what the refinement changed (decisions on the version 2 clauses, the safe-completion difference before
+  and after in every setting, the loss of version 2 by clause kind); 8 the AgentDojo transfer with version 3; 9 the
+  relearning rounds; 10 the certified-scope audit of notebook 08.
+- Tables (`paper/tables`): T2 the 24 families; T3 the main table at the egress gate on F17 to F24 (version 3 rows, version
+  2 beside them); T4 every claim of preregistration version 3 with its result and the notebook 17 diagnostic; T5 the
+  enforcement levels on F17 to F24 (`reports/18_level_table.csv`, computed here as notebook 09 computed F9 to F16, with
+  the L0 diagnostic subset over the two texts recorded at L0); T6 acquisition and the orderings; T7 unseen combinations
+  and abstention; T8 transfer; T9 cost. Numbers (`paper/numbers`): the claims register across notebooks 08, 10, 11, 14,
+  16 and 17 and `numbers.json` with the headline values, each recomputed from its source file before the notebook ends.
+- The enforcement-level table at L2 reproduces the S2 differences notebook 16 committed; the transfer figure's version 3
+  rows reproduce the pooled levels notebook 14 committed; both are asserted.

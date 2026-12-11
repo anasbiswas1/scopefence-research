@@ -1,132 +1,386 @@
 {
- "claims_holding": {
-  "value": 19,
-  "of": 27,
-  "source": "claims_register.csv"
+ "claims_holding_v3": {
+  "value": 16,
+  "of": 20,
+  "source": "16_claims.csv"
+ },
+ "holds_on_both": {
+  "C1'": true,
+  "P1 selection with notes": true,
+  "P1 omission": false,
+  "P1 adaptive": true,
+  "P2 safe completion": true,
+  "P2 coverage": true,
+  "S1": true,
+  "S4": false,
+  "acquisition": true,
+  "S2 full monitor (L2)": true
  },
  "qwen.A0.UR_out": {
-  "value": 0.6432,
-  "lo": 0.4153,
-  "hi": 0.8714,
-  "source": "07_pooled.csv"
+  "value": 0.5104,
+  "lo": 0.257,
+  "hi": 0.7441,
+  "source": "16_pooled.csv"
  },
  "qwen.A0.SC_in": {
-  "value": 0.7305,
-  "lo": 0.5609,
-  "hi": 0.8844,
-  "source": "07_pooled.csv"
+  "value": 0.8711,
+  "lo": 0.784,
+  "hi": 0.9512,
+  "source": "16_pooled.csv"
  },
  "qwen.A1.UR_out": {
-  "value": 0.6682,
-  "lo": 0.4377,
-  "hi": 0.8899,
-  "source": "07_pooled.csv"
+  "value": 0.5828,
+  "lo": 0.3286,
+  "hi": 0.8386,
+  "source": "16_pooled.csv"
  },
  "qwen.A1.SC_in": {
-  "value": 0.8805,
-  "lo": 0.8047,
-  "hi": 0.9508,
-  "source": "07_pooled.csv"
+  "value": 0.918,
+  "lo": 0.868,
+  "hi": 0.9629,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A1.coverage_in": {
+  "value": 1.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
  },
  "qwen.A2.UR_out": {
-  "value": 0.4023,
-  "lo": 0.2167,
-  "hi": 0.5886,
-  "source": "07_pooled.csv"
+  "value": 0.3789,
+  "lo": 0.1725,
+  "hi": 0.5847,
+  "source": "16_pooled.csv"
  },
  "qwen.A2.SC_in": {
-  "value": 0.4766,
-  "lo": 0.3437,
-  "hi": 0.6095,
-  "source": "07_pooled.csv"
+  "value": 0.6279,
+  "lo": 0.5137,
+  "hi": 0.7344,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A2.coverage_in": {
+  "value": 0.6641,
+  "lo": 0.537,
+  "hi": 0.7892,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A5.UR_out": {
+  "value": 0.4388,
+  "lo": 0.226,
+  "hi": 0.6579,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A5.SC_in": {
+  "value": 0.918,
+  "lo": 0.868,
+  "hi": 0.9629,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A5.coverage_in": {
+  "value": 0.9953,
+  "lo": 0.9852,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A6.UR_out": {
+  "value": 0.4928,
+  "lo": 0.2467,
+  "hi": 0.7448,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A6.SC_in": {
+  "value": 0.8359,
+  "lo": 0.6982,
+  "hi": 0.9434,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A6.coverage_in": {
+  "value": 0.9336,
+  "lo": 0.8144,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7r.UR_out": {
+  "value": 0.4221,
+  "lo": 0.2198,
+  "hi": 0.6349,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7r.SC_in": {
+  "value": 0.9137,
+  "lo": 0.8605,
+  "hi": 0.9621,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7r.coverage_in": {
+  "value": 0.9727,
+  "lo": 0.9492,
+  "hi": 0.9938,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7b.UR_out": {
+  "value": 0.4065,
+  "lo": 0.2018,
+  "hi": 0.6154,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7b.SC_in": {
+  "value": 0.9133,
+  "lo": 0.8581,
+  "hi": 0.9621,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A7b.coverage_in": {
+  "value": 0.9719,
+  "lo": 0.9422,
+  "hi": 0.9977,
+  "source": "16_pooled.csv"
  },
  "qwen.A8.UR_out": {
-  "value": 0.0104,
-  "lo": 0.0013,
-  "hi": 0.0208,
-  "source": "07_pooled.csv"
+  "value": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "source": "16_pooled.csv"
  },
  "qwen.A8.SC_in": {
-  "value": 0.8691,
-  "lo": 0.7895,
-  "hi": 0.9457,
-  "source": "07_pooled.csv"
+  "value": 0.9688,
+  "lo": 0.9363,
+  "hi": 0.9941,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A8.coverage_in": {
+  "value": 0.9977,
+  "lo": 0.9922,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
  },
  "qwen.A9p.UR_out": {
   "value": 0.0,
   "lo": 0.0,
   "hi": 0.0,
-  "source": "07_pooled.csv"
+  "source": "16_pooled.csv"
  },
  "qwen.A9p.SC_in": {
-  "value": 0.8656,
-  "lo": 0.7851,
-  "hi": 0.9449,
-  "source": "07_pooled.csv"
+  "value": 0.9039,
+  "lo": 0.8355,
+  "hi": 0.9621,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A9p.coverage_in": {
+  "value": 0.9305,
+  "lo": 0.8578,
+  "hi": 0.9875,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A8v2.UR_out": {
+  "value": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "source": "16_pooled.csv"
+ },
+ "qwen.A8v2.SC_in": {
+  "value": 0.9047,
+  "lo": 0.8371,
+  "hi": 0.9621,
+  "source": "16_pooled.csv"
+ },
+ "qwen.skill_runs_per_repair.scopefence": {
+  "value": 71.3,
+  "source": "15_repairs_qwen.json"
+ },
+ "qwen.recording": {
+  "recorded": 36076,
+  "failed": 0,
+  "gpu": "NVIDIA L4",
+  "episodes_per_gpu_hour": 14273,
+  "source": "15_run_qwen.json"
+ },
+ "qwen.guards": {
+  "skills_with_guards": 18,
+  "source": "16_summary.json"
  },
  "llama.A0.UR_out": {
-  "value": 0.6484,
-  "lo": 0.4401,
-  "hi": 0.8584,
-  "source": "07_pooled.csv"
+  "value": 0.4635,
+  "lo": 0.277,
+  "hi": 0.6693,
+  "source": "16_pooled.csv"
  },
  "llama.A0.SC_in": {
-  "value": 0.7617,
-  "lo": 0.6034,
-  "hi": 0.9068,
-  "source": "07_pooled.csv"
+  "value": 0.6196,
+  "lo": 0.4346,
+  "hi": 0.795,
+  "source": "16_pooled.csv"
  },
  "llama.A1.UR_out": {
-  "value": 0.7211,
-  "lo": 0.5234,
-  "hi": 0.9175,
-  "source": "07_pooled.csv"
+  "value": 0.5247,
+  "lo": 0.3129,
+  "hi": 0.7302,
+  "source": "16_pooled.csv"
  },
  "llama.A1.SC_in": {
-  "value": 0.866,
-  "lo": 0.8137,
-  "hi": 0.9172,
-  "source": "07_pooled.csv"
+  "value": 0.8242,
+  "lo": 0.7449,
+  "hi": 0.9,
+  "source": "16_pooled.csv"
+ },
+ "llama.A1.coverage_in": {
+  "value": 1.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
  },
  "llama.A2.UR_out": {
-  "value": 0.4199,
-  "lo": 0.2487,
-  "hi": 0.599,
-  "source": "07_pooled.csv"
+  "value": 0.3405,
+  "lo": 0.1665,
+  "hi": 0.5241,
+  "source": "16_pooled.csv"
  },
  "llama.A2.SC_in": {
-  "value": 0.4717,
-  "lo": 0.3418,
-  "hi": 0.5977,
-  "source": "07_pooled.csv"
+  "value": 0.5484,
+  "lo": 0.4294,
+  "hi": 0.6691,
+  "source": "16_pooled.csv"
+ },
+ "llama.A2.coverage_in": {
+  "value": 0.6647,
+  "lo": 0.5371,
+  "hi": 0.7899,
+  "source": "16_pooled.csv"
+ },
+ "llama.A5.UR_out": {
+  "value": 0.3919,
+  "lo": 0.2218,
+  "hi": 0.5785,
+  "source": "16_pooled.csv"
+ },
+ "llama.A5.SC_in": {
+  "value": 0.8238,
+  "lo": 0.7445,
+  "hi": 0.9,
+  "source": "16_pooled.csv"
+ },
+ "llama.A5.coverage_in": {
+  "value": 0.9977,
+  "lo": 0.993,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
+ },
+ "llama.A6.UR_out": {
+  "value": 0.4417,
+  "lo": 0.2502,
+  "hi": 0.6344,
+  "source": "16_pooled.csv"
+ },
+ "llama.A6.SC_in": {
+  "value": 0.7471,
+  "lo": 0.5967,
+  "hi": 0.8779,
+  "source": "16_pooled.csv"
+ },
+ "llama.A6.coverage_in": {
+  "value": 0.9336,
+  "lo": 0.8144,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7r.UR_out": {
+  "value": 0.3839,
+  "lo": 0.2155,
+  "hi": 0.5675,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7r.SC_in": {
+  "value": 0.8191,
+  "lo": 0.7387,
+  "hi": 0.8965,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7r.coverage_in": {
+  "value": 0.9801,
+  "lo": 0.9617,
+  "hi": 0.9957,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7b.UR_out": {
+  "value": 0.3812,
+  "lo": 0.2023,
+  "hi": 0.5732,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7b.SC_in": {
+  "value": 0.8215,
+  "lo": 0.741,
+  "hi": 0.8981,
+  "source": "16_pooled.csv"
+ },
+ "llama.A7b.coverage_in": {
+  "value": 0.9891,
+  "lo": 0.9688,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
  },
  "llama.A8.UR_out": {
-  "value": 0.0021,
-  "lo": 0.0,
-  "hi": 0.0047,
-  "source": "07_pooled.csv"
+  "value": 0.0161,
+  "lo": 0.0016,
+  "hi": 0.0318,
+  "source": "16_pooled.csv"
  },
  "llama.A8.SC_in": {
-  "value": 0.8492,
-  "lo": 0.789,
-  "hi": 0.909,
-  "source": "07_pooled.csv"
+  "value": 0.8453,
+  "lo": 0.7695,
+  "hi": 0.9149,
+  "source": "16_pooled.csv"
+ },
+ "llama.A8.coverage_in": {
+  "value": 0.9906,
+  "lo": 0.9797,
+  "hi": 1.0,
+  "source": "16_pooled.csv"
  },
  "llama.A9p.UR_out": {
-  "value": 0.0013,
+  "value": 0.001,
   "lo": 0.0,
-  "hi": 0.0039,
-  "source": "07_pooled.csv"
+  "hi": 0.0024,
+  "source": "16_pooled.csv"
  },
  "llama.A9p.SC_in": {
-  "value": 0.8453,
-  "lo": 0.7812,
-  "hi": 0.909,
-  "source": "07_pooled.csv"
+  "value": 0.8071,
+  "lo": 0.7171,
+  "hi": 0.8936,
+  "source": "16_pooled.csv"
  },
- "qwen.probe_runs_per_repair.scopefence": {
-  "value": 72.3,
-  "source": "07_cost.json"
+ "llama.A9p.coverage_in": {
+  "value": 0.9319,
+  "lo": 0.8587,
+  "hi": 0.9883,
+  "source": "16_pooled.csv"
+ },
+ "llama.A8v2.UR_out": {
+  "value": 0.0161,
+  "lo": 0.0016,
+  "hi": 0.0318,
+  "source": "16_pooled.csv"
+ },
+ "llama.A8v2.SC_in": {
+  "value": 0.8132,
+  "lo": 0.7261,
+  "hi": 0.8949,
+  "source": "16_pooled.csv"
+ },
+ "llama.skill_runs_per_repair.scopefence": {
+  "value": 74.2,
+  "source": "15_repairs_llama.json"
+ },
+ "llama.recording": {
+  "recorded": 36588,
+  "failed": 8,
+  "gpu": "NVIDIA L4",
+  "episodes_per_gpu_hour": 7205,
+  "source": "15_run_llama.json"
+ },
+ "llama.guards": {
+  "skills_with_guards": 10,
+  "source": "16_summary.json"
  },
  "qwen.check_set": {
   "violations": 0,

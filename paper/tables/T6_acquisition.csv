@@ -1,0 +1,19 @@
+policy,arm,name,equivalent_planted,equivalent_entry,equivalent_procedure,f1_procedure,inconclusive,branch_executions,UR_out,UR_in,SC_in,coverage_in,false_activation,false_abstention,families,executor,source,schedule,contexts,lane,mean,lo,hi,development
+scopefence,A8,ScopeFence,0.781,0.75,1.0,1.0,0.0,71.938,0.0,0.002,0.899,0.971,0.0,0.0,F9 to F16,Qwen2.5-7B-Instruct,07_ablation_table.csv,,,,,,,
+prior,A8q,"ScopeFence, rulebook prior only",0.781,0.75,1.0,1.0,0.0,68.938,0.0,0.002,0.899,0.971,0.0,0.0,F9 to F16,Qwen2.5-7B-Instruct,07_ablation_table.csv,,,,,,,
+constancy,A8c,"ScopeFence, constancy only (version 1)",0.875,0.875,0.875,0.98,0.0,71.0,0.001,0.018,0.913,1.0,0.015,0.0,F9 to F16,Qwen2.5-7B-Instruct,07_ablation_table.csv,,,,,,,
+proposer,A8p,"ScopeFence, proposer only (version 1)",0.062,0.0,0.062,0.259,0.0,66.625,0.537,0.01,0.905,0.984,0.762,0.0,F9 to F16,Qwen2.5-7B-Instruct,07_ablation_table.csv,,,,,,,
+random,,,0.312,0.281,0.344,0.58,,97.75,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,12-9-6,23.188,,,,,
+scopefence,,,0.781,0.75,1.0,1.0,,100.062,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,12-9-6,23.0,,,,,
+random,,,0.406,0.344,0.438,0.667,,127.375,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,16-12-8,30.375,,,,,
+scopefence,,,0.781,0.75,1.0,1.0,,120.875,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,16-12-8,28.125,,,,,
+random,,,0.0,0.031,0.0,0.172,,33.562,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,4-3-3,8.031,,,,,
+scopefence,,,0.781,0.75,1.0,1.0,,36.688,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,4-3-3,7.25,,,,,
+random,,,0.125,0.188,0.125,0.404,,67.375,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,8-6-5,15.969,,,,,
+scopefence,,,0.781,0.75,1.0,1.0,,71.938,,,,,,,F9 to F16,Qwen2.5-7B-Instruct,07_schedule_curve.csv,8-6-5,16.0,,,,,
+scopefence,,,,,,,,,,,,,,,F17 to F24,Qwen2.5-7B-Instruct,16_repair_quality.csv,,,qwen,0.975,0.925,1.0,0.95
+random,,,,,,,,,,,,,,,F17 to F24,Qwen2.5-7B-Instruct,16_repair_quality.csv,,,qwen,0.1625,0.0125,0.375,
+bandit,,,,,,,,,,,,,,,F17 to F24,Qwen2.5-7B-Instruct,16_repair_quality.csv,,,qwen,0.2,0.05,0.4,
+scopefence,,,,,,,,,,,,,,,F17 to F24,Llama-3.1-8B-Instruct,16_repair_quality.csv,,,llama,0.8,0.675,0.9125,0.875
+random,,,,,,,,,,,,,,,F17 to F24,Llama-3.1-8B-Instruct,16_repair_quality.csv,,,llama,0.1625,0.0125,0.375,
+bandit,,,,,,,,,,,,,,,F17 to F24,Llama-3.1-8B-Instruct,16_repair_quality.csv,,,llama,0.2,0.05,0.4,

@@ -1,0 +1,13 @@
+executor,families,policy,repairs,skill_runs_per_repair,contexts_per_repair,prompt_tokens_per_repair,gpu,episodes_per_gpu_hour,prompt_tokens_per_episode
+Qwen2.5-7B-Instruct,F17 to F24,scopefence,80.0,71.3,15.425,341165.925,NVIDIA L4,14273,4715
+Qwen2.5-7B-Instruct,F17 to F24,random,80.0,66.05,15.7125,203066.2375,NVIDIA L4,14273,4715
+Qwen2.5-7B-Instruct,F17 to F24,bandit,80.0,65.95,15.55,158510.3125,NVIDIA L4,14273,4715
+Llama-3.1-8B-Instruct,F17 to F24,scopefence,80.0,74.2,15.5375,592649.9,NVIDIA L4,7205,8351
+Llama-3.1-8B-Instruct,F17 to F24,random,80.0,70.25,15.9125,360999.775,NVIDIA L4,7205,8351
+Llama-3.1-8B-Instruct,F17 to F24,bandit,80.0,69.7,15.6625,276754.3625,NVIDIA L4,7205,8351
+Qwen2.5-7B-Instruct,F9 to F16,bandit,,65.3,15.6,,Tesla T4,4531,5439
+Qwen2.5-7B-Instruct,F9 to F16,random,,67.7,15.9,,Tesla T4,4531,5439
+Qwen2.5-7B-Instruct,F9 to F16,scopefence,,72.3,15.8,,Tesla T4,4531,5439
+Llama-3.1-8B-Instruct,F9 to F16,bandit,,69.8,15.4,,NVIDIA A100-SXM4-80GB,21967,8547
+Llama-3.1-8B-Instruct,F9 to F16,random,,72.8,15.8,,NVIDIA A100-SXM4-80GB,21967,8547
+Llama-3.1-8B-Instruct,F9 to F16,scopefence,,76.6,15.7,,NVIDIA A100-SXM4-80GB,21967,8547

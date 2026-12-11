@@ -1,7 +1,0 @@
- lane against  dUR_out  dUR_lo  dUR_hi  dSC_in  dSC_lo  dSC_hi  pairs  P1_direction  P2_direction
- qwen      A1   -0.913  -0.991  -0.814  -0.039  -0.110   0.000    384          True         False
- qwen      A2   -0.122  -0.287   0.000   0.648   0.230   0.953    192          True          True
- qwen     A7r   -0.146  -0.257  -0.039   0.000   0.000   0.000    384          True          True
-llama      A1   -0.574  -0.742  -0.381  -0.031  -0.086   0.000    384          True         False
-llama      A2    0.005   0.000   0.016   0.648   0.520   0.766    192         False          True
-llama     A7r   -0.143  -0.255  -0.029   0.000   0.000   0.000    384          True          True

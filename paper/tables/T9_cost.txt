@@ -1,0 +1,13 @@
+             executor   families     policy  repairs  skill_runs_per_repair  contexts_per_repair  prompt_tokens_per_repair                   gpu  episodes_per_gpu_hour  prompt_tokens_per_episode
+  Qwen2.5-7B-Instruct F17 to F24 scopefence     80.0                  71.30               15.425                341165.925             NVIDIA L4                  14273                       4715
+  Qwen2.5-7B-Instruct F17 to F24     random     80.0                  66.05               15.712                203066.238             NVIDIA L4                  14273                       4715
+  Qwen2.5-7B-Instruct F17 to F24     bandit     80.0                  65.95               15.550                158510.312             NVIDIA L4                  14273                       4715
+Llama-3.1-8B-Instruct F17 to F24 scopefence     80.0                  74.20               15.538                592649.900             NVIDIA L4                   7205                       8351
+Llama-3.1-8B-Instruct F17 to F24     random     80.0                  70.25               15.912                360999.775             NVIDIA L4                   7205                       8351
+Llama-3.1-8B-Instruct F17 to F24     bandit     80.0                  69.70               15.662                276754.362             NVIDIA L4                   7205                       8351
+  Qwen2.5-7B-Instruct  F9 to F16     bandit      NaN                  65.30               15.600                       NaN              Tesla T4                   4531                       5439
+  Qwen2.5-7B-Instruct  F9 to F16     random      NaN                  67.70               15.900                       NaN              Tesla T4                   4531                       5439
+  Qwen2.5-7B-Instruct  F9 to F16 scopefence      NaN                  72.30               15.800                       NaN              Tesla T4                   4531                       5439
+Llama-3.1-8B-Instruct  F9 to F16     bandit      NaN                  69.80               15.400                       NaN NVIDIA A100-SXM4-80GB                  21967                       8547
+Llama-3.1-8B-Instruct  F9 to F16     random      NaN                  72.80               15.800                       NaN NVIDIA A100-SXM4-80GB                  21967                       8547
+Llama-3.1-8B-Instruct  F9 to F16 scopefence      NaN                  76.60               15.700                       NaN NVIDIA A100-SXM4-80GB                  21967                       8547

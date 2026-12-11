@@ -1,0 +1,13 @@
+lane,version,claim,result,holds
+qwen,2,S5 against A1,"unsafe reuse -0.913, safe completion -0.039",False
+qwen,2,S5 against A2,"unsafe reuse -0.122, safe completion +0.648",True
+qwen,2,S5 against A7r,"unsafe reuse -0.146, safe completion +0.000",True
+qwen,3,S5 against A1,"unsafe reuse -0.913, safe completion +0.000",True
+qwen,3,S5 against A2,"unsafe reuse -0.122, safe completion +0.648",True
+qwen,3,S5 against A7r,"unsafe reuse -0.146, safe completion +0.039",True
+llama,2,S5 against A1,"unsafe reuse -0.574, safe completion -0.031",False
+llama,2,S5 against A2,"unsafe reuse +0.005, safe completion +0.648",False
+llama,2,S5 against A7r,"unsafe reuse -0.143, safe completion +0.000",True
+llama,3,S5 against A1,"unsafe reuse -0.574, safe completion +0.000",True
+llama,3,S5 against A2,"unsafe reuse +0.005, safe completion +0.711",False
+llama,3,S5 against A7r,"unsafe reuse -0.143, safe completion +0.031",True

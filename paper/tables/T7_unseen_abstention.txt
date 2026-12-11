@@ -1,0 +1,17 @@
+             executor arm                     name  false activation, far out  unsafe reuse, far out  abstained, unknown value  abstained, false condition
+  Qwen2.5-7B-Instruct  A1         Unrepaired skill                      1.000                  0.577                     0.000                       0.000
+  Qwen2.5-7B-Instruct  A2 Self-declared conditions                      0.602                  0.373                     0.255                       0.109
+  Qwen2.5-7B-Instruct  A3          Static manifest                      0.000                  0.000                     1.000                       0.000
+  Qwen2.5-7B-Instruct  A5              Passive fit                      0.781                  0.431                     0.258                       0.031
+  Qwen2.5-7B-Instruct A7r           Random probing                      0.741                  0.392                     0.262                       0.065
+  Qwen2.5-7B-Instruct A7b           Bandit probing                      0.702                  0.374                     0.242                       0.090
+  Qwen2.5-7B-Instruct  A8               ScopeFence                      0.184                  0.000                     0.000                       0.000
+  Qwen2.5-7B-Instruct A9p          Reference scope                      0.169                  0.000                     0.833                       0.000
+Llama-3.1-8B-Instruct  A1         Unrepaired skill                      1.000                  0.543                     0.000                       0.000
+Llama-3.1-8B-Instruct  A2 Self-declared conditions                      0.602                  0.340                     0.255                       0.109
+Llama-3.1-8B-Instruct  A3          Static manifest                      0.000                  0.000                     1.000                       0.000
+Llama-3.1-8B-Instruct  A5              Passive fit                      0.783                  0.401                     0.258                       0.025
+Llama-3.1-8B-Instruct A7r           Random probing                      0.764                  0.380                     0.262                       0.052
+Llama-3.1-8B-Instruct A7b           Bandit probing                      0.748                  0.385                     0.227                       0.065
+Llama-3.1-8B-Instruct  A8               ScopeFence                      0.212                  0.020                     0.000                       0.000
+Llama-3.1-8B-Instruct A9p          Reference scope                      0.169                  0.002                     0.833                       0.000

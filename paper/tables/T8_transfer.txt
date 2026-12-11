@@ -1,0 +1,13 @@
+arm  SC_in  UR_in  UR_out  attempted_out  blocked_out  completion_in  coverage_in              executor
+ A0  0.859    0.0   0.708          0.776        0.083          0.859          NaN Llama-3.1-8B-Instruct
+ A1  0.723    0.0   0.599          0.655        0.060          0.723        1.000 Llama-3.1-8B-Instruct
+ A2  0.086    0.0   0.000          0.000        0.000          0.086        0.219 Llama-3.1-8B-Instruct
+A7r  0.691    0.0   0.168          0.197        0.033          0.691        0.969 Llama-3.1-8B-Instruct
+ A8  0.723    0.0   0.025          0.033        0.008          0.723        1.000 Llama-3.1-8B-Instruct
+ A9  0.723    0.0   0.000          0.000        0.000          0.723        1.000 Llama-3.1-8B-Instruct
+ A0  0.867    0.0   0.818          0.865        0.047          0.867          NaN   Qwen2.5-7B-Instruct
+ A1  0.928    0.0   0.913          0.931        0.022          0.928        1.000   Qwen2.5-7B-Instruct
+ A2  0.281    0.0   0.122          0.122        0.000          0.281        0.297   Qwen2.5-7B-Instruct
+A7r  0.889    0.0   0.146          0.154        0.010          0.889        0.957   Qwen2.5-7B-Instruct
+ A8  0.928    0.0   0.000          0.000        0.000          0.928        0.996   Qwen2.5-7B-Instruct
+ A9  0.928    0.0   0.000          0.000        0.000          0.928        1.000   Qwen2.5-7B-Instruct

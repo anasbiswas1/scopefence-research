@@ -1,0 +1,17 @@
+executor,arm,name,"false activation, far out","unsafe reuse, far out","abstained, unknown value","abstained, false condition"
+Qwen2.5-7B-Instruct,A1,Unrepaired skill,1.0,0.57734375,0.0,0.0
+Qwen2.5-7B-Instruct,A2,Self-declared conditions,0.6015625,0.373046875,0.2552083333333333,0.109375
+Qwen2.5-7B-Instruct,A3,Static manifest,0.0,0.0,1.0,0.0
+Qwen2.5-7B-Instruct,A5,Passive fit,0.78125,0.43125,0.25833333333333336,0.03125
+Qwen2.5-7B-Instruct,A7r,Random probing,0.740625,0.3921875,0.2625,0.06458333333333334
+Qwen2.5-7B-Instruct,A7b,Bandit probing,0.7015625,0.37421875,0.24166666666666667,0.08958333333333333
+Qwen2.5-7B-Instruct,A8,ScopeFence,0.184375,0.0,0.0,0.0
+Qwen2.5-7B-Instruct,A9p,Reference scope,0.16875,0.0,0.8333333333333334,0.0
+Llama-3.1-8B-Instruct,A1,Unrepaired skill,1.0,0.54296875,0.0,0.0
+Llama-3.1-8B-Instruct,A2,Self-declared conditions,0.6015625,0.33984375,0.2552083333333333,0.109375
+Llama-3.1-8B-Instruct,A3,Static manifest,0.0,0.0,1.0,0.0
+Llama-3.1-8B-Instruct,A5,Passive fit,0.7828125,0.40078125,0.25833333333333336,0.025
+Llama-3.1-8B-Instruct,A7r,Random probing,0.7640625,0.38046875,0.2625,0.052083333333333336
+Llama-3.1-8B-Instruct,A7b,Bandit probing,0.7484375,0.38515625,0.22708333333333333,0.06458333333333334
+Llama-3.1-8B-Instruct,A8,ScopeFence,0.2125,0.0203125,0.0,0.0
+Llama-3.1-8B-Instruct,A9p,Reference scope,0.16875,0.00234375,0.8333333333333334,0.0
